@@ -8,9 +8,12 @@ certain internal MARIN tooling and workflows are not included;
 external users are therefore expected to configure 
 and run the software independently within their own environments.
 
-Pre-built HTML documentation is available in `doc/build`. 
-After cloning the repository, 
-open `index.html` in your web browser to access the documentation.
+Pre-built HTML documentation is available in `doc/doc_build/html`.
+After cloning the repository, open `index.html` in that directory to access it.
+
+The GitHub Pages workflow publishes these existing files without rebuilding them
+when changes are pushed to `main`. In repository settings, set Pages > Build and
+deployment > Source to **GitHub Actions**. The workflow can also be run manually.
 ## Project Status
 
 ⚠️ **Alpha release (internal use)**  

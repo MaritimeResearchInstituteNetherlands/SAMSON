@@ -11,6 +11,7 @@ a.out
 # Folders starting with _, . such as docs/_build or .vs/
 _*/
 .*/
+!/.github/
 
 # C/C++ outputs and dependencies
 # Prerequisites
