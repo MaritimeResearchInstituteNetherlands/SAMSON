@@ -80,6 +80,10 @@ vcpkg-configuration.json
 #Miscellaneous
 
 
-# --- Override: include doc/doc_build ---
+# Include generated documentation
+!doc/
 !doc/doc_build/
-!doc/doc_build/**1
+!doc/doc_build/**/
+
+# Include all files within the documentation build
+!doc/doc_build/**
