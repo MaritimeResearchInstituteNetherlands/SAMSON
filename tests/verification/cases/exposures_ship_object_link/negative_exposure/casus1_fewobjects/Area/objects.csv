@@ -1,0 +1,8 @@
+uid,type,num_vertex_uids,vertex_uids,...,elevation,description
+wf0700135,basic_object,2,508 ,509,0,test
+wf2000239,basic_object,2,509 ,508,0,test
+wf2400343,basic_object,2,499 ,498,0,test
+wf0900407,basic_object,2,496 ,497,0,test
+P0002,basic_object,9,491 ,493 ,495 ,494 ,492 ,490 ,488 ,489 ,491,0,test
+P0110,basic_object,9,503 ,505 ,507 ,506 ,504 ,502 ,500 ,501 ,503,0,test
+P0212,basic_object,9,513 ,515 ,517 ,516 ,514 ,512 ,510 ,511 ,513,0,test

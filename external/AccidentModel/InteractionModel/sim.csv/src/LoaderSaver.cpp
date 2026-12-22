@@ -59,7 +59,7 @@ void LoaderSaver::load()
 bool LoaderSaver::saveLink()
 {
 	// Set up output database
-	tdb::DataTable<LinkScheme> linkResults;
+	sio::datamodel::DataTable<LinkScheme> linkResults;
 	for (const auto& link : m_interactionModel.getLinks()) {
 		const auto& meetings = link->getMeetings();
 		for (const auto& meeting : meetings) {
@@ -83,7 +83,7 @@ bool LoaderSaver::saveLink()
 bool LoaderSaver::saveCell()
 {
 	// Set up output database
-	tdb::DataTable<CellScheme> cellResults;
+	sio::datamodel::DataTable<CellScheme> cellResults;
 	for (const auto& cell : m_interactionModel.getCells()) {
 		const auto& meetings = cell->getMeetings();
 		for (const auto& meeting : meetings) {
@@ -107,7 +107,7 @@ bool LoaderSaver::saveCell()
 
 bool LoaderSaver::saveLinkLink()
 {
-	tdb::DataTable<LinkLinkScheme> linkLinkResults;
+	sio::datamodel::DataTable<LinkLinkScheme> linkLinkResults;
 	for (const auto& linkLink : m_interactionModel.getLinkLinks()) {
 		const auto& meetings = linkLink->getMeetings();
 		for (const auto& meeting : meetings) {
@@ -132,7 +132,7 @@ bool LoaderSaver::saveLinkLink()
 
 bool LoaderSaver::saveLinkCell()
 {
-	tdb::DataTable<LinkCellScheme> linkCellResults;
+	sio::datamodel::DataTable<LinkCellScheme> linkCellResults;
 	for (const auto& linkCell : m_interactionModel.getLinkCells()) {
 		const auto& meetings = linkCell->getMeetings();
 		for (const auto& meeting : meetings) {
@@ -157,7 +157,7 @@ bool LoaderSaver::saveLinkCell()
 
 bool LoaderSaver::saveLinkObject()
 {
-	tdb::DataTable<LinkObjectScheme> linkObjectSchemes;
+	sio::datamodel::DataTable<LinkObjectScheme> linkObjectSchemes;
 	for (const auto& linkObject : m_interactionModel.getLinkObjects()) {
 		const auto& link = linkObject->getLink();
 		const auto& meetings = linkObject->getMeetings();
@@ -191,7 +191,7 @@ bool LoaderSaver::saveLinkObject()
 
 bool LoaderSaver::saveCellObject()
 {
-	tdb::DataTable<CellObjectScheme> cellObjectSchemes;
+	sio::datamodel::DataTable<CellObjectScheme> cellObjectSchemes;
 	for (const auto& cellObject : m_interactionModel.getCellObjects()) {
 		const auto& cell = cellObject->getCell();
 		const auto& meetings = cellObject->getMeetings();
@@ -222,12 +222,14 @@ bool LoaderSaver::saveCellObject()
 }
 
 
-
+// Optional feature: loading data
+// Loading data is a possible feature to improve computation time of various alternations of a large simulation
+// The basic idea is that you run the large scenario once, save the data. Load the data and scenario alterations and only compute
+// the impacted interations.
 bool LoaderSaver::loadLink()
 {
-	tdb::DataTable<LinkScheme> linkResults;
+	sio::datamodel::DataTable<LinkScheme> linkResults;
 	readFile(m_directory, "link", linkResults);
-	// TODO load the data onto the meeting structure
 	return true;
 }
 
@@ -235,7 +237,6 @@ bool LoaderSaver::loadLink()
 
 bool LoaderSaver::loadCell()
 {
-	// TODO
 	return true;
 }
 
@@ -243,7 +244,6 @@ bool LoaderSaver::loadCell()
 
 bool LoaderSaver::loadLinkLink()
 {
-	// TODO
 	return true;
 }
 
@@ -251,7 +251,6 @@ bool LoaderSaver::loadLinkLink()
 
 bool LoaderSaver::loadLinkCell()
 {
-	// TODO
 	return true;
 }
 
@@ -259,7 +258,6 @@ bool LoaderSaver::loadLinkCell()
 
 bool LoaderSaver::loadLinkObject()
 {
-	// TODO
 	return true;
 }
 
@@ -267,7 +265,6 @@ bool LoaderSaver::loadLinkObject()
 
 bool LoaderSaver::loadCellObject()
 {
-	// TODO
 	return true;
 }
 

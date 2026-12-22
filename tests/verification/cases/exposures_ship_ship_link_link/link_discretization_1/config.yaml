@@ -10,7 +10,8 @@ trafficModel:
   shipCategories: "Traffic\\shipcategories.csv"
   shipsOnLinks: "Traffic\\shiplinks.csv"
 interactionModel:
-  model: "sem"
+  model: "ssm"
+  accuracy: normal
   shipLinkData: "ModelData\\shiplinkdata.csv"
 logger:
   fileName: "samson.log"

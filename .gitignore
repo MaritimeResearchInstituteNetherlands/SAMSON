@@ -82,4 +82,4 @@ vcpkg-configuration.json
 
 # --- Override: include doc/doc_build ---
 !doc/doc_build/
-!doc/doc_build/**
+!doc/doc_build/**1

@@ -12,6 +12,7 @@
 #include <tdb/AreaModel.h>
 #include <tdb/TrafficModel.h>
 #include <tdb/AreaManager.h>
+#include <sio/datamodel/Model.h>
 
 namespace tdb {
 
@@ -22,7 +23,7 @@ public:
 
 	TrafficDataBase();
 
-	void setExposureModel(std::unique_ptr<BaseModel>& model);
+	void setAccidentModel(std::unique_ptr<sio::datamodel::Model>& model);
 
 	void load(const std::string& inputFolder, FileLocations& fileLocations);
 
@@ -30,14 +31,14 @@ public:
 
 	inline const TrafficModel& getTrafficModel() const { return m_trafficModel; }
 
-	inline std::unique_ptr<BaseModel>& getExposureModel() { return m_exposureModel; }
+	inline std::unique_ptr<sio::datamodel::Model>& getAccidentModel() { return m_accidentModel; }
 
 	inline AreaManager& getAreaManager() { return m_areaManager; }
 
 private:
 	AreaModel m_areaModel;
 	TrafficModel m_trafficModel;
-	std::unique_ptr<BaseModel> m_exposureModel;
+	std::unique_ptr<sio::datamodel::Model> m_accidentModel;
 
 	AreaManager m_areaManager;
 	//TrafficManager m_trafficManager;

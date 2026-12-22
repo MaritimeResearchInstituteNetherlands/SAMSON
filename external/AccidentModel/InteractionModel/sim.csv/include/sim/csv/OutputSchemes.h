@@ -8,7 +8,7 @@
 
 #pragma once
 
-#include "util/IIdentifiable.h" // TODO move this to a standalone database library
+#include <sio/datamodel/IIdentifiable.h>
 #include <tdb/AreaSchemes.h>
 #include <tdb/TrafficSchemes.h>
 #include <sim/ShipShipEntity.h>
@@ -20,7 +20,7 @@ namespace csv
 
 class LoaderSaver;  // Forward declaration for friend class
 
-class BaseShipShipScheme : public tdb::IIdentifiable
+class BaseShipShipScheme : public sio::datamodel::IIdentifiable
 {
 public:
 	BaseShipShipScheme();
@@ -54,7 +54,7 @@ private:
 
 
 
-class BaseShipObjectScheme : public tdb::IIdentifiable
+class BaseShipObjectScheme : public sio::datamodel::IIdentifiable
 {
 public:
 	BaseShipObjectScheme();

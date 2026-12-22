@@ -1,134 +1,24 @@
-.. _`theory_measures`:
-
-.. warning::
-
-   Under Development
+.. _theory_measures:
 
 Measures
 ========
 
 By combining the exposures and the associated causation factors, the number of ship-ship, drift and ram events can be calculated.
-Measures can be applied to reduce the number of predicted accidents. Again, we distinguish between ship-ship and ship-object measures. 
-Ship-object measures can be split into drift and ram measures. Some measures are enabled by default, others can be enabled optionally, 
-but come with extra cost.
+Measures can be applied to reduce the number of predicted accidents. Measures are divided into ship-ship measures and ship-object
+measures.
 
-Nomenclature
-------------
+All probabilities in this chapter represent failure probabilities,
+unless stated otherwise.
 
-+----------------------------------+--------------------------------------+
-| Symbol                           | Meaning                              |
-+==================================+======================================+
-| :math:`\mu`                      | Mean value                           |
-+----------------------------------+--------------------------------------+
-| :math:`\mu_d`                    | Drift velocity heading (going-to)    |
-+----------------------------------+--------------------------------------+
-| :math:`\mu_t`                    | Tide velocity heading (going-to)     |
-+----------------------------------+--------------------------------------+
-| :math:`\rho_{air}`               | Air density                          |
-+----------------------------------+--------------------------------------+
-| :math:`\rho_{water}`             | Sea water density                    |
-+----------------------------------+--------------------------------------+
-| :math:`\sigma`                   | Standard deviation value             |
-+----------------------------------+--------------------------------------+
-| :math:`\zeta`                    | Significant wave amplitude           |
-+----------------------------------+--------------------------------------+
-| :math:`f(x)`                     | Normal distribution                  |
-+----------------------------------+--------------------------------------+
-| :math:`g`                        | Gravitational acceleration           |
-+----------------------------------+--------------------------------------+
-| :math:`k`                        | Wave number                          |
-+----------------------------------+--------------------------------------+
-| :math:`s`                        | Drift distance                       |
-+----------------------------------+--------------------------------------+
-| :math:`t`                        | Time                                 |
-+----------------------------------+--------------------------------------+
-| :math:`v_{d}`                    | Drift speed                          |
-+----------------------------------+--------------------------------------+
-| :math:`\mathbf{v_d}`             | Drift velocity vector                |
-+----------------------------------+--------------------------------------+
-| :math:`v_{h}`                    | High tide velocity                   |
-+----------------------------------+--------------------------------------+
-| :math:`v_{l}`                    | Low tide velocity                    |
-+----------------------------------+--------------------------------------+
-| :math:`v_{t}`                    | Tidal speed                          |
-+----------------------------------+--------------------------------------+
-| :math:`\mathbf{v_d}`             | Tidal velocity vector                |
-+----------------------------------+--------------------------------------+
-| :math:`v_{w}`                    | Wind speed                           |
-+----------------------------------+--------------------------------------+
-| :math:`x`                        | Ram distance                         |
-+----------------------------------+--------------------------------------+
-| :math:`A_{L}`                    | Lateral area of the superstructure   |
-+----------------------------------+--------------------------------------+
-| :math:`B`                        | Breadth                              |
-+----------------------------------+--------------------------------------+
-| :math:`C_{w}`                    | Wind drag coefficient                |
-+----------------------------------+--------------------------------------+
-| :math:`C_{d}`                    | Hull drag coefficient                |
-+----------------------------------+--------------------------------------+
-| :math:`F_{w}`                    | Wind force                           |
-+----------------------------------+--------------------------------------+
-| :math:`F_{s}`                    | Wave drift force                     |
-+----------------------------------+--------------------------------------+
-| :math:`F_{d}`                    | Hull drag force                      |
-+----------------------------------+--------------------------------------+
-| :math:`H`                        | Height                               |
-+----------------------------------+--------------------------------------+
-| :math:`L`                        | Length                               |
-+----------------------------------+--------------------------------------+
-| :math:`P_{en}`                   | Probability engine repair            |
-+----------------------------------+--------------------------------------+
-| :math:`P_{an}`                   | Probability anchor failure           |
-+----------------------------------+--------------------------------------+
-| :math:`P_{av}`                   | Probability avoidance                |
-+----------------------------------+--------------------------------------+
-| :math:`P_{er}`                   | Probability ERTV deployment          |
-+----------------------------------+--------------------------------------+
-| :math:`P_{md}`                   | Probability all drift measures       |
-+----------------------------------+--------------------------------------+
-| :math:`P_{mr}`                   | Probability all ram measures         |
-+----------------------------------+--------------------------------------+
-| :math:`P_{ms}`                   | Probability all ship-ship measures   |
-+----------------------------------+--------------------------------------+
-| :math:`P_{pi}`                   | Probability pilot measure            |
-+----------------------------------+--------------------------------------+
-| :math:`R`                        | Drift coefficient                    |
-+----------------------------------+--------------------------------------+
-| :math:`T`                        | Draft                                |
-+----------------------------------+--------------------------------------+
-| :math:`T_{p}`                    | Wave peak period                     |
-+----------------------------------+--------------------------------------+
+Measures are applied to each individual exposure contribution :math:`N_k` (see :ref:`theory_traffic_object_general`).
+If :math:`C_f` is the causation factor and if the product of all active measure failure probabilities is :math:`P`,
+then the contribution of :math:`N_k` to the total collision frequency is :math:`P\,C_f\,N_k`.
+
 
 Ship-Ship Measures
 ------------------
 
-The pilot assistance is the only measure to reduce the number of predicted ship-ship collisions:
-
-1.  Pilot assistance (optionally)
-
-The ship-ship collision measure probability (:math:`P_{ms}`) only depends on the pilot assistance function: 
-
-.. math::
-
-    P_{ms} = P_{pi}
-
-Pilot assistance
-^^^^^^^^^^^^^^^^
-
-The :term:`pilot` boards a ship and temporarily joins the crew to safely guide the passage of the ship. The pilot's knowledge and expertise 
-reduces the probability of an accident between two ships.
-
-.. math:: 
-    :nowrap:
-    
-    \[
-    P_{pi} = \begin{cases}
-               \begin{split}
-                 1.0 &\text{, disabled } \\
-                 0.x &\text{, enabled } 
-               \end{split}
-             \end{cases} 
-    \] 
+Presently, no ship-ship measures are implemented in SAMSON.
 
 Ship-Object Measures
 --------------------
@@ -136,28 +26,21 @@ Ship-Object Measures
 Drift
 ^^^^^
 
-Measures can be taken to prevent a collision between the ship and a static object during a drift event. These measures reduce the probability 
-of a collision. Some of measures are enabled by default, while other measures can be added optionally. The engine repair function and the 
-anchor capability are default enabled. The presence of an ERTV and pilot assistance are optional, but imply cost to reduce the drift event probability.
+Measures can be taken to prevent a collision between ship and object during a drift event. These measures reduce the probability
+of a collision. The following drift measures exist within SAMSON:
 
-The following four measures are or can be enabled to reduce the number of predicted ship object collisions due to drift events: 
+1.  Engine repair measure
+2.  Deploy an anchor
+3.  Deploy an ERTV
+4.  Minimum passing distance
 
-1.  Engine repair measure (default enabled)
-2.  Deploy an anchor (default enabled)
-3.  Deploy an ERTV (optionally)
+.. _measure_engine_repair:
 
-The drift measure probability (:math:`P_{md}`) can be computed by combining the probabilities of the above measures as follows: 
+Engine repair function
+"""""""""""""""""""""""
 
-.. math::
-
-    P_{md} = P_{en}P_{an}P_{er}
- 
-Engine repair measure
-"""""""""""""""""""""
-
-In 2002 and 2003 the Dutch Coastguard collected data about drifting ships in the Dutch part of the North Sea. This data is presented in 
-:cite:`Tak_2004`. The derived engine repair measure is only applicable for a drifting ship. In total 57 ships drifted on an annual basis 
-according to this analysis.
+A drift event starts due to an engine failure. Depending on several factors, the time needed to repair the engine differs.
+The probability that the engine is not repaired after :math:`t` seconds is described by the engine repair function:
 
 .. math:: 
     :nowrap:
@@ -171,280 +54,215 @@ according to this analysis.
                 \end{cases} 
     \]              
             
-With :math:`t` in seconds. 
+This formula is presented in :cite:`Tak_2004` and is based on data from the Dutch Coastguard
+about drifting ships in the Dutch part of the North Sea.
 
-The engine repair measure requires the input variable :math:`t` to estimate the probability of a collision. Here, :math:`t` represents the 
-time interval between exiting a link or cell and colliding with a static object, as described in the :ref:`theory_area`. The distance between 
-the two is determined through the exposure calculation. Using the drift velocity, the duration of the drift event (:math:`t`) can be computed. 
-This velocity depends on the ship’s characteristics and environmental factors such as wind, waves, and (tidal) currents. The methodology is 
-further detailed in this section.  
+The engine-repair probability depends on the time available before the
+drifting vessel reaches the threatened object. The time-to-collision :math:`t` is obtained from the drift distance and the
+effective drift velocity.
+The drift velocity depends on the ship’s characteristics and environmental factors such as wind, waves, and (tidal) currents.
+The derivation of the general drift velocity is detailed in :ref:`ship_object_drift_velocity`.
+If tidal currents are modelled, the effective drift velocity becomes
+time dependent due to the varying tidal contribution.
 
-Wave and Wind
-'''''''''''''
+The effective drift velocity per timestep can be used to determine the available repair time
+and therefore directly influences the engine-repair probability.
 
-Drift velocity concept is derived from :cite:`Remery_1973`. During a drift event no propulsion forces act on the ship. The velocity is a result 
-of the equilibrium of the environmental forces acting on a ship body. These forces orginate from wind loads on the superstructure, wave drift 
-forces and tidal current loads on the hull. It is assumed that wind and wave drift forces are aligned. The tidal current velocity heading is 
-independent of the wind- and wave heading. The drift velocity vector of a ship is perpendicular to the ship's centreline.
-
-.. math::
-    :label: eq_sso_sum_forces
-
-    F_{w} + F_{s} - F_{d} = 0
-
-.. math:: 
-    :label: eq_sso_wind_force
-
-    F_{w}=\frac{1}{2}\rho_{air}A_{l}C_{w}v_{w}^2
-
-With:
-
-.. math:: 
-    :label: eq_sso_wind_lat
-
-    A_{l}=\left(H-T\right)L
-    
-.. math:: 
-    :label: eq_sso_drift_force
-
-    F_{s}=\frac{1}{16}\rho_{water}g{\zeta}^2LR^2  
-    
-.. math:: 
-    :label: eq_sso_current_force
-
-    F_{d}=\frac{1}{2}\rho_{water}TLC_{d}v_{d}^2
-
-.. math::
-    :label: eq_sso_drift_vel
-    
-    v_{d}=\sqrt{\frac{\rho_{air}}{\rho_{water}}\frac{A_{l}}{TL}\frac{C_{w}}{C_{d}}v_{w}^2+\frac{1}{8}\frac{{\zeta}^2g}{T}\frac{R^2}{C_{d}}} 
-
-The wave drift coefficent (:math:`R`) is based on empirical coefficients :cite:`Remery_1973` and applied for all ship types and classes.
-
-.. math:: 
-    :label: eq_sso_drift_R
-    
-    R = \begin{cases}
-          \begin{split}
-            -1.4736(kT)^3+2.4765(kT)^2-0.0315(kT) &\text{, for } kT\leq1 \\
-                                                 1 &\text{, for } kT>1 \\
-          \end{split}
-        \end{cases} 
-
-For deep water the wave number (:math:`k`) is:
-
-.. math::
-    :label: eq_sso_wave_num
-
-    k=\frac{(2\pi)^2}{T_{p}^2g}
-    
-.. table:: Wave peak period and wind speed for each Beaufort class
-
-    +----------------+---------------+---------------+
-    | Beaufort Class | :math:`T_{p}` | :math:`v_{w}` |
-    +================+===============+===============+
-    |   0            | NA            | NA            |
-    +----------------+---------------+---------------+
-    |   1            | 0.78          | 1.003         |
-    +----------------+---------------+---------------+
-    |   2            | 1.87          | 2.57          |
-    +----------------+---------------+---------------+
-    |   3            | 3.06          | 4.37          |
-    +----------------+---------------+---------------+
-    |   4            | 4.62          | 6.95          |
-    +----------------+---------------+---------------+
-    |   5            | 6.21          | 9.77          |
-    +----------------+---------------+---------------+
-    |   6            | 7.70          | 12.59         |
-    +----------------+---------------+---------------+
-    |   7            | 9.24          | 15.68         |
-    +----------------+---------------+---------------+
-    |   8            | 10.81         | 19.02         |
-    +----------------+---------------+---------------+
-    |   9            | 12.44         | 22.62         |
-    +----------------+---------------+---------------+
-    |  10            | 14.09         | 26.47         |
-    +----------------+---------------+---------------+
-    |  11            | 15.79         | 30.58         |
-    +----------------+---------------+---------------+   
-
-Tide
-''''
-
-The tide velocity cycle is simplified with a sine function. The low- and high tide values are set with the :math:`v_{l}` and the :math:`v_{h}` parameters.   
-
-.. math:: 
-    :label: eq_sso_tide_vel
-
-    v_{t}=\frac{v_{l}+v_{h}}{2}+\frac{v_{h}-v_{l}}{2}sin\left(\frac{2{\pi}t}{t_n}\right), \text{ with } t_n=45000s 
-
-Where :math:`t` is time in seconds.
-
-Finally, the drift speed is a superposition of the computed velocity due to wind and waves (:math:`v_{d}`) and projected tidal velocity 
-(:math:`v_{t}`). The tidal velocity vector is projected on the aligned wind- and wave vectors. The longitudinal component of this projection, 
-which acts in the longitudinal direction of the ship, is ignored. 
-
-The drift velocity vector is computed as follows:
-
-.. math::
-    :label: eq_sso_wave_vec
-    
-    \mathbf{v_d}= \begin{bmatrix}
-                    v_d\,cos\left( {\mu}_d \right)\\
-                    v_d\,sin\left( {\mu}_d \right)
-                  \end{bmatrix}
-
-The tidal velocity vector is computed as follows:
-    
-.. math::
-    :label: eq_sso_tide_vec
-    
-    \mathbf{v_t}= \begin{bmatrix}   
-                    v_t\,cos\left( {\mu}_t \right)\\
-                    v_t\,sin\left( {\mu}_t \right)
-                  \end{bmatrix}
-
-A scalar (:math:`a`) is computed to scale the unit vector of the drift velocity: 
-
-.. math::
-    :label: eq_sso_tide_sca
-    
-    a=\frac{\mathbf{v}_t \cdot \mathbf{v}_d}{\left\| \mathbf{v}_d \right\|}
-
-The projected tidal velocity vector is computed with the scalar from :math:numref:`eq_sso_tide_sca` and the normalized drift velocity vector 
-:math:numref:`eq_sso_wave_vec`.
-    
-.. math::
-    :label: eq_sso_tide_pro 
-
-    \textit{proj}_\mathbf{v_d}\mathbf{v_t}=a\hat{\mathbf{v}}{\mathbf{_d}}  
-    
-.. math::
-    :label: eq_sso_tide_pro_vec
-
-    \textit{proj}_\mathbf{v_d}\mathbf{v_t}=v_t\left( v_d cos(\mu_d)cos(\mu_t) + v_d sin(\mu_d)sin(\mu_t) \right) \hat{\mathbf{v}}{\mathbf{_d}}    
-
-The first term of :math:numref:`eq_sso_tide_pro_vec` can be substituted by :math:numref:`eq_sso_tide_vel`. The second term is a constant 
-and is for simplicity replaced by variable :math:`c` in the next equation.
-
-.. math::
-    :label: eq_sso_tide_pro_fun
-    
-    \textit{proj}_\mathbf{v_d}{v_t} = c\,v_t
-
-.. math::
-    :label: eq_sso_tide_int
-
-    s = \int_{t_0}^{t_1} \left( c\,v_t(t)+v_d \right) dt 
-
-In total thirteen initial starting conditions of the drift event in a tidal cycle are considered:
-
-.. math::
-    :label: eq_sso_tide_cycle
-
-    t_0 = \frac{n}{N}t_n, \text{ with } n \in \left\{0,1,2,..,12 \right\} \text{ and } N=13
-
-The elapsed time (:math:`t_1-t_0`) is computed with the Newton-Raphson method for each starting condition of :math:`t_0` by solving 
-:math:`t_1` numerically. 
+.. _measure_anchoring:
 
 Anchor deployment
 """""""""""""""""
+An anchor can be deployed to prevent the ship from drifting in the event of engine failure.
 
-An anchor can be deployed to prevent the ship from drifting in the event of engine failure. 
+.. list-table:: Probability of anchor failure by Beaufort scale
+   :header-rows: 1
+   :widths: 10 10
 
-.. table:: Probability of an anchor failure for each Beaufort scale
+   * - Beaufort Class
+     - :math:`P_{an}`
+   * - 0
+     - 0.010
+   * - 1
+     - 0.010
+   * - 2
+     - 0.010
+   * - 3
+     - 0.010
+   * - 4
+     - 0.035
+   * - 5
+     - 0.070
+   * - 6
+     - 0.126
+   * - 7
+     - 0.210
+   * - 8
+     - 0.350
+   * - 9
+     - 0.490
+   * - 10
+     - 0.630
+   * - 11
+     - 0.700
+   * - 12
+     - 1.000
 
-    +----------------+---------------+
-    | Beaufort Class | :math:`P_{an}`|
-    +----------------+---------------+
-    |   0            | 0.010         |
-    +----------------+---------------+
-    |   1            | 0.010         |
-    +----------------+---------------+
-    |   2            | 0.010         |
-    +----------------+---------------+
-    |   3            | 0.010         |
-    +----------------+---------------+
-    |   4            | 0.035         |
-    +----------------+---------------+
-    |   5            | 0.070         |
-    +----------------+---------------+
-    |   6            | 0.126         |
-    +----------------+---------------+
-    |   7            | 0.210         |
-    +----------------+---------------+
-    |   8            | 0.350         |
-    +----------------+---------------+
-    |   9            | 0.490         |
-    +----------------+---------------+
-    |  10            | 0.630         |
-    +----------------+---------------+
-    |  11            | 0.700         |
-    +----------------+---------------+
-    |  12            | 1.000         |
-    +----------------+---------------+
 
-Emergency Rescue Towing Vessel
-""""""""""""""""""""""""""""""
+.. _measure_ertv:
 
-.. note::
+Emergency Response Towing Vessel
+""""""""""""""""""""""""""""""""
 
-    Description will be updated in the near future by the newly developed model. 
+An Emergency Response Towing Vessel (ERTV) can be deployed to assist a drifting ship
+and thereby reduce the probability of a drift collision
+The model implemented in SAMSON is based on the concepts outlined in :cite:`Ertv_2024`.
 
-The coastguard can deploy an Emergency Rescue Towing Vessel (ERTV) to assist a drifting ship. 
+Multiple ERTVs can be modelled within a study area. Each ERTV is characterized by the following attributes:
 
-.. math:: 
-    :nowrap:
-    
-    \[
-    P_{er} = \begin{cases}
-               \begin{split}
-                 1.0 &\text{, disabled } \\
-                 0.x &\text{, enabled } 
-               \end{split}
-             \end{cases} 
-    \]              
+- The dispatch time: the time between the start of the drift incident and the departure of the ERTV (:math:`T_0`)
+- The location of the ERTV
+- The calm-water speed of the ERTV (:math:`v_0`)
+- The Beaufort wind-force range in which the ERTV is operational
+
+Model description
+'''''''''''''''''
+
+Consider a vessel that starts drifting towards an object :math:`O` under a wind force of :math:`B` Beaufort. Let :math:`T_{drift}` denote the time required for the vessel to drift from its current position to object :math:`O`.
+
+The ERTV is assumed to prevent the drift collision by establishing a towing connection before the drifting vessel reaches object :math:`O`.
+
+For each potential drift collision, the model selects the available ERTV with the shortest distance to the threatened object :math:`O`. Let :math:`D_{ertv}` denote the distance between the selected ERTV and object :math:`O`.
+
+The operational transit speed of the ERTV is assumed to decrease with increasing wind force. The speed at Beaufort scale :math:`B` is approximated by
+
+.. math::
+
+   v(B)=v_0\,f_{red}(B)
+
+where :math:`v_0` is the calm-water speed of the ERTV and :math:`f_{red}(B)` is a wind-dependent speed reduction factor.
+
+The reduction factor is defined as
+
+.. math::
+
+   f_{red}(B)=
+   \begin{cases}
+   1, & B < 5, \\
+   1 - 0.01171875(B-4)^2, &  5 \leq B \leq 12.
+   \end{cases}
+
+The resulting values are shown below.
+
+.. list-table:: Wind reduction factor by Beaufort scale
+   :header-rows: 1
+   :widths: 20 20
+
+   * - Beaufort scale
+     - Speed reduction factor (:math:`f_{red}`)
+   * - 0–4
+     - 1.00
+   * - 5
+     - 0.99
+   * - 6
+     - 0.95
+   * - 7
+     - 0.89
+   * - 8
+     - 0.81
+   * - 9
+     - 0.71
+   * - 10
+     - 0.58
+   * - 11
+     - 0.43
+   * - 12
+     - 0.25
+
+Assuming that the ERTV can travel directly to object :math:`O`, the response time of the selected ERTV is given by
+
+.. math::
+
+   T_{ertv}
+   =
+   T_0 +
+   \frac{D_{ertv}}
+        {v_0\,f_{red}(B)}
+
+where the first term represents the dispatch delay and the second term represents the travel time to the threatened object.
+
+Probability of successful intervention
+''''''''''''''''''''''''''''''''''''''''
+
+The probability that the ERTV successfully prevents the drift collision is computed as
+
+.. math::
+
+   P_{ERTV}
+   =
+   \begin{cases}
+   P_{conn}(B), & T_{ertv} < T_{drift}, \\
+   0, & T_{ertv} \geq T_{drift}.
+   \end{cases}
+
+The connection probability :math:`P_{conn}(B)` represents the probability that the ERTV
+successfully establishes a towing connection under wind force :math:`B`. These probabilities
+can be based on expert judgement or historical data.
+
+Model assumptions
+''''''''''''''''''
+
+The current implementation relies on the following simplifying assumptions:
+
+- The ERTV travels in a straight line to the threatened object.
+- The ERTV departs immediately after the dispatch time :math:`T_0`.
+- Weather conditions remain constant during the intervention.
+- Only a single ERTV is deployed for a given drift incident.
+- A successful intervention requires the ERTV to arrive before the drifting vessel reaches object :math:`O`.
+- The distance to the threatened object is used as a proxy for the intervention distance. The model does not explicitly simulate interception of the drifting vessel.
 
 Ram
 ^^^
 
-The avoidance function is the only measure to reduce the number of predicted ship object collision due to ram events:
-
-1.  Avoidance function (default enabled)
-
-2.  Pilot assistance (optionally)
-
-The ram measure probability (:math:`P_{mr}`) can be computed by combining the probabilities of the above measures as follows: 
-
-.. math::
-
-    P_{mr} = P_{av}P_{pi}
+.. _measure_avoidance:
 
 Avoidance function
 """"""""""""""""""
 
-The ram model has the avoidance function measure to reduce the probability of a collision due to a ram event. The probability is calculated as 
-follows:
-    
-.. math:: P_{av}=e^{-a\frac{x}{L}} \text{ , } a=0.1
+A ram event occurs due to a navigational error. Not all navigational errors result in a collision. In most cases
+the error is detected and acted upon. Nevertheless, a collision may still
+occur when the available time and distance are insufficient to avoid the
+object.
 
-Variable :math:`L` corresponds to the length of the ship. The value of :math:`x` is the distance between the static object and the intersection 
-of the course with the link from which the ram event started. 
+To account for this effect, SAMSON can apply an avoidance function.  The
+probability that a ram event results in a collision decreases with
+increasing ramming distance and depends on the ship length.
 
-Pilot assistance
-""""""""""""""""
+.. math::
 
-The pilot boards a ship and temporarily joins the crew to safely guide the passage of the ship. The pilot's knowledge and expertise 
-reduces the probability of an accident with a static object.
+    P_{av} = e^{-0.1\frac{d}{L}},
 
-.. math:: 
-    :nowrap:
-    
-    \[
-    P_{pi} = \begin{cases}
-               \begin{split}
-                 1.0 &\text{, disabled } \\
-                 0.x &\text{, enabled } 
-               \end{split}
-             \end{cases} 
-    \]   
+where:
+
+* :math:`d` is the ramming distance [m];
+* :math:`L` is the ship length [m].
+
+When the distance between ship and object increases, the probability that the
+object can be successfully avoided increases.
+
+.. note::
+    It can be observed that the avoidance function does not depend on the speed of the vessel. As a consequence,
+    the ram collision frequency for ships that sail at a lower speed can be relatively high compared to ships
+    sailing at a higher speed under otherwise identical conditions.
+
+    Further research is required to develop and validate an avoidance
+    model that incorporates both vessel manoeuvrability and speed.
+
+.. _measure_passing_distance:
+
+Minimum Passing Distance
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+The engine repair function and the avoidance function require the distance
+between drift/ram startpoint and the object to evaluate their effect.
+It can happen that this distance is very small. In this case, the minimum passing distance measure can be used to
+clip this distance to a minimum value (see :ref:`theory_model_parameters`).

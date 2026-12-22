@@ -1,0 +1,9 @@
+apiVersion: 0.0.1
+driftMeasures:
+  engineRepair: true
+  anchoring: true
+  passingDistance: true
+  ertv: false
+ramMeasures:
+  avoidance: true
+  passingDistance: true

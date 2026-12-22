@@ -5,7 +5,7 @@ channels:
   - https://proget.marin.local/conda/conda_marin_forge
   - nodefaults
 dependencies:
-  - anaconda-marin-subsetter=2025.4
+  - anaconda-marin-subsetter=2026.4.0
   - python
   - geopandas
   - numpy
@@ -14,4 +14,4 @@ dependencies:
   - matplotlib
   - seaborn
   - scipy
-  - xbench 4.7.8
+  - xbench 4.10.2

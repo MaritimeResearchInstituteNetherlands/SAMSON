@@ -389,6 +389,37 @@ TEST(sml_test, angleBounds_inRange)
 
 
 
+TEST(sml_test, angleBounds_overlap)
+{
+	sml::AngleBounds bounds0(0.0, 1.0, 1.0);
+	sml::AngleBounds bounds1(0.5, 1.5, 1.0);
+	sml::AngleBounds bounds2(2.0 * std::numbers::pi - 0.5, 0.5, 1.0);
+	sml::AngleBounds bounds3(0.1, 0.9, 0.8);
+	sml::AngleBounds bounds4(2.0 * std::numbers::pi - 0.5, 1.5, 2.0);
+	sml::AngleBounds bounds5(2.0, 3.0, 1.0);
+	sml::AngleBounds overlap;
+
+	EXPECT_TRUE(sml::getOverlap(overlap, bounds0, bounds1));
+	EXPECT_TRUE(overlap.getLowerBound() == 0.5);
+	EXPECT_TRUE(overlap.getUpperBound() == 1.0);
+	EXPECT_TRUE(overlap.getExtent() == 0.5);
+	EXPECT_TRUE(sml::getOverlap(overlap, bounds0, bounds2));
+	EXPECT_TRUE(overlap.getLowerBound() == 0.0);
+	EXPECT_TRUE(overlap.getUpperBound() == 0.5);
+	EXPECT_TRUE(overlap.getExtent() == 0.5);
+	EXPECT_TRUE(sml::getOverlap(overlap, bounds0, bounds3));
+	EXPECT_TRUE(overlap.getLowerBound() == 0.1);
+	EXPECT_TRUE(overlap.getUpperBound() == 0.9);
+	EXPECT_TRUE(overlap.getExtent() == 0.8);
+	EXPECT_TRUE(sml::getOverlap(overlap, bounds0, bounds4));
+	EXPECT_TRUE(overlap.getLowerBound() == 0.0);
+	EXPECT_TRUE(overlap.getUpperBound() == 1.0);
+	EXPECT_TRUE(overlap.getExtent() == 1.0);
+	EXPECT_FALSE(sml::getOverlap(overlap, bounds0, bounds5));
+}
+
+
+
 TEST(sml_test, angleBounds_a)
 {
 	// Simple test data
@@ -486,7 +517,6 @@ TEST(sml_test, angleBounds_merge)
 	EXPECT_LT(std::abs(sol.getLowerBound() - 0.0), accuracy);
 	EXPECT_LT(std::abs(sol.getUpperBound() - 2.0 * std::numbers::pi), accuracy);
 	EXPECT_LT(std::abs(sol.getExtent() - 2.0 * std::numbers::pi), accuracy);
-	// TODO mirror
 	// Alternative version #1
 	b0 = sml::AngleBounds(0.0, std::numbers::pi, std::numbers::pi);
 	b1 = sml::AngleBounds(std::numbers::pi, 2.0 * std::numbers::pi, std::numbers::pi);
@@ -494,7 +524,6 @@ TEST(sml_test, angleBounds_merge)
 	EXPECT_LT(std::abs(sol.getLowerBound() - 0.0), accuracy);
 	EXPECT_LT(std::abs(sol.getUpperBound() - 2.0 * std::numbers::pi), accuracy);
 	EXPECT_LT(std::abs(sol.getExtent() - 2.0 * std::numbers::pi), accuracy);
-	// TODO mirror
 	// Alternative version #2
 	b0 = sml::AngleBounds(1.0, std::numbers::pi + 1.0, std::numbers::pi);
 	b1 = sml::AngleBounds(std::numbers::pi + 1.0, 1.0, std::numbers::pi);
@@ -502,7 +531,6 @@ TEST(sml_test, angleBounds_merge)
 	EXPECT_LT(std::abs(sol.getLowerBound() - 0.0), accuracy);
 	EXPECT_LT(std::abs(sol.getUpperBound() - 2.0 * std::numbers::pi), accuracy);
 	EXPECT_LT(std::abs(sol.getExtent() - 2.0 * std::numbers::pi), accuracy);
-	// TODO mirror
 
 	// Connected boundaries
 	b0 = sml::AngleBounds(0.0, 0.4 * std::numbers::pi, 0.4 * std::numbers::pi);
@@ -720,10 +748,6 @@ TEST(sml_test, polygon_isInside)
 	EXPECT_FALSE(polygon2.isInside(sml::Vector2d(-2.0, 1.0)));			// Evaluated left of top edge
 	EXPECT_FALSE(polygon2.isInside(sml::Vector2d(0.0, 1.0)));			// Evaluated in the middle of the top edge
 }
-
-
-
-// TODO concave
 
 
 
@@ -1078,13 +1102,6 @@ TEST(sml_test, segments_singleObject)
 	vertices4.push_back({ 3.0 , 0.0 });
 	std::vector<sml::Segment> segments4 = sml::computeSegments(link, 0.0, vertices4);
 	EXPECT_EQ(segments4.size(), 0);
-}
-
-
-
-TEST(sml_test, segments_multipleObjects)
-{
-	// TODO the test where we need an extra point...
 }
 
 

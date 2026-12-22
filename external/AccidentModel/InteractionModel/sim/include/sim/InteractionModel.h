@@ -10,7 +10,7 @@
 
 #include "sim_export.h"
 #include <sim/InteractionTypes.h>
-#include <sim/IExposureModel.h>
+#include <sim/IModel.h>
 #include <tdb/TrafficDataBase.h>
 #include <sml/AngularDistributionFunction.h>
 
@@ -94,6 +94,7 @@ private:
 	{
 		if (m_parallel) {
 
+			// Create chunks, faster than parallel over the list itself
 			const auto processor_count = std::max(size_t(std::thread::hardware_concurrency()), size_t(1));
 			size_t groupSize = std::max(list.size() / processor_count, size_t(1));
 			std::vector<std::pair<size_t, size_t>> groups;
@@ -107,12 +108,6 @@ private:
 					function(list[i]);
 				}
 				});
-
-			// This seems slower:
-			//std::for_each(std::execution::par_unseq, list.begin(), list.end(), [&](const auto& item) {
-			//	LogVerbose("Computing exposure for " << item->getDescription());
-			//	item->computeExposures();
-			//	});
 		}
 		else {
 			std::for_each(std::execution::seq, list.begin(), list.end(), [&](std::unique_ptr<T>& item) {
@@ -175,7 +170,7 @@ private:
 	const tdb::TrafficDataBase& m_trafficDataBase;
 	const tdb::AreaModel& m_areaModel;
 	const tdb::TrafficModel& m_trafficModel;
-	sim::IExposureModel& m_exposureModel; // TODO rename it to implementationModel or something, find a new suitable name
+	sim::IModel& m_model;
 
 	// Model elements, traffic elements and single element interactions
 	std::vector<std::unique_ptr<Link>> m_links;				// Can contain traffic
@@ -188,34 +183,10 @@ private:
 	std::vector<std::unique_ptr<LinkObject>> m_linkObjects;
 	std::vector<std::unique_ptr<CellObject>> m_cellObjects;
 
-	// Broadphase interaction detection grid
-	// TODO: This is an optimisation technique and not directly required for the initial pipeline
-
 	// Flow control
 	bool m_parallel;
 	bool m_exposuresDone;
 	bool m_eventsDone;
 	bool m_collisionsDone;
 };
-
-
-
-
-
-//class InteractionInstance
-//{
-//public:
-//	InteractionInstance(const std::unique_ptr<InteractionModel>& baseModel)
-//		: m_baseModel(baseModel)
-//	{}
-//
-//
-//
-//private:
-//	const std::unique_ptr<InteractionModel>& m_baseModel;
-//
-//	// List of links/cells/objects (linklink etc?) that are removed from the computation
-//	// List of links/cells/objects (LinkLink etc?) that are added to the computation
-//	// List of interactions that need to be recomputed
-//};
 } // namespace sim

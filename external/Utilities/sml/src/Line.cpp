@@ -198,7 +198,6 @@ bool Line::isPointInsideLine(const sml::Vector2d& point) const
 
 double Line::distanceToPoint(const sml::Vector2d& point) const
 {
-	// Todo generalise this system solving
 	// Orthogonal to line
 	sml::Vector2d dir(-m_dir[1], m_dir[0]);
 

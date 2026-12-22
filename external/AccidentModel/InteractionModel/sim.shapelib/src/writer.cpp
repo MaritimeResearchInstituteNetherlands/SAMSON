@@ -12,8 +12,6 @@
 namespace sim {
 namespace shapelib {
 
-
-// Area writer. TODO is this really output data or is it considered to be still sort-of input? it does not need anything from interactionModel..
 AreaWriter::AreaWriter(std::filesystem::path path, const std::vector<std::unique_ptr<Link>>& links)
 {
 	sio::shapelib::ShapelibWriter writer(path);

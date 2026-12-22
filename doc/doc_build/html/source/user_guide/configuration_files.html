@@ -1,0 +1,811 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Configuration Files &#8212; SAMSON Documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b76e3c8a" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=79ddbcb4" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=ac9b3136"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'source/user_guide/configuration_files';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://srcdoc.marin.nl/SAMSON/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2026.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Running SAMSON" href="running_samson.html" />
+    <link rel="prev" title="Creating a SAMSON Area" href="creating_a_study_area.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.0" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="SAMSON Documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="SAMSON Documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../theory/index.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../verification/index.html">
+    Verification
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guidance/index.html">
+    Guidance
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../about/index.html">
+    About SAMSON
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../theory/index.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../verification/index.html">
+    Verification
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guidance/index.html">
+    Guidance
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../about/index.html">
+    About SAMSON
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="user_guide_getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="creating_a_study_area.html">Creating a SAMSON Area</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Configuration Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="running_samson.html">Running SAMSON</a></li>
+<li class="toctree-l1"><a class="reference internal" href="result_files.html">Results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exports.html">GIS Exports</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">User Guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Configuration Files</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="configuration-files">
+<span id="id1"></span><h1>Configuration Files<a class="headerlink" href="#configuration-files" title="Link to this heading">#</a></h1>
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
+<p>A SAMSON study is controlled through a collection of configuration
+files.
+These files define:</p>
+<ul class="simple">
+<li><p>Which datasets belong to the study.</p></li>
+<li><p>Which calculations are performed.</p></li>
+<li><p>Which mitigation measures are enabled.</p></li>
+<li><p>Where results are written.</p></li>
+<li><p>How execution is logged.</p></li>
+</ul>
+<p>The study data itself is stored in CSV files as described in
+<a class="reference internal" href="creating_a_study_area.html#user-guide-creating-area"><span class="std std-ref">Creating a SAMSON Area</span></a>. The configuration files tell SAMSON how
+those datasets should be used.</p>
+</section>
+<section id="configuration-overview">
+<h2>Configuration Overview<a class="headerlink" href="#configuration-overview" title="Link to this heading">#</a></h2>
+<p>A typical study uses three configuration files:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>config.yaml
+│
+└── measure_config.yaml
+
+actions.txt
+</pre></div>
+</div>
+<p>Where:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> defines the study configuration.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">measure_config.yaml</span></code> configures mitigation measures.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actions.txt</span></code> defines the operations performed by SAMSON.</p></li>
+</ul>
+<p>For information on executing a study, see <a class="reference internal" href="running_samson.html"><span class="doc">Running SAMSON</span></a>.</p>
+</section>
+<section id="config-yaml">
+<h2>config.yaml<a class="headerlink" href="#config-yaml" title="Link to this heading">#</a></h2>
+<p>The file <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> is the primary study configuration.</p>
+<p>It references the datasets required by the study and controls how
+SAMSON performs its calculations.</p>
+<section id="configuration-structure">
+<h3>Configuration Structure<a class="headerlink" href="#configuration-structure" title="Link to this heading">#</a></h3>
+<p>The file consists of five main sections:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>config.yaml
+
+├── General Settings
+├── Area Model
+├── Traffic Model
+├── Interaction Model
+└── Logger
+</pre></div>
+</div>
+</section>
+<section id="general-settings">
+<h3>General Settings<a class="headerlink" href="#general-settings" title="Link to this heading">#</a></h3>
+<p>The general settings control study-wide behaviour.
+Typical settings include:</p>
+<ul class="simple">
+<li><p>Configuration version.</p></li>
+<li><p>Input location.</p></li>
+<li><p>Output location.</p></li>
+<li><p>Export location.</p></li>
+<li><p>Parallel execution.</p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">inputLocation</span></code> acts as the root directory for all referenced
+datasets.</p>
+<p>For example:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">inputLocation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">\</span>
+
+<span class="nt">areaModel</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">links</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Area\links.csv</span>
+</pre></div>
+</div>
+<p>will load:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>\Area\links.csv
+</pre></div>
+</div>
+</section>
+<section id="area-model">
+<h3>Area Model<a class="headerlink" href="#area-model" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">areaModel</span></code> section references the datasets that define the
+physical study area.
+These datasets include:</p>
+<ul class="simple">
+<li><p>Network geometry.</p></li>
+<li><p>Traffic regions.</p></li>
+<li><p>Objects.</p></li>
+<li><p>Environmental conditions.</p></li>
+</ul>
+<p>The referenced files correspond directly to the area model described in
+<a class="reference internal" href="creating_a_study_area.html#user-guide-creating-area"><span class="std std-ref">Creating a SAMSON Area</span></a>.</p>
+</section>
+<section id="traffic-model">
+<h3>Traffic Model<a class="headerlink" href="#traffic-model" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">trafficModel</span></code> section references the datasets describing vessel
+traffic within the study area.
+These datasets define:</p>
+<ul class="simple">
+<li><p>Ship categories.</p></li>
+<li><p>Traffic on links.</p></li>
+<li><p>Traffic in cells.</p></li>
+</ul>
+<p>Together they determine where vessels operate and how often they
+appear within the study.</p>
+</section>
+<section id="interaction-model">
+<h3>Interaction Model<a class="headerlink" href="#interaction-model" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">interactionModel</span></code> section defines the datasets required to
+convert traffic into exposures, events and collisions.
+The interaction model references:</p>
+<ul class="simple">
+<li><p>Traffic characteristics.</p></li>
+<li><p>Causation factors.</p></li>
+<li><p>Measures.</p></li>
+</ul>
+<p>These datasets form the connection between the study inputs and the risk
+calculations described in the theory documentation.</p>
+</section>
+<section id="logger">
+<h3>Logger<a class="headerlink" href="#logger" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">logger</span></code> section controls the logging output produced during
+execution.</p>
+<p>Example:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">logger</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">fileName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">samson.log</span>
+<span class="w">  </span><span class="nt">logLevel</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">warning</span>
+</pre></div>
+</div>
+<p>Supported log levels are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">debug</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">info</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">warning</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">error</span></code></p></li>
+</ul>
+<p>Further information is provided in <a class="reference internal" href="running_samson.html"><span class="doc">Running SAMSON</span></a>.</p>
+</section>
+<section id="example">
+<h3>Example<a class="headerlink" href="#example" title="Link to this heading">#</a></h3>
+<p>A simplified example configuration is shown below:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0.2</span>
+
+<span class="nt">inputLocation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">\</span>
+<span class="nt">outputLocation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">\Results\</span>
+<span class="nt">exportLocation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">\Export\</span>
+
+<span class="nt">areaModel</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">vertices</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Area\vertices.csv</span>
+<span class="w">  </span><span class="nt">links</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Area\links.csv</span>
+<span class="w">  </span><span class="nt">objects</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Area\objects.csv</span>
+
+<span class="nt">trafficModel</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">shipCategories</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Traffic\shipcategories.csv</span>
+<span class="w">  </span><span class="nt">shipsOnLinks</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Traffic\shiplinks.csv</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="measure-config-yaml">
+<span id="id2"></span><h2>measure_config.yaml<a class="headerlink" href="#measure-config-yaml" title="Link to this heading">#</a></h2>
+<p>The file <code class="docutils literal notranslate"><span class="pre">measure_config.yaml</span></code> controls which mitigation measures are
+active during a study.</p>
+<p>Measures influence the transition from events to collisions. Individual
+measures can be enabled or disabled to evaluate their effect on the
+predicted accident frequencies.</p>
+<p>For a detailed description of the underlying models and assumptions, see
+<a class="reference internal" href="../theory/theory_measures.html#theory-measures"><span class="std std-ref">Measures</span></a>.</p>
+<section id="drift-measures">
+<h3>Drift Measures<a class="headerlink" href="#drift-measures" title="Link to this heading">#</a></h3>
+<p>Drift measures reduce the probability that a drifting vessel collides with an object.
+The following drift measures are available:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">engineRepair</span></code> (Enables the <a class="reference internal" href="../theory/theory_measures.html#measure-engine-repair"><span class="std std-ref">Engine repair function</span></a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">anchoring</span></code> (Enables <a class="reference internal" href="../theory/theory_measures.html#measure-anchoring"><span class="std std-ref">Anchor deployment</span></a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">passingDistance</span></code> (Enables the <a class="reference internal" href="../theory/theory_measures.html#measure-passing-distance"><span class="std std-ref">Minimum Passing Distance</span></a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ertv</span></code> (Enables the <a class="reference internal" href="../theory/theory_measures.html#measure-ertv"><span class="std std-ref">Emergency Response Towing Vessel</span></a>).</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the <code class="docutils literal notranslate"><span class="pre">ertv</span></code> is enabled, the required input files should be configured (see <a class="reference internal" href="creating_a_study_area.html#user-guide-ertv"><span class="std std-ref">Emergency Response Towing Vessel</span></a>).
+The other measures do not require additional configuration.
+They are part of the SAMSON standard model.</p>
+</div>
+</section>
+<section id="ram-measures">
+<h3>Ram Measures<a class="headerlink" href="#ram-measures" title="Link to this heading">#</a></h3>
+<p>Ram measures reduce the probability that a ramming vessel collides with an object.
+The following ram measures are available:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">avoidance</span></code>  (Enables the <a class="reference internal" href="../theory/theory_measures.html#measure-avoidance"><span class="std std-ref">Avoidance function</span></a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">passingDistance</span></code> (Enables the <a class="reference internal" href="../theory/theory_measures.html#measure-passing-distance"><span class="std std-ref">Minimum Passing Distance</span></a>).</p></li>
+</ul>
+</section>
+<section id="id3">
+<h3>Example<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0.1</span>
+
+<span class="nt">driftMeasures</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">engineRepair</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">anchoring</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">passingDistance</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">ertv</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+
+<span class="nt">ramMeasures</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">avoidance</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</pre></div>
+</div>
+<p>In this configuration the engine repair and anchoring measures are
+applied to drift events. For ram events,
+the avoidance model is enabled.</p>
+</section>
+</section>
+<section id="actions-txt">
+<h2>actions.txt<a class="headerlink" href="#actions-txt" title="Link to this heading">#</a></h2>
+<p>The file <code class="docutils literal notranslate"><span class="pre">actions.txt</span></code> defines the operations that SAMSON performs.
+Actions are executed sequentially.</p>
+<section id="supported-actions">
+<h3>Supported Actions<a class="headerlink" href="#supported-actions" title="Link to this heading">#</a></h3>
+<p>Common actions are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">load</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">compute</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">save</span></code></p></li>
+</ul>
+</section>
+<section id="id4">
+<h3>Example<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>load TrafficDataBase
+save TrafficDataBase area shapefile
+
+compute TrafficDataBase exposure
+compute TrafficDataBase event
+compute TrafficDataBase collision
+
+save TrafficDataBase results csv
+</pre></div>
+</div>
+<p>This workflow:</p>
+<ol class="arabic simple">
+<li><p>Loads the study.</p></li>
+<li><p>Exports the defined area to shapefiles.</p></li>
+<li><p>Computes exposures.</p></li>
+<li><p>Computes events.</p></li>
+<li><p>Computes collisions.</p></li>
+<li><p>Exports the results.</p></li>
+</ol>
+</section>
+</section>
+<section id="case-structure">
+<h2>Case Structure<a class="headerlink" href="#case-structure" title="Link to this heading">#</a></h2>
+<p>A typical SAMSON case contains:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>MyCase/
+│
+├── config.yaml
+├── measure_config.yaml
+├── actions.txt
+│
+├── Area/
+├── Traffic/
+├── ModelData/
+├── Causation/
+├── Measures/
+│
+├── Results/
+└── Export/
+</pre></div>
+</div>
+<p>And a config.yaml file for a complete SAMSON study looks like this:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0.2</span>
+<span class="nt">inputLocation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">\</span>
+<span class="nt">outputLocation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">\Results\</span>
+<span class="nt">exportLocation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">\Export\</span>
+<span class="nt">parallel</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">areaModel</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">vertices</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Area\vertices.csv</span>
+<span class="w">  </span><span class="nt">waypoints</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Area\waypoints.csv</span>
+<span class="w">  </span><span class="nt">links</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Area\links.csv</span>
+<span class="w">  </span><span class="nt">cells</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Area\cells.csv</span>
+<span class="w">  </span><span class="nt">objects</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Area\objects.csv</span>
+<span class="w">  </span><span class="nt">weatherstations</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Area\weatherstations.csv</span>
+<span class="w">  </span><span class="nt">windstrength</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Area\windstrength.csv</span>
+<span class="w">  </span><span class="nt">winddirection</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Area\winddirection.csv</span>
+<span class="w">  </span><span class="nt">current</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Area\current.csv</span>
+<span class="w">  </span><span class="nt">tide</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Area\tide.csv</span>
+<span class="nt">trafficModel</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">shipCategories</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Traffic\shipcategories.csv</span>
+<span class="w">  </span><span class="nt">shipsOnLinks</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Traffic\shiplinks.csv</span>
+<span class="w">  </span><span class="nt">shipsOnCells</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Traffic\shipcells.csv</span>
+<span class="nt">interactionModel</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sem</span>
+<span class="w">  </span><span class="nt">measuresConfig</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">measure_config.yaml</span>
+<span class="w">  </span><span class="nt">shipLinkData</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelData\shiplinkdata.csv</span>
+<span class="w">  </span><span class="nt">shipCellData</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelData\shipcelldata.csv</span>
+<span class="w">  </span><span class="nt">causationFactors</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Causation\causationfactors.csv</span>
+<span class="nt">logger</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">fileName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">samson.log</span>
+<span class="w">  </span><span class="nt">logLevel</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">warning</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-overview">Configuration Overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#config-yaml">config.yaml</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-structure">Configuration Structure</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#general-settings">General Settings</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#area-model">Area Model</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#traffic-model">Traffic Model</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interaction-model">Interaction Model</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#logger">Logger</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example">Example</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#measure-config-yaml">measure_config.yaml</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#drift-measures">Drift Measures</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ram-measures">Ram Measures</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Example</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#actions-txt">actions.txt</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#supported-actions">Supported Actions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Example</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#case-structure">Case Structure</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

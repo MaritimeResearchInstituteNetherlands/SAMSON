@@ -28,10 +28,14 @@ bool PolylineClipper::clip(const Vertices& polyLine, const sml::Line& line, std:
 	sml::Vector2d dir(-line.getDir()[1], line.getDir()[0]); // Orthogonal direction to the line
 	line.computeIntersection(polyLine[0], dir, result);
 	bool inside = result[1] < 0;
+	bool hasOverlap = result[0] >= 0 && result[0] <= line.getLength();
 	size_t numInside = 0;
 	// Cut the polyline in pieces
 	for (size_t i = 1; i < polyLine.size(); i++) {
 		line.computeIntersection(polyLine[i], dir, result);
+		if (result[0] >= 0 && result[0] <= line.getLength()) {
+			hasOverlap = true;
+		}
 		if (inside != result[1] < 0) {
 			// Compute intersection
 			sml::Vector2d dir = (polyLine[i] - newPolyLines.back().back());
@@ -61,6 +65,6 @@ bool PolylineClipper::clip(const Vertices& polyLine, const sml::Line& line, std:
 	}
 
 	// Return true if clipping is required
-	return newPolyLines.size() > 1;
+	return newPolyLines.size() > 1 && hasOverlap;
 } 
 } // namespace sml 

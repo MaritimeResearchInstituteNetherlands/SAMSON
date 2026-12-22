@@ -9,8 +9,6 @@
 #include <sim/InteractionModel.h>
 #include <algorithm>
 #include <cmath>
-
-#include <sml/Point.h>
 #include <sml/GeoUtils.h>
 #include <sio/csv/csv_iarchive.h>
 #include <sio/csv/csv_oarchive.h>
@@ -22,7 +20,7 @@ InteractionModel::InteractionModel(tdb::TrafficDataBase& trafficDataBase)
 	: m_trafficDataBase(trafficDataBase)
 	, m_areaModel(trafficDataBase.getAreaModel())
 	, m_trafficModel(trafficDataBase.getTrafficModel())
-	, m_exposureModel(dynamic_cast<sim::IExposureModel&>(*trafficDataBase.getExposureModel()))
+	, m_model(dynamic_cast<sim::IModel&>(*trafficDataBase.getAccidentModel()))
 	, m_exposuresDone(false)
 	, m_eventsDone(false)
 	, m_collisionsDone(false)
@@ -37,7 +35,7 @@ InteractionModel::InteractionModel(tdb::TrafficDataBase& trafficDataBase)
 void InteractionModel::setup()
 {
 	// Generic model setup
-	m_exposureModel.setup(m_areaModel, m_trafficModel);
+	m_model.setup(m_areaModel, m_trafficModel);
 
 	// Create the model elements
 	createModelLinks();
@@ -123,7 +121,7 @@ void InteractionModel::createModelLinks()
 	const auto& vertices = m_areaModel.getVertices().getIndexedData();
 	for (size_t index = 0; index < links.size(); index++) {
 		const auto& link = links.get(index);
-		auto modelLink = m_exposureModel.createLink(index, link, m_trafficDataBase);
+		auto modelLink = m_model.createLink(index, link, m_trafficDataBase);
 
 		// Collect the link coordinates from the area database and store them
 		size_t startVertex = wayPoints.get(link->getStart())->getVertexUID();
@@ -148,7 +146,7 @@ void InteractionModel::createModelCells()
 	for (size_t index = 0; index < cells.size(); index++) {
 		const auto& cell = cells.get(index);
 
-		auto modelCell = m_exposureModel.createCell(index, cell, m_trafficDataBase);
+		auto modelCell = m_model.createCell(index, cell, m_trafficDataBase);
 
 		// Collect the cell coordinates from the area database
 		const auto& vertices = m_areaModel.getVertices();
@@ -180,7 +178,7 @@ void InteractionModel::createModelObjects()
 			coordinates.push_back({vertex->getLatitude(), vertex->getLongitude()});
 		}
 
-		auto modelObject = m_exposureModel.createObject(index, object, coordinates);
+		auto modelObject = m_model.createObject(index, object, coordinates);
 
 
 
@@ -211,7 +209,7 @@ void InteractionModel::loadTrafficOnLinks()
 			LogWarning(" Link " << item->getLinkUid() << " in shiplink " << item->getUID() << " can't be found. ");
 			continue;
 		}
-		size_t shipLinkDataIndex = m_exposureModel.getShipLinkDataIndex(item->getShipLinkDataUid());
+		size_t shipLinkDataIndex = m_model.getShipLinkDataIndex(item->getShipLinkDataUid());
 		size_t shipCategoryIndex = m_trafficModel.getShipCategories().getIndex(item->getShipCategoryUid());
 		m_links[linkIndex]->addShip(index, shipLinkDataIndex, shipCategoryIndex);
 		//std::cout << "Adding ship " << item->getShipUid() << " on link " << item->getLinkUid() << " with data " << item->getShipLinkDataUid()
@@ -236,10 +234,9 @@ void InteractionModel::loadTrafficOnCells()
 			LogWarning("Cell " << item->getCellUid() << " in shipcell " << item->getUID() << " can't be found. ");
 			continue;
 		}
-		size_t shipCellDataIndex = m_exposureModel.getShipCellDataIndex(item->getShipCellDataUid());
+		size_t shipCellDataIndex = m_model.getShipCellDataIndex(item->getShipCellDataUid());
 		size_t shipCategoryIndex = m_trafficModel.getShipCategories().getIndex(item->getShipCategoryUid());
 		m_cells[cellIndex]->addShip(index, shipCellDataIndex, shipCategoryIndex);
-		// TODO the output of the data should not output shipcat, but shiplink and shipcell
 	}
 }
 
@@ -266,13 +263,12 @@ void InteractionModel::finalisePairEntities()
 
 void InteractionModel::createPairInteractions()
 {
-	// TODO If you want to do this parallel for_each can perhaps better be done on the outerloop that on the interloop, such that the interloop tasks are not too small
 	// LinkLink: A link may only interact in pairs. Only loop over the active links
 	for (auto linkA = m_links.begin(); linkA != m_links.end(); linkA++) {
 		std::for_each(std::execution::seq, std::next(linkA), m_links.end(), [&](const std::unique_ptr<sim::Link>& linkB)
 			{
-				if (m_exposureModel.isLinkLinkPair((**linkA), *linkB)) {
-					auto indicatorLinkLink = m_exposureModel.createLinkLink(**linkA, *linkB, m_trafficDataBase);
+				if (m_model.isLinkLinkPair((**linkA), *linkB)) {
+					auto indicatorLinkLink = m_model.createLinkLink(**linkA, *linkB, m_trafficDataBase);
 					LogVerbose("Creating linklink interaction between link " << (*linkA)->getUID() << " and " << linkB->getUID());
 					double dot = linkA->get()->getDirection() * linkB->getDirection();
 					double angle;
@@ -293,9 +289,9 @@ void InteractionModel::createPairInteractions()
 	// LinkCell
 	for (const auto& link : m_links) {
 		for (const auto& cell : m_cells) {
-			if (m_exposureModel.isLinkCellPair(*link.get(), *cell.get())) {
+			if (m_model.isLinkCellPair(*link.get(), *cell.get())) {
 				LogVerbose("Creating linkcell interaction with link " << link->getUID() << " and cell " << cell->getUID());
-				m_linkCells.push_back(std::move(m_exposureModel.createLinkCell(*link, *cell, m_trafficDataBase)));
+				m_linkCells.push_back(std::move(m_model.createLinkCell(*link, *cell, m_trafficDataBase)));
 			}
 		}
 	}
@@ -305,7 +301,7 @@ void InteractionModel::createPairInteractions()
 		// Get a list of interacting objects
 		std::vector<const sim::Object*> interactingObjects;
 		for (auto object = m_objects.begin(); object != m_objects.end(); object++) {
-			if (m_exposureModel.isLinkObjectPair((*link)->getIndex(), (*object)->getIndex())) {
+			if (m_model.isLinkObjectPair((*link)->getIndex(), (*object)->getIndex())) {
 				interactingObjects.push_back((*object).get());
 			}
 		}
@@ -320,7 +316,7 @@ void InteractionModel::createPairInteractions()
 			tdb::WeatherstationScheme::UidType wsUid = findClosestWeatherStation(origin);
 			const auto& wsScheme = m_areaModel.getWeatherstations().get(wsUid);
 			LogVerbose("Creating linkObject with link " << (*link)->getUID());
-			auto linkObject = m_exposureModel.createLinkObject(**link, m_trafficDataBase, *wsScheme);
+			auto linkObject = m_model.createLinkObject(**link, m_trafficDataBase, *wsScheme);
 			for (auto object : interactingObjects) {
 				LogVerbose("Adding object " << object->getUID() << " to linkObject with link " << (*link)->getUID());
 				linkObject->addObject(object);
@@ -334,7 +330,7 @@ void InteractionModel::createPairInteractions()
 		// Get a list of interacting objects
 		std::vector<const sim::Object*> interactingObjects;
 		for (auto object = m_objects.begin(); object != m_objects.end(); object++) {
-			if (m_exposureModel.isCellObjectPair((*cell)->getIndex(), (*object)->getIndex())) {
+			if (m_model.isCellObjectPair((*cell)->getIndex(), (*object)->getIndex())) {
 				interactingObjects.push_back((*object).get());
 			}
 		}
@@ -348,7 +344,7 @@ void InteractionModel::createPairInteractions()
 
 			// Create the interaction
 			LogVerbose("Creating cellObject with cell " << (*cell)->getUID());
-			auto cellObject = m_exposureModel.createCellObject(**cell, m_trafficDataBase, *wsScheme);
+			auto cellObject = m_model.createCellObject(**cell, m_trafficDataBase, *wsScheme);
 			for (auto object : interactingObjects) {
 				LogVerbose("Adding object " << object->getUID() << " to linkObject with cell " << (*cell)->getUID());
 				cellObject->addObject(object);

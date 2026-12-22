@@ -13,7 +13,6 @@
 #pragma once
 
 #include <sml/Coordinate.h>
-#include <sml/Point.h>
 #include <sml/Dimension.h>
 
 #include <utility>

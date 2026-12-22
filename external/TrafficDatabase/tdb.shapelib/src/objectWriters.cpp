@@ -26,7 +26,7 @@ LinkObjectWriter::LinkObjectWriter(const IndexedLinks& links, const IndexedWaypo
 }
 
 
-// TODO make a base version
+
 CellObjectWriter::CellObjectWriter(const IndexedCells& cells, const IndexedVertices& vertices)
 	: m_cells(cells)
 	, m_vertices(vertices)

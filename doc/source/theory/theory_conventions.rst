@@ -15,18 +15,20 @@ Reference Frames
 
 Ship position, heading, and static-object locations on a nautical map
 are presented in a geographic coordinate system
-(`WGS‑84 <https://en.wikipedia.org/wiki/World_Geodetic_System>`_). A
+(`WGS‑84 <https://en.wikipedia.org/wiki/World_Geodetic_System>`_). A local
 conversion to a Cartesian coordinate system is required for exposure
 computations. The exposure models are based on a 2D model with three
 degrees of freedom (3DoF), denoted as :math:`x`, :math:`y`, and
-:math:`\psi`. In grounding calculations, one could argue for a 2.5D
-approach, since ship draft and local water depth are taken into account.
+:math:`\psi`. In ship-object calculations, one could argue for a 2.5D
+approach, since the height of the ship can be taken into account.
 
 A right-handed Cartesian coordinate system is used. A distinction is
 made between the Global Coordinate System (GCS) and the Local Coordinate
 System (LCS). The GCS represents the world coordinate system, while the
-LCS represents the coordinate system of objects such as ships, cells,
+LCS represents the coordinate system of elements such as ships, cells,
 and links.
+
+.. _theory_enu:
 
 Global frame of reference
 ~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -64,9 +66,7 @@ Units
 
 Units follow the International System of Units (SI). These units are
 used throughout all algorithms, as well as in all input and output
-properties.
-
-:numref:`tab:Base-SI-units` lists the base SI units.
+properties. :numref:`tab:Base-SI-units` lists the base SI units.
 
 .. _tab:Base-SI-units:
 .. table:: Base SI units
@@ -88,24 +88,4 @@ The derived SI units are listed in :numref:`tab:Derived-SI-units`.
     Quantity name      Unit symbol    Unit name SI base units
     ================== ============== ========= ==========================
     Angle              :math:`rad`    Radian    :math:`m\ m^{-1}`
-    Energy, work, heat :math:`J`      Joule     :math:`kg\ m^{2}\ s^{-2}`
     ================== ============== ========= ==========================
-
-Constants
----------
-
-The applicable constants, including their SI units and values, are
-listed in :numref:`tab:Constants`.
-
-.. _tab:Constants:
-.. table:: Constants
-
-    ============================== ================== ========
-    Constant                       Units              Value
-    ============================== ================== ========
-    Gravitational acceleration     :math:`m\ s^{-2}`    -9.813
-    Water density                  :math:`kg\ m^{-3}`  1025.0
-    Air density                    :math:`kg\ m^{-3}`     1.23
-    Lateral hull drag coefficient  :math:`-`              0.80
-    Lateral wind drag coefficient  :math:`-`              0.90
-    ============================== ================== ========

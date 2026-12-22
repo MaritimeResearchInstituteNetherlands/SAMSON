@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Finding the wind angle &#8212; SAMSON Documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b76e3c8a" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=79ddbcb4" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=ac9b3136"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'source/developers/finding_the_wind_angle';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://srcdoc.marin.nl/SAMSON/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2026.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.0" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="SAMSON Documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="SAMSON Documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../theory/index.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../verification/index.html">
+    Verification
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guidance/index.html">
+    Guidance
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../about/index.html">
+    About SAMSON
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../theory/index.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../verification/index.html">
+    Verification
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guidance/index.html">
+    Guidance
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../about/index.html">
+    About SAMSON
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Finding the wind angle</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="finding-the-wind-angle">
+<h1>Finding the wind angle<a class="headerlink" href="#finding-the-wind-angle" title="Link to this heading">#</a></h1>
+<p>The drift velocity of a ship is decomposed into three distinct components:</p>
+<div class="math notranslate nohighlight" id="equation-eq-ve-drift">
+<span class="eqno">()<a class="headerlink" href="#equation-eq-ve-drift" title="Link to this equation">#</a></span>\[v_{\textrm{drift}} \boldsymbol{e}_{\textrm{drift}} =
+v_{\textrm{current}} \boldsymbol{e}_{\textrm{current}}
++ v_{\textrm{drag}} \boldsymbol{e}_{\textrm{wind}}
++ v_{\textrm{tide}} \boldsymbol{e}_{\textrm{drift}}\]</div>
+<p>Here <span class="math notranslate nohighlight">\(\boldsymbol{e}\)</span> represent a unit direction vector, <span class="math notranslate nohighlight">\(|\boldsymbol{e}| = 1\)</span>. The tide is only taken in the direction of the drift
+velocity. This can be rewritten as</p>
+<div class="math notranslate nohighlight" id="equation-eq-ve-drift-tide">
+<span class="eqno">()<a class="headerlink" href="#equation-eq-ve-drift-tide" title="Link to this equation">#</a></span>\[(v_{\textrm{drift}} - v_{\textrm{tide}})\boldsymbol{e}_{\textrm{drift}} =
+v_{\textrm{current}} \boldsymbol{e}_{\textrm{current}}
++ v_{\textrm{drag}} \boldsymbol{e}_{\textrm{wind}}\]</div>
+<p>Divide by <span class="math notranslate nohighlight">\(v_{\textrm{drag}}\)</span> Renaming the first part to <span class="math notranslate nohighlight">\(v_e\)</span> yields</p>
+<div class="math notranslate nohighlight" id="equation-eq-ve-equation">
+<span class="eqno">()<a class="headerlink" href="#equation-eq-ve-equation" title="Link to this equation">#</a></span>\[v_{\textrm{e}} \boldsymbol{e}_{\textrm{drift}} =
+R \boldsymbol{e}_{\textrm{current}}
++ \boldsymbol{e}_{\textrm{wind}},\]</div>
+<p>with <span class="math notranslate nohighlight">\(R = \frac{v_{\textrm{current}}}{v_{\textrm{drag}}}\)</span>. Given a drift angle, windscale <span class="math notranslate nohighlight">\(S\)</span> and a current <span class="math notranslate nohighlight">\(C\)</span>, the
+values for the current and drag velocties can be computed as well as the current direction. It is assumed that in most cases the tide
+is not a dominant contributor and on average is zero. This leaves the equation with two unknowns, <span class="math notranslate nohighlight">\(v_{\textrm{e}}\)</span> and the angle
+of the wind <span class="math notranslate nohighlight">\(\theta_{\textrm{wind}}\)</span>. In theory this system can be solved, however it is possible that there is no solution.
+This is the case when the drag velocity can not overcome the current velocity in the orthogonal drift direction. This implies
+that the ship can never drift into the direction of the chosen drift angle and the probability of drifting in that direction is zero.</p>
+<p>To compute this system of equations first multiply Eq. <a class="reference internal" href="#equation-eq-ve-equation">()</a> with <span class="math notranslate nohighlight">\(\boldsymbol{e}_{\textrm{drift}}\)</span> and noting that the
+dot product between the same unit vectors is one, leading to</p>
+<div class="math notranslate nohighlight" id="equation-eq-ve-one">
+<span class="eqno">()<a class="headerlink" href="#equation-eq-ve-one" title="Link to this equation">#</a></span>\[v_e = R a_0 + a_1,\]</div>
+<p>with <span class="math notranslate nohighlight">\(a_0 = \boldsymbol{e}_{\textrm{current}} \cdot \boldsymbol{e}_{\textrm{drift}}\)</span> and <span class="math notranslate nohighlight">\(a_1 = \boldsymbol{e}_{\textrm{wind}} \cdot \boldsymbol{e}_{\textrm{drift}}\)</span>.
+This can be repeated by multiplying Eq. <a class="reference internal" href="#equation-eq-ve-equation">()</a> with <span class="math notranslate nohighlight">\(\boldsymbol{e}_{\textrm{current}}\)</span> and <span class="math notranslate nohighlight">\(\boldsymbol{e}_{\textrm{wind}}\)</span> leading
+to the equations</p>
+<div class="math notranslate nohighlight" id="equation-eq-ve-two">
+<span class="eqno">()<a class="headerlink" href="#equation-eq-ve-two" title="Link to this equation">#</a></span>\[v_e a_0 = R + a_2\]</div>
+<div class="math notranslate nohighlight" id="equation-eq-ve-three">
+<span class="eqno">()<a class="headerlink" href="#equation-eq-ve-three" title="Link to this equation">#</a></span>\[v_e a_1 = R a_2 + 1\]</div>
+<p>where <span class="math notranslate nohighlight">\(a_2 = \boldsymbol{e}_{\textrm{current}} \cdot \boldsymbol{e}_{\textrm{wind}}\)</span>.</p>
+<p>Next <span class="math notranslate nohighlight">\(v_e\)</span> can be eliminated be substituting Eq. <a class="reference internal" href="#equation-eq-ve-one">()</a> into Eq. <a class="reference internal" href="#equation-eq-ve-two">()</a> and Eq. <a class="reference internal" href="#equation-eq-ve-three">()</a>,</p>
+<div class="math notranslate nohighlight" id="equation-eq-r-one">
+<span class="eqno">()<a class="headerlink" href="#equation-eq-r-one" title="Link to this equation">#</a></span>\[R a_0^2 + a_0 a_1 = R + a_2\]</div>
+<p>and,</p>
+<div class="math notranslate nohighlight" id="equation-eq-r-two">
+<span class="eqno">()<a class="headerlink" href="#equation-eq-r-two" title="Link to this equation">#</a></span>\[R a_0 a_1 + a_1^2 =  R a_2 + 1\]</div>
+<p>Note that Eq. <a class="reference internal" href="#equation-eq-r-one">()</a> can eliminate <span class="math notranslate nohighlight">\(a_2\)</span> from Eq. <a class="reference internal" href="#equation-eq-r-two">()</a> in a straightforward manner,</p>
+<div class="math notranslate nohighlight" id="equation-eq-solution">
+<span class="eqno">()<a class="headerlink" href="#equation-eq-solution" title="Link to this equation">#</a></span>\[a_1^2 = R^2 (a_0^2 - 1) + 1.\]</div>
+<p>The variable <span class="math notranslate nohighlight">\(a_1\)</span> is now expressed in known quantities and the system is solved. The wind direction vector can now be computed by
+combining Eq. <a class="reference internal" href="#equation-eq-solution">()</a>, Eq. <a class="reference internal" href="#equation-eq-ve-one">()</a> and Eq. <a class="reference internal" href="#equation-eq-ve-equation">()</a>. Taking the atan2 of this vector will yield
+the angle.</p>
+<p>It is possible that <span class="math notranslate nohighlight">\(a_1^2\)</span> becomes negative. In these cases there exist no solution. Those are cases where
+<span class="math notranslate nohighlight">\(v_{\textrm{current}}\)</span> and <span class="math notranslate nohighlight">\(v_{\textrm{drag}}\)</span> can not compensate the velocity components in the orthogonal direction
+of <span class="math notranslate nohighlight">\(\boldsymbol{e}_{\textrm{drift}}\)</span>. The limiting value of the ratio of these velocities can be estimated by setting <span class="math notranslate nohighlight">\(a_1\)</span> to zero
+in Eq. <a class="reference internal" href="#equation-eq-solution">()</a>,</p>
+<div class="math notranslate nohighlight" id="equation-eq-rlim">
+<span class="eqno">()<a class="headerlink" href="#equation-eq-rlim" title="Link to this equation">#</a></span>\[R_{\textrm{lim}} = \sqrt{\frac{1}{1 - a_0^2}}\]</div>
+<p>Note that <span class="math notranslate nohighlight">\(a_0 \in [-1,1]\)</span> and so <span class="math notranslate nohighlight">\(R_{\mathrm{lim}} \in [1,\infty]\)</span>. When <span class="math notranslate nohighlight">\(R &lt; 1\)</span> the solution is always stable.
+In cases where <span class="math notranslate nohighlight">\(R &gt; R_{\mathrm{lim}}\)</span> there will be no net velocity in the direction of the drift angle possible and hence any
+given winddirection will give no collision. These drift angles can be neglected. Observe that this equation can also be reverted,
+solving for the admissible <span class="math notranslate nohighlight">\(a_0\)</span> values given the current and drag velocities.</p>
+<p>An alternative way to compute the angle, without resorting to vectors is:</p>
+<div class="math notranslate nohighlight" id="equation-eq-b1">
+<span class="eqno">()<a class="headerlink" href="#equation-eq-b1" title="Link to this equation">#</a></span>\[b_1 = - R (\boldsymbol{e}_{\textrm{current}} \times \boldsymbol{e}_{\textrm{drift}}),\]</div>
+<div class="math notranslate nohighlight" id="equation-eq-theta">
+<span class="eqno">()<a class="headerlink" href="#equation-eq-theta" title="Link to this equation">#</a></span>\[\theta_{\mathrm{wind}} = \theta_{\mathrm{drift}} - \textrm{atan2}(b1,a1)\]</div>
+<p>It can be proven that there is only one solution when <span class="math notranslate nohighlight">\(R &lt; 1\)</span>, which is that <span class="math notranslate nohighlight">\(a_1\)</span> must be positive. Take Eq. <a class="reference internal" href="#equation-eq-ve-equation">()</a> and consider
+these possible solutions for postive <span class="math notranslate nohighlight">\(v_e\)</span>.</p>
+<div class="math notranslate nohighlight" id="equation-eq-sqrt">
+<span class="eqno">()<a class="headerlink" href="#equation-eq-sqrt" title="Link to this equation">#</a></span>\[\sqrt{R^2 a_0^2 } \pm \sqrt{R^2 + a_0^2 - R^2 + 1} \geq 0.\]</div>
+<p>Now observe that <span class="math notranslate nohighlight">\(\sqrt{R^2 + a_0^2 - R^2 + 1} \geq \sqrt{R^2 a_0^2 }\)</span> when <span class="math notranslate nohighlight">\(- R^2 + 1 &gt; 0\)</span>. In that case the negative case
+is invalid and hence for <span class="math notranslate nohighlight">\(R \leq 1\)</span> only the positive solution is valid. Now consider the case where <span class="math notranslate nohighlight">\(R &gt; 1\)</span>, then
+<span class="math notranslate nohighlight">\(\sqrt{R^2 + a_0^2 - R^2 + 1} \leq \sqrt{R^2 a_0^2 }\)</span> implying that both solutions are always valid.</p>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -57,6 +57,8 @@ namespace sml {
 	AngleBounds computeLineBound(const AngleBounds& b0, const AngleBounds& b1);
 
 	SML_EXPORT AngleBounds mergeBounds(const AngleBounds& b0, const AngleBounds& b1);
+
+	SML_EXPORT bool getOverlap(AngleBounds& bOverlap, const AngleBounds& b0, const AngleBounds& b1);
 } // namespace sml
 
 SML_EXPORT std::ostream& operator<<(std::ostream& s, const sml::AngleBounds& b);

@@ -15,8 +15,6 @@
 #pragma once
 
 #include <sml_export.h>
-
-#include <sml/Point.h>
 #include <sml/Coordinate.h>
 #include <sml/Cell.h>
 #include <sml/Dimension.h>

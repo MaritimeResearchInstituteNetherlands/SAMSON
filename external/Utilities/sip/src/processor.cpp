@@ -9,7 +9,7 @@
 #include <sip/processor.h>
 #include <sim/shapelib/writer.h>
 #include <sim/csv/LoaderSaver.h>
-#include <sem/ExposureModel.h>
+#include <ssm/Model.h>
 #include <tdb/shapelib/writer.h>
 #include <sio/logger/api.h>
 
@@ -35,7 +35,6 @@ Processor::Processor()
 	m_aspects.push_back("event");
 	m_aspects.push_back("collision");
 	m_aspects.push_back("results");
-	// TODO rethink if we need to refactor the action method for improved usability and clearer code
 }
 
 
@@ -174,7 +173,6 @@ void Processor::initialise(const std::string& config, const std::string& actions
 // Everything starting with # is a comment
 // The processor handles the generic parts action target and aspect,
 // Then the specific command is handled by specialised aspect classes
-// TODO perhaps swap the action/command naming?
 void Processor::execute()
 {
 	for (auto action : m_actions) {
@@ -218,11 +216,23 @@ void Processor::load(std::string& target, std::stringstream& input)
 {
 	if (target == "TrafficDataBase") {
 		LogInfo("Loading TrafficDataBase");
-		// For now there is only the SamsonExposureModel, but could also be another model in fture
-		std::unique_ptr<tdb::BaseModel> exposureModel = std::make_unique<sem::SamsonExposureModel>();
-		m_trafficDataBase.setExposureModel(exposureModel);
+		// For now there is only the SamsonStandardModel, but could also be another model in fture
+
+		// Load the specific exposure model
+		auto interactionModelNode = getNode(m_config, "interactionModel");
+		std::string model = getNode(interactionModelNode, "model").as<std::string>();
+		std::string accuractLevel = getNode(interactionModelNode, "accuracy").as<std::string>();		 
+		std::unique_ptr<sio::datamodel::Model> accidentModel;
+		if (model == "ssm") {
+			accidentModel = std::make_unique<ssm::SamsonStandardModel>(accuractLevel);
+		}
+		else {
+			LogWarning("Unknown model " << model);
+		}
+		m_trafficDataBase.setAccidentModel(accidentModel);
 		m_trafficDataBase.load(m_inputFolder.string(), m_fileLocations);
-	
+
+		// Finalise the interaction model
 		m_interactionModel = std::make_unique<sim::InteractionModel>(m_trafficDataBase);
 		m_interactionModel->setParallel(m_parallel);
 	}
@@ -267,7 +277,6 @@ void Processor::save(std::string& target, std::stringstream& input)
 
 	if (aspect == "area") {
 		m_trafficDataBase.getAreaManager().apply(); // Apply modification
-		// TODO area somehow print the data?
 		if (type == "shapefile") {
 			LogInfo("saving area of " << target << " as " << type);
 			// Write the input data
@@ -341,8 +350,8 @@ void Processor::help(std::string& target, std::stringstream& input)
 		model.help();
 	}
 	else if (target == "interactionModel") {
-		if (m_config["interactionModel"]["model"].as<std::string>() == "sem") {
-			sem::SamsonExposureModel model;
+		if (m_config["interactionModel"]["model"].as<std::string>() == "ssm") {
+			ssm::SamsonStandardModel model(m_config["interactionModel"]["version"].as<std::string>());
 			model.help();
 		}
 	}
@@ -387,6 +396,17 @@ std::unordered_map<std::string, std::vector<std::string>> Processor::getFileLoca
 		}
 	}
 	return fileLocations;
+}
+
+
+
+YAML::Node Processor::getNode(YAML::Node parent, std::string name)
+{
+	auto node = parent[name];
+	if (!node) {
+		LogWarning("Could not find YAML node with name " << name);
+	}
+	return node;
 }
 
 

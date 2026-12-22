@@ -1,2 +1,2 @@
-add_subdirectory("ExposureModels")
+add_subdirectory("Models")
 add_subdirectory("InteractionModel")

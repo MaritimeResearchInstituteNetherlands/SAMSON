@@ -20,7 +20,8 @@ trafficModel:
   shipsOnLinks: "Traffic\\shiplinks.csv"
   shipsOnCells: "Traffic\\shipcells.csv"
 interactionModel:
-  model: "sem"
+  model: "ssm"
+  accuracy: normal
   shipLinkData: "ModelData\\shiplinkdata.csv"
   shipCellData: "ModelData\\shipcelldata.csv"
   causationFactors: "Causation\\causationfactors.csv"

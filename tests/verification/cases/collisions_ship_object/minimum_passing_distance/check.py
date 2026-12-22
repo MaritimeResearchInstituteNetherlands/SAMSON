@@ -4,6 +4,7 @@ import tomllib
 
 import geopandas as gpd
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 import seaborn as sns
 
@@ -49,21 +50,15 @@ for collision_type in ['driftCollisions']:
 
 my_link = link_gdf.geometry.iloc[0]
 ship_link = pd.read_csv('case1/modeldata/shiplinkdata.csv')
-shiptypes_df = pd.read_csv('case1/Traffic/shipcategories.csv')
-causation_factors = pd.read_csv('case1/Causation/causationfactors.csv')
 
 exposure, events, collisions = ram_probability(link_gdf.geometry.iloc[0], shiptypes_df.default_speed.iloc[0],
-                                               shiptypes_df.length.iloc[0], causation_factors.ram_factor.iloc[0],
-                                               ship_link.frequency.iloc[0], platform_gdf, minimum_passing_distance=500)
-
-results_df['manual_ram'] = collisions
-# This check is currently not very strict. The mpd lowers the ram collisions, which is good.
-# But is not yet completely agreeing with the manual calculated values
-# Further research is needed to investigate this
-if (results_df['ramCollisions'] - results_df['manual_ram']).iloc[0] / results_df['ramCollisions'].iloc[0] > 0.02:
+                                               shiptypes_df.length.iloc[0], causation_factors_df.ram_factor.iloc[0],
+                                               ship_link.frequency.iloc[0], platform_gdf.head(1), 400, 600,
+                                               minimum_passing_distance=500)
+if np.abs(1 - results_df.ramCollisions.iloc[0] / collisions[0]) > 0.01:
     ok = False
     print('Minimum passing distance for ram not correctly implemented')
-    print(results_df[['distance', 'ramCollisions', 'manual_ram']])
+    print(results_df[['distance', 'ramCollisions']])
 if ok:
     print('ok')
 

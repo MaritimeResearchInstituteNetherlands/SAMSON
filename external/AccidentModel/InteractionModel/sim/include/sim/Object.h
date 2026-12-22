@@ -10,13 +10,14 @@
 
 #include <sim/InteractionRoles.h>
 #include <sml/Coordinate.h>
+#include <sio/datamodel/DataTypes.h>
 
 namespace sim
 {
 class SIM_EXPORT Object : public ModelEntity
 {
 public:
-	Object(const size_t objectIndex, const tdb::Data<tdb::ObjectScheme>& objectScheme, const std::vector<sml::Coordinate2D>& coordinates);
+	Object(const size_t objectIndex, const sio::datamodel::Data<tdb::ObjectScheme>& objectScheme, const std::vector<sml::Coordinate2D>& coordinates);
 
 	const std::string getUID() const { return m_objectScheme->getUID(); }
 
@@ -28,6 +29,6 @@ public:
 protected:
 	bool m_isClosed;
 	double m_area;
-	const tdb::Data<tdb::ObjectScheme> m_objectScheme;
+	const sio::datamodel::Data<tdb::ObjectScheme> m_objectScheme;
 };
 } // namespace sim

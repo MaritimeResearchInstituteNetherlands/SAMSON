@@ -9,15 +9,9 @@ General
 :Criteria:
   The causation factors must be accurately multiplied with the drift and ram exposure values to yield valid event outcomes.    
 
-A single vessel is assigned to a specific link, with one object positioned nearby. Drift and ram exposure values are extracted 
+A single vessel is assigned to a specific link and cell, with one object positioned nearby. Drift and ram exposure values are extracted
 from the output results file and combined with the designated causation factors. This process should produce the expected 
 number of drift and ram events.
-
-.. figure:: figure.svg
-   :alt: figure
-   :align: center
-    
-   Test set-up
 
 Input
 ^^^^^
@@ -35,7 +29,17 @@ Input
 .. csv-table:: shiplinks.csv
    :file: ./Traffic/shiplinks.csv
    :widths: auto
-   :header-rows: 1  
+   :header-rows: 1
+
+.. csv-table:: shipcelldata.csv
+   :file: ./ModelData/shiplinkdata.csv
+   :widths: auto
+   :header-rows: 1
+
+.. csv-table:: shipcells.csv
+   :file: ./Traffic/shiplinks.csv
+   :widths: auto
+   :header-rows: 1
    
 .. csv-table:: objects.csv
    :file: ./Area/objects.csv

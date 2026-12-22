@@ -21,7 +21,7 @@ namespace sim
 class SIM_EXPORT Link : public ModelEntity, public TrafficEntity, public ShipShipEntity
 {
 public:
-	Link(const size_t& linkIndex, const tdb::Data<tdb::LinkScheme>& linkScheme, const tdb::TrafficModel& trafficModel);
+	Link(const size_t& linkIndex, const sio::datamodel::Data<tdb::LinkScheme>& linkScheme, const tdb::TrafficModel& trafficModel);
 
 	inline std::string getDescription() { return std::string("Link") + m_linkScheme->getUID(); }
 
@@ -31,17 +31,17 @@ public:
 
 	inline const tdb::ShipLinkScheme& getShipLinkScheme(size_t i) const { return *m_trafficModel.getShipLinks().get(m_trafficIndex[i]); }
 
-	inline void setWaypointStart(tdb::Data<tdb::WaypointScheme> wp) { m_wpStart = wp; }
+	inline void setWaypointStart(sio::datamodel::Data<tdb::WaypointScheme> wp) { m_wpStart = wp; }
 
-	inline void setWaypointEnd(tdb::Data<tdb::WaypointScheme> wp) { m_wpEnd = wp; }
+	inline void setWaypointEnd(sio::datamodel::Data<tdb::WaypointScheme> wp) { m_wpEnd = wp; }
 
-	inline const tdb::Data<tdb::WaypointScheme> getWaypointStart() const { return m_wpStart; }
+	inline const sio::datamodel::Data<tdb::WaypointScheme> getWaypointStart() const { return m_wpStart; }
 
-	inline const tdb::Data<tdb::WaypointScheme> getWaypointEnd() const { return m_wpEnd; }
+	inline const sio::datamodel::Data<tdb::WaypointScheme> getWaypointEnd() const { return m_wpEnd; }
 
 	inline const std::string getUID() const { return m_linkScheme->getUID(); }
 
-	inline const tdb::Data<tdb::LinkScheme>& getLinkScheme() const { return m_linkScheme; }
+	inline const sio::datamodel::Data<tdb::LinkScheme>& getLinkScheme() const { return m_linkScheme; }
 
 	inline const sml::Vector2d& getDirection() { return m_direction; }
 
@@ -58,14 +58,14 @@ public:
 protected:
 	std::vector<sml::Coordinate2D> m_polygon;
 	std::vector<sml::Coordinate2D> m_rectangle;
-	const tdb::Data<tdb::LinkScheme> m_linkScheme;
+	const sio::datamodel::Data<tdb::LinkScheme> m_linkScheme;
 	sml::Vector2d m_direction;			// Direction of the link in plane
 	double m_length;
 	double m_angle;
 	double m_leftBoundary;
 	double m_rightBoundary;
 private:
-	tdb::Data<tdb::WaypointScheme> m_wpStart;
-	tdb::Data<tdb::WaypointScheme> m_wpEnd;
+	sio::datamodel::Data<tdb::WaypointScheme> m_wpStart;
+	sio::datamodel::Data<tdb::WaypointScheme> m_wpEnd;
 };
 } // namespace sim

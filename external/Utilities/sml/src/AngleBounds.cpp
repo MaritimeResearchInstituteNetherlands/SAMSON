@@ -232,6 +232,52 @@ AngleBounds mergeBounds(const AngleBounds& b0, const AngleBounds& b1)
 	return bound;
 }
 
+
+
+bool getOverlap(AngleBounds& bOverlap, const AngleBounds& b0, const AngleBounds& b1)
+{
+	if (b0.isInRange(b1.getLowerBound())) {
+		if (b1.isInRange(b0.getUpperBound())) {
+			// b1 is to the left of b0 with overlap
+			bOverlap.setLowerBound(b1.getLowerBound());
+			bOverlap.setUpperBound(b0.getUpperBound());
+			double extent = b0.getUpperBound() - b1.getLowerBound();
+			if (b1.getLowerBound() > b0.getUpperBound()) {
+				extent = 2.0 * std::numbers::pi - extent;
+			}
+			bOverlap.setExtent(extent);
+			return true;
+		}
+		else {
+			assert(b0.isInRange(b1.getUpperBound()));
+			// b1 is within b0
+			bOverlap = b1;
+			return true;
+		}
+	}
+
+	if (b1.isInRange(b0.getLowerBound())) {
+		if (b0.isInRange(b1.getUpperBound())) {
+			// b1 is to the right of b0
+			bOverlap.setLowerBound(b0.getLowerBound());
+			bOverlap.setUpperBound(b1.getUpperBound());
+			double extent = b1.getUpperBound() - b0.getLowerBound();
+			if (b0.getLowerBound() > b1.getUpperBound()) {
+				extent = 2.0 * std::numbers::pi - extent;
+			}
+			bOverlap.setExtent(extent);
+			return true;
+		}
+		else {
+			// b0 is within b1
+			assert(b1.isInRange(b0.getUpperBound()));
+			bOverlap = b0;
+			return true;
+		}
+	}
+
+	return false;
+}
 } // namespace sml
 
 

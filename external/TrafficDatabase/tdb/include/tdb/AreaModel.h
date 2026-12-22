@@ -8,25 +8,25 @@
 
 #pragma once
 #include "tdb_export.h"
-#include <tdb/Model.h>
+#include <sio/datamodel/Model.h>
 #include <tdb/AreaSchemes.h>
 
 namespace tdb {
 
 // Database components that define purely geometric objects through vertices
-// TODO this second template parameter only works with string, cant use size_t 
-using IndexedVertices = IndexedDataTable<VertexScheme, std::string>;
-using IndexedWaypoints = IndexedDataTable<WaypointScheme, WaypointScheme::UidType>;
-using IndexedLinks = IndexedDataTable<LinkScheme, LinkScheme::UidType>;
-using IndexedCells = IndexedDataTable<CellScheme, CellScheme::UidType>;
-using IndexedObjects = IndexedDataTable<ObjectScheme, ObjectScheme::UidType>;
-using IndexedZones = IndexedDataTable<ZoneScheme, ZoneScheme::UidType>;
-using IndexedWeatherstations = IndexedDataTable<WeatherstationScheme, WeatherstationScheme::UidType>;
-using IndexedErtvs = IndexedDataTable<ErtvScheme, ErtvScheme::UidType>;
-using WindstrengthTable = DataTable<WindstrengthScheme >;
-using Winddirection = DataTable<WinddirectionScheme>;
-using CurrentTable = DataTable<CurrentScheme>;
-using TideTable = DataTable<TideScheme>;
+// NOTE: this second template parameter only works with string, cant use size_t. Not currently considering a fix.
+using IndexedVertices = sio::datamodel::IndexedDataTable<VertexScheme, std::string>;
+using IndexedWaypoints = sio::datamodel::IndexedDataTable<WaypointScheme, WaypointScheme::UidType>;
+using IndexedLinks = sio::datamodel::IndexedDataTable<LinkScheme, LinkScheme::UidType>;
+using IndexedCells = sio::datamodel::IndexedDataTable<CellScheme, CellScheme::UidType>;
+using IndexedObjects = sio::datamodel::IndexedDataTable<ObjectScheme, ObjectScheme::UidType>;
+using IndexedZones = sio::datamodel::IndexedDataTable<ZoneScheme, ZoneScheme::UidType>;
+using IndexedWeatherstations = sio::datamodel::IndexedDataTable<WeatherstationScheme, WeatherstationScheme::UidType>;
+using IndexedErtvs = sio::datamodel::IndexedDataTable<ErtvScheme, ErtvScheme::UidType>;
+using WindstrengthTable = sio::datamodel::DataTable<WindstrengthScheme >;
+using Winddirection = sio::datamodel::DataTable<WinddirectionScheme>;
+using CurrentTable = sio::datamodel::DataTable<CurrentScheme>;
+using TideTable = sio::datamodel::DataTable<TideScheme>;
 using IndexedWindstengthTables = std::unordered_map<std::string, WindstrengthTable>;
 using IndexedWinddirectionTables = std::unordered_map<std::string, Winddirection>;
 using IndexedCurrentTables = std::unordered_map<std::string, CurrentTable>;
@@ -36,23 +36,23 @@ using IndexedTideTables = std::unordered_map<std::string, TideTable>;
 
 struct AreaDataBase
 {
-	DataTable<VertexScheme> vertexDataBase;
-	DataTable<WaypointScheme> waypointDataBase;
-	DataTable<LinkScheme> linkDataBase;
-	DataTable<CellScheme> cellDataBase;
-	DataTable<ObjectScheme> objectDataBase;
-	DataTable<ZoneScheme> zoneDataBase;
-	DataTable<WeatherstationScheme> weatherstationDataBase;
-	DataTable<ErtvScheme> ertvDataBase;
-	DataTable<WindstrengthScheme> windstrengthDataBase;
-	DataTable<WinddirectionScheme> winddirectionDataBase;
-	DataTable<CurrentScheme> currentDataBase;
-	DataTable<TideScheme> tideDataBase;
+	sio::datamodel::DataTable<VertexScheme> vertexDataBase;
+	sio::datamodel::DataTable<WaypointScheme> waypointDataBase;
+	sio::datamodel::DataTable<LinkScheme> linkDataBase;
+	sio::datamodel::DataTable<CellScheme> cellDataBase;
+	sio::datamodel::DataTable<ObjectScheme> objectDataBase;
+	sio::datamodel::DataTable<ZoneScheme> zoneDataBase;
+	sio::datamodel::DataTable<WeatherstationScheme> weatherstationDataBase;
+	sio::datamodel::DataTable<ErtvScheme> ertvDataBase;
+	sio::datamodel::DataTable<WindstrengthScheme> windstrengthDataBase;
+	sio::datamodel::DataTable<WinddirectionScheme> winddirectionDataBase;
+	sio::datamodel::DataTable<CurrentScheme> currentDataBase;
+	sio::datamodel::DataTable<TideScheme> tideDataBase;
 };
 
 
 
-class TDB_EXPORT AreaModel : public BaseModel
+class TDB_EXPORT AreaModel : public sio::datamodel::Model
 {
 public:
 	AreaModel();

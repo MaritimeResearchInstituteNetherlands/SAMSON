@@ -13,10 +13,10 @@
 
 #pragma once
 
-#include "util/IIdentifiable.h"
+//#include <sio.data>
 
 #include <boost/serialization/vector.hpp>
-
+#include <sio/datamodel/IIdentifiable.h>
 #include <memory>
 #include <string>
 #include <vector>
@@ -24,7 +24,7 @@
 
 namespace tdb {
 
-class VertexScheme : public IIdentifiable
+class VertexScheme : public sio::datamodel::IIdentifiable
 {
 public:
 	using UidType = size_t;
@@ -65,7 +65,7 @@ private:
 
 
 // This is a scheme with has only one vertex
-class NodeScheme : public IIdentifiable
+class NodeScheme : public sio::datamodel::IIdentifiable
 {
 public:
 	using UidType = std::string;
@@ -134,7 +134,7 @@ private:
 * @class Link
 * @brief Defines a link between two waypoints.
 */
-class LinkScheme : public IIdentifiable
+class LinkScheme : public sio::datamodel::IIdentifiable
 {
 public:
 	using UidType = std::string;
@@ -171,7 +171,7 @@ private:
 
 
 
-class CellScheme : public IIdentifiable
+class CellScheme : public sio::datamodel::IIdentifiable
 {
 public:
 	using UidType = std::string;
@@ -210,7 +210,7 @@ private:
 
 
 
-class ObjectScheme : public IIdentifiable
+class ObjectScheme : public sio::datamodel::IIdentifiable
 {
 public:
 	using UidType = std::string;
@@ -253,7 +253,7 @@ private:
 
 
 
-class ZoneScheme : public IIdentifiable
+class ZoneScheme : public sio::datamodel::IIdentifiable
 {
 public:
 	using UidType = std::string;
@@ -338,16 +338,26 @@ public:
 
 	ErtvScheme(const ErtvScheme& other);
 
+	inline double getSpeed() const { return m_speed; }
+
+	inline std::string getOperationDataUid() const { return m_operationDataUid; }
+
 	template<class Archive>
 	void serialize(Archive& ar, const unsigned int version)
 	{
 		ar& boost::serialization::base_object<NodeScheme>(*this);
+		ar& boost::serialization::make_nvp("default_speed", m_speed);
+		ar& boost::serialization::make_nvp("operationData_uid", m_operationDataUid);
 	}
+private:
+	double m_speed;
+	std::string m_operationDataUid;
+
 };
 
 
 
-class WinddirectionScheme : public IIdentifiable
+class WinddirectionScheme : public sio::datamodel::IIdentifiable
 {
 public:
 	using UidType = size_t;
@@ -385,7 +395,7 @@ private:
 
 
 
-class WindstrengthScheme : public IIdentifiable
+class WindstrengthScheme : public sio::datamodel::IIdentifiable
 {
 public:
 	using UidType = size_t;
@@ -432,7 +442,7 @@ private:
 
 
 
-class CurrentScheme : public IIdentifiable
+class CurrentScheme : public sio::datamodel::IIdentifiable
 {
 public:
 	using UidType = size_t;
@@ -469,7 +479,7 @@ private:
 
 
 
-class TideScheme : public IIdentifiable
+class TideScheme : public sio::datamodel::IIdentifiable
 {
 public:
 	using UidType = size_t;

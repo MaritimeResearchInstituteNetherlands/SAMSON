@@ -12,8 +12,7 @@
 #include <sim/InteractionModel.h>
 #include <sim/csv/OutputSchemes.h>
 #include <sim/Link.h>
-#include <tdb/Model.h> // TODO move to separate util library
-#include "util/IModel.h"
+#include <sio/datamodel/Model.h>
 #include <string>
 
 namespace sim
@@ -21,7 +20,7 @@ namespace sim
 namespace csv
 {
 
-class SIM_CSV_EXPORT LoaderSaver : public tdb::BaseModel // TODO move to separate samson database library sdl
+class SIM_CSV_EXPORT LoaderSaver : public sio::datamodel::Model
 {
 public:
 	LoaderSaver(const InteractionModel& interactionModel, std::string directory);

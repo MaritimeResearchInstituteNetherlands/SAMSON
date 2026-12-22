@@ -28,7 +28,8 @@ bool isValidMap(const std::vector<double>& distanceMap)
 	return true;
 }
 
-// TODO this can be cleaned up in future after shielding has been properly implemented
+
+
 std::vector<Segment> computeSegments(const sml::Line& line, const double angle, const std::vector<sml::Vector2d>& vertices)
 {
 	return projectPolygon(line, angle, vertices);
@@ -207,7 +208,6 @@ std::vector<Segment> filterSegments(const std::vector<sml::Segment>& segments)
 						break;
 					}
 					else {
-						// TODO ensure that the input polygon does not intersect itself
 						LogError("Unexpected case during segment computation. Polygon might intersect itself.");
 					}
 				}
@@ -281,7 +281,6 @@ std::vector<std::vector<Segment>> filterSegments(const std::vector<std::vector<s
 									break;
 								}
 								else {
-									// TODO ensure that the input polygon does not intersect itself
 									LogError("Unexpected case during segment computation. Polygon might intersect itself.");
 								}
 								

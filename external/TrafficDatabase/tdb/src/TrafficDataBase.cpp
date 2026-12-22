@@ -17,8 +17,8 @@ TrafficDataBase::TrafficDataBase()
 
 
 
-void TrafficDataBase::setExposureModel(std::unique_ptr<tdb::BaseModel>& model) {
-	m_exposureModel = std::move(model);
+void TrafficDataBase::setAccidentModel(std::unique_ptr<sio::datamodel::Model>& model) {
+	m_accidentModel = std::move(model);
 }
 
 
@@ -27,7 +27,7 @@ void TrafficDataBase::load(const std::string& inputFolder, FileLocations& fileLo
 {
 	m_areaModel.loadModel(inputFolder, fileLocations["areaModel"]);
 	m_trafficModel.loadModel(inputFolder, fileLocations["trafficModel"]);
-	m_exposureModel->loadModel(inputFolder, fileLocations["interactionModel"]); // TODO think of a better name of exposure model accidentModel?
+	m_accidentModel->loadModel(inputFolder, fileLocations["interactionModel"]);
 }
 
 } // namespace tdb

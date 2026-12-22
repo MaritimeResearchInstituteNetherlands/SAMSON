@@ -48,6 +48,8 @@ private:
 
 	bool validAspect(std::string& aspect);
 
+	YAML::Node getNode(YAML::Node parent, std::string name);
+
 	std::unordered_map<std::string, std::vector<std::string>> getFileLocations(std::string fileLocations);
 
 	// Workspace configuration

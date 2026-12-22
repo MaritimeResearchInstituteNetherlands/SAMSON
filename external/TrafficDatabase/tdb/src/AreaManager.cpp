@@ -7,6 +7,10 @@
 // https://eupl.eu/1.2/en/
 
 #include <tdb/AreaManager.h>
+#include <sio/datamodel/DataTypes.h>
+
+// This AreaManager idea is still in conceptual stage. The idea is that with commands you can modify your area to insert pertubations in a standard model.
+// This avoids copying the whole scenario for each pertubation, but only requires listing the differences between a base scenario
 
 namespace tdb {
 AreaManager::AreaManager(AreaModel& areaModel)
@@ -32,7 +36,6 @@ bool AreaManager::command(std::stringstream& input)
 	}
 	else {
 		LogWarning("AreaManager: unknown command " << command);
-		// TODO improve this warning by listing the possible commands
 		return false;
 	}
 	return true;
@@ -63,7 +66,6 @@ bool AreaManager::apply()
 	m_modify.clear();
 	
 	// Removing changes the vertices of all entities and require an indexing step
-	// TODO this can be done more efficient
 	for (auto& command : m_remove) {
 		std::stringstream input(command);
 		if (!remove(input)) {
@@ -79,7 +81,6 @@ bool AreaManager::apply()
 
 bool AreaManager::add(std::stringstream& input)
 {
-	// TODO This serialisation should be done smarter, remove the boost archive and implement a streaming type save/load
 	std::string type;
 	input >> type;
 	if (type == "grid") {
@@ -93,7 +94,6 @@ bool AreaManager::add(std::stringstream& input)
 	}
 	else {
 		LogWarning("AreaManager: Adding type " << type << " is not supported.");
-		// TODO list the supported values
 		return false;
 	}
 }
@@ -109,7 +109,6 @@ bool AreaManager::modify(std::stringstream& input)
 	}
 	else {
 		LogWarning("AreaManager: modify for type " << type << " is not supported.");
-		// TODO improve by listing the supporting .. 
 		return false;
 	}
 }
@@ -122,19 +121,11 @@ bool AreaManager::remove(std::stringstream& input)
 	input >> type;
 	std::string uid;
 	input >> uid;
-	//std::vector<std::string> uids;
-	//while (input >> uid) {
-	//	uids.push_back(uid);
-	//}
 	if (type == "grid") {
 		return removeGrid(uid);
 	}
-	//else if (type == "cell") {
-	//	return removeCell()
-	//}
 	else {
 		LogWarning("AreaManager: removing type " << type << " is not supported");
-		// TODO improve by listing the supported values
 		return false;
 	}
 }
@@ -277,16 +268,6 @@ bool AreaManager::addLink(std::stringstream& input)
 
 
 
-//bool AreaManager::addCell(const std::string& uid)
-//{
-//	AreaDataBase& areaDataBase = m_areaModel.getAreaDataBase();
-//	auto& cellDataBase = areaDataBase.linkDataBase;
-//
-//	cellDataBase.push_back(std::make_shared<tdb::CellScheme>(uid, vertices, uid, ""));
-//}
-
-
-
 bool AreaManager::modifyVertex(std::stringstream& input)
 {
 	// Get input data
@@ -326,7 +307,7 @@ bool AreaManager::removeGrid(const std::string& gridUID)
 	mapIndices(areaDataBase, indexMapping, gridUID);	// Perhaps move to a kind of "filter", not just gridUID then removings can be done simultaneously
 
 	// Create new vertex database
-	DataTable<VertexScheme> vertexDataBase;
+	sio::datamodel::DataTable<VertexScheme> vertexDataBase;
 	for (auto vertex : areaDataBase.vertexDataBase) {
 		if (indexMapping[vertex->getIndex()] >= 0) {
 			vertexDataBase.push_back(std::make_shared<tdb::VertexScheme>(*vertex));
@@ -335,7 +316,7 @@ bool AreaManager::removeGrid(const std::string& gridUID)
 	std::swap(areaDataBase.vertexDataBase, vertexDataBase);
 
 	// Create new cell dataBase
-	DataTable<CellScheme> cellDataBase;
+	sio::datamodel::DataTable<CellScheme> cellDataBase;
 	for (auto cell : areaDataBase.cellDataBase) {
 		if (cell->getUIDGrid() != gridUID) {
 			cellDataBase.push_back(std::make_shared<tdb::CellScheme>(*cell));

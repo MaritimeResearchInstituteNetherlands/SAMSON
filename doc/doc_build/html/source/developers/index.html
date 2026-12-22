@@ -1,0 +1,768 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Implementation details &#8212; SAMSON Documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b76e3c8a" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=79ddbcb4" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=ac9b3136"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'source/developers/index';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://srcdoc.marin.nl/SAMSON/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2026.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.0" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="SAMSON Documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="SAMSON Documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../theory/index.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../verification/index.html">
+    Verification
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guidance/index.html">
+    Guidance
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../about/index.html">
+    About SAMSON
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../theory/index.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../verification/index.html">
+    Verification
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guidance/index.html">
+    Guidance
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../about/index.html">
+    About SAMSON
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Implementation details</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Under Development</p>
+</div>
+<section id="implementation-details">
+<h1>Implementation details<a class="headerlink" href="#implementation-details" title="Link to this heading">#</a></h1>
+<section id="nomenclature">
+<h2>Nomenclature<a class="headerlink" href="#nomenclature" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symbol</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\mu_{\theta}\)</span></p></td>
+<td><p>Mean value of ram heading distribution</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\mu_{y}\)</span></p></td>
+<td><p>Mean value of lateral distribution for a link-ship pair</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\sigma_{\theta}\)</span></p></td>
+<td><p>Standard deviation of ram heading distribution</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\sigma_{y}\)</span></p></td>
+<td><p>Standard deviation of lateral distribution for a link-ship pair</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\theta_{drift}\)</span></p></td>
+<td><p>The ship’s drift heading</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\theta_{wind}\)</span></p></td>
+<td><p>Wind heading</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\theta_{j,min}\)</span></p></td>
+<td><p>Lower boundary of the ram exposure heading for object <span class="math notranslate nohighlight">\(j\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\theta_{j,max}\)</span></p></td>
+<td><p>Upper boundary of the ram exposure heading for object <span class="math notranslate nohighlight">\(j\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\boldsymbol{e}_{\textrm{current}}\)</span></p></td>
+<td><p>2D unit vector of the current velocity in the area</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\boldsymbol{e}_{\textrm{drift}}\)</span></p></td>
+<td><p>2D unit vector of the ship’s (drift) velocity</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\boldsymbol{e}_{\textrm{wind}}\)</span></p></td>
+<td><p>2D unit vector of the wind velocity in the area</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(v_{\textrm{current}}\)</span></p></td>
+<td><p>Current speed in the area</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(v_{\textrm{drift}}\)</span></p></td>
+<td><p>Drift speed of the ship</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(v_{\textrm{drag}}\)</span></p></td>
+<td><p>Wind speed in the area</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(N_{ram}\)</span></p></td>
+<td><p>Ram exposure frequency</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(P_{i}\)</span></p></td>
+<td><p>Lateral probability for sublink <span class="math notranslate nohighlight">\(i\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(P_{k}\)</span></p></td>
+<td><p>Heading probability for bin <span class="math notranslate nohighlight">\(k\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(Q\)</span></p></td>
+<td><p>Passing ships on a link per type and time unit</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(S_{k}\)</span></p></td>
+<td><p>Projected length on the sublink of bin <span class="math notranslate nohighlight">\(k\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="route-bound">
+<h2>Route Bound<a class="headerlink" href="#route-bound" title="Link to this heading">#</a></h2>
+<p>To calculate exposure frequencies for route-bound traffic, the following steps are performed:</p>
+<ol class="arabic simple">
+<li><p><strong>Axis-Aligned Bounding Box (AABB) Filter</strong> Filters geometry using axis-aligned boundaries to simplify spatial analysis.</p></li>
+<li><p><strong>Polygon Filter</strong> Refines geometry filtering by considering link orientation and ram course.</p></li>
+<li><p><strong>Lateral Bins</strong> Analyzes and prepares the lateral sublinks for further spatial operations.</p></li>
+<li><p><strong>Boundaries</strong> Analyzes and prepares the heading range for further spatial operations.</p></li>
+<li><p><strong>Exposures no Shielding</strong> Calculates the exposure frequency based on the processed spatial data for each seperate object.</p>
+<ol class="arabic simple">
+<li><p><strong>Projections</strong> Creates bins based on the calculated boundaries and performs projections that serve as input for exposure analysis.</p></li>
+<li><p><strong>Elevation Filter</strong> Identifies and excludes object/ship type combinations that cannot result in exposure due to elevation constraints.</p></li>
+<li><p><strong>Exposures</strong> Computes the exposure frequencies for unique link/object/ship type combinations.</p></li>
+</ol>
+</li>
+<li><p><strong>Exposures with Shielding</strong> Calculates the exposure frequency, taking into account shielding effects with all objects.</p>
+<ol class="arabic simple">
+<li><p><strong>Bins</strong> Creates bins based on the calculated boundaries</p></li>
+<li><p><strong>Elevation Filter</strong> Filters out object/ship type combinations that are not exposed due to elevation constraints, and identifies relevant bins and objects for evaluation.</p></li>
+<li><p><strong>Projections</strong> Performs projections that serve as input for exposure analysis.</p></li>
+<li><p><strong>Exposures</strong> Computes the exposure frequencies for unique link/object/ship type combinations.</p></li>
+</ol>
+</li>
+</ol>
+<p>The following sections provide a more detailed explanation of each step.</p>
+<section id="aabb-filter">
+<h3>AABB Filter<a class="headerlink" href="#aabb-filter" title="Link to this heading">#</a></h3>
+<p>An axis-aligned bounding box can be constructed to enclose a link. By applying an offset to this box, nearby objects within the
+surrounding area can be filtered. This offset must be reasonably considered in the analysis, especially for ships that may deviate
+from the link and potentially collide with these objects. This offset is set at <span class="math notranslate nohighlight">\(2.0e+004m\)</span>. Objects whose vertices lie
+entirely outside the AABB (<code class="xref std std-numref docutils literal notranslate"><span class="pre">fig:ShipObjectRamAabb</span></code>) are filtered out and excluded from subsequent processing.</p>
+<figure class="align-center" id="id8">
+<span id="fig-shipobjectramaabb"></span><img alt="ship_object_ram_aabb" src="../../_images/ram_aabb.svg" /><figcaption>
+<p><span class="caption-text">Axis-Aligned Bounding Box (AABB) Filter</span><a class="headerlink" href="#id8" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="polgon-filter">
+<h3>Polgon Filter<a class="headerlink" href="#polgon-filter" title="Link to this heading">#</a></h3>
+<p>To further reduce the number of considered exposures, a second spatial filter is applied. It is reasonable to assume that
+the ramming direction relative to the link heading falls within the range of −0.7587 rad to +0.7587 rad. This interval corresponds
+to <span class="math notranslate nohighlight">\(3\sigma\)</span> of the normal distribution.</p>
+<p>Using these constraints, a polygonal region can be constructed with the radius from the AABB filter. Any object whose
+vertices lie entirely outside this polygon (<code class="xref std std-numref docutils literal notranslate"><span class="pre">fig:ShipObjectRamPolygon</span></code>) is excluded from further analysis.</p>
+<figure class="align-center" id="id9">
+<span id="fig-shipobjectrampolygon"></span><img alt="ship_object_ram_polygon" src="../../_images/ram_polygon.svg" /><figcaption>
+<p><span class="caption-text">Polygon Filter</span><a class="headerlink" href="#id9" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="lateral-bins">
+<h3>Lateral Bins<a class="headerlink" href="#lateral-bins" title="Link to this heading">#</a></h3>
+<p>The lateral distribution for each ship–link combination is provided as input, modeled using a normal distribution defined by parameters
+<span class="math notranslate nohighlight">\(\mu_{y}\)</span> and <span class="math notranslate nohighlight">\(\sigma_{y}\)</span>. To discretize the lateral regions for further analysis, the minimum and maximum values across all ship
+types, spanning <span class="math notranslate nohighlight">\(\pm3\sigma_{y}\)</span>, are used to define a rectangular area. This area is then divided into equally sized bins
+(denoted by index <span class="math notranslate nohighlight">\(i\)</span> and see <code class="xref std std-numref docutils literal notranslate"><span class="pre">fig:ShipObjectRamLatBin</span></code>) to enable structured evaluation of the exposure. The discretization
+approach is consistently applied across
+all objects under consideration.</p>
+<figure class="align-center" id="id10">
+<span id="fig-shipobjectramlatbin"></span><img alt="ship_object_ram_lat_bins" src="../../_images/ram_lat_bins.svg" /><figcaption>
+<p><span class="caption-text">Lateral bins of a link</span><a class="headerlink" href="#id10" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="boundaries">
+<h3>Boundaries<a class="headerlink" href="#boundaries" title="Link to this heading">#</a></h3>
+<p>Assess whether the object (<span class="math notranslate nohighlight">\(j\)</span>) intersects with the link (<span class="math notranslate nohighlight">\(i\)</span>) by analyzing their geometric overlap. Identifying such intersections
+is essential for subsequent geometry processing and ensures that relevant spatial interactions are correctly captured.</p>
+<p>Hereafter the interaction boundaries for each lateral link (<span class="math notranslate nohighlight">\(i\)</span>) with object (<span class="math notranslate nohighlight">\(j\)</span>) are computed. These boundaries are computed
+for each valid (<span class="math notranslate nohighlight">\(ij\)</span>) pair.</p>
+<p>The procedure can described as follows:</p>
+<ol class="arabic simple">
+<li><p>Construct vectors from the start point of the link to each vertex of the object</p></li>
+<li><p>In case of no intersection between link and object:</p>
+<ul class="simple">
+<li><p>Construct vectors from the end point of the link to each vertex of the object</p></li>
+<li><p>Group the vectors originating from the start- and end point and calculate the lower and upper boundary angles
+(see <code class="xref std std-numref docutils literal notranslate"><span class="pre">fig:ShipObjectRamObjBound</span></code>), incorporating clipping based on the <span class="math notranslate nohighlight">\(\pm3\sigma\)</span> range of the heading distribution.</p></li>
+</ul>
+</li>
+<li><p>In case of intersection between link and object:</p>
+<ul class="simple">
+<li><p>Group the vectors originating from the start point and calculate the lower and upper boundary angles, incorporating clipping based on
+the <span class="math notranslate nohighlight">\(\pm3\sigma\)</span> range of the heading distribution.</p></li>
+</ul>
+</li>
+</ol>
+<figure class="align-center" id="id11">
+<span id="fig-shipobjectramobjbound"></span><img alt="ship_object_ram_obj_bound" src="../../_images/ram_obj_bound.svg" /><figcaption>
+<p><span class="caption-text">Link object pair boundaries</span><a class="headerlink" href="#id11" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="exposures-no-shielding">
+<h2>Exposures no Shielding<a class="headerlink" href="#exposures-no-shielding" title="Link to this heading">#</a></h2>
+<p>All ship types labeled as ‘unshielded’ must adhere to the procedures outlined in this section and are exempt from those described in the ‘Exposures with Shielding’ section.</p>
+<section id="projections">
+<h3>Projections<a class="headerlink" href="#projections" title="Link to this heading">#</a></h3>
+<p>The following steps are executed to compute the distance and projected segment on the link:</p>
+<ol class="arabic simple">
+<li><p>Make an angle discretization (bins) within the saved boundaries. An equal bin size with a maximum bin size is applied.</p></li>
+<li><p>Compute for the centroids of the bins (k)</p></li>
+<li><p>Compute the rays from the object on the sublink</p></li>
+<li><p>Compute the projected length (<span class="math notranslate nohighlight">\(S_{k}\)</span>) on the sublink</p></li>
+<li><p>Compute the weighed bare distance (<span class="math notranslate nohighlight">\(D_{k}\)</span>) from sublink to object</p></li>
+<li><p>Store for each unique sublink/object/bin group: <span class="math notranslate nohighlight">\(S_{k}\)</span>, <span class="math notranslate nohighlight">\(D_{k}\)</span></p></li>
+</ol>
+<figure class="align-center" id="id12">
+<span id="fig-shipobjectrambin"></span><img alt="ship_object_ram_bin" src="../../_images/ram_bin.svg" /><figcaption>
+<p><span class="caption-text">Bin computation</span><a class="headerlink" href="#id12" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="elevation-filter">
+<h3>Elevation Filter<a class="headerlink" href="#elevation-filter" title="Link to this heading">#</a></h3>
+<p>Spatial elevation filtering involves restricting the analysis to ship objects pairs, where the object elevation is within the vertical range
+of the ship type. This technique is particularly useful when assessing potential interactions between ships and surrounding objects, such as
+bridges, overhead structures, or bathymetry. No exposure can occur if the object’s elevation exceeds the ship type’s height or falls below its
+draft.</p>
+</section>
+<section id="exposures">
+<h3>Exposures<a class="headerlink" href="#exposures" title="Link to this heading">#</a></h3>
+<p>The exposure frequency is determined for each unique set comprising a link, sublink, object, projection direction (bin) and ship type.</p>
+<p>Each sublink represents a segment of the lateral area adjacent to the main link. Based on the link-ship parameters <span class="math notranslate nohighlight">\(\mu_{y}\)</span> and <span class="math notranslate nohighlight">\(\sigma_{y}\)</span>,
+the probability of a ship type occupying a specific lateral position can be calculated using:</p>
+<div class="math notranslate nohighlight" id="equation-eq-ram-prob-lateral">
+<span class="eqno">()<a class="headerlink" href="#equation-eq-ram-prob-lateral" title="Link to this equation">#</a></span>\[P_{i}(y) = \int ^{+y_{i}} _{-y_{i}} g(y)dy\]</div>
+<p>Here <span class="math notranslate nohighlight">\(\pm y_{i}\)</span> defines the boundaries of the sublink bin’s width.</p>
+<p>Function <span class="math notranslate nohighlight">\(f\)</span> is the ram heading distribution function. The probability is computed with the integral between the minimum and maximum
+<span class="math notranslate nohighlight">\(\theta\)</span> values of bin <span class="math notranslate nohighlight">\(k\)</span>. The link heading serves as the value of <span class="math notranslate nohighlight">\(mu_{\theta}\)</span>.</p>
+<div class="math notranslate nohighlight" id="equation-eq-ram-prob-heading">
+<span class="eqno">()<a class="headerlink" href="#equation-eq-ram-prob-heading" title="Link to this equation">#</a></span>\[P_{k}(\theta) = \int ^{+\theta_{k}} _{-\theta_{k}} f(\theta)d\theta\]</div>
+<p>The exposure frequency is computed as follows:</p>
+<div class="math notranslate nohighlight" id="equation-eq-ram-exp">
+<span class="eqno">()<a class="headerlink" href="#equation-eq-ram-exp" title="Link to this equation">#</a></span>\[N_{ram} = P_{i}P_{k}S_{k}Q\]</div>
+<p>Where <span class="math notranslate nohighlight">\(S_{k}\)</span> is the length of the projected geometry of object <span class="math notranslate nohighlight">\(j\)</span> on sublink <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(Q\)</span> the frequency of a passing
+ship type. Each bin <span class="math notranslate nohighlight">\(k\)</span> contains a value pair consisting of the projected length <span class="math notranslate nohighlight">\(S_{k}\)</span> and the corresponding ram distance
+<span class="math notranslate nohighlight">\(D_{k}\)</span>. Subsequently, the <span class="math notranslate nohighlight">\(D_{k}\)</span> is paired with the ram exposure value. The ram distance is used in evaluating the effectiveness
+of the mitigation measure, if enabled.</p>
+<p>The dimension of the ram exposure variable is:</p>
+<div class="math notranslate nohighlight" id="equation-eq-ram-exp-dim">
+<span class="eqno">()<a class="headerlink" href="#equation-eq-ram-exp-dim" title="Link to this equation">#</a></span>\[N_{ram} = \frac{m}{s}\]</div>
+<p>Exposure refers to the number of meters traversed per second, assuming ships depart from a link following a specified heading distribution
+and collide with an object if no mitigation measures are taken.
+To account for the probability of a ship departing the link, a causation factor is applied. This results in the calculation of the event
+frequency. When mitigation measures are enabled, the collision frequency will be reduced compared to the event frequency.</p>
+</section>
+</section>
+<section id="exposures-with-shielding">
+<h2>Exposures with Shielding<a class="headerlink" href="#exposures-with-shielding" title="Link to this heading">#</a></h2>
+<p>All ship types labeled as ‘Shielded’ must adhere to the procedures outlined in this section.</p>
+<section id="bins">
+<h3>Bins<a class="headerlink" href="#bins" title="Link to this heading">#</a></h3>
+<p>TBD</p>
+</section>
+<section id="id1">
+<h3>Elevation Filter<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<p>TBD</p>
+</section>
+<section id="id2">
+<h3>Projections<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<p>TBD</p>
+</section>
+<section id="id3">
+<h3>Exposures<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<p>TBD</p>
+</section>
+<section id="non-route-bound">
+<h3>Non-route Bound<a class="headerlink" href="#non-route-bound" title="Link to this heading">#</a></h3>
+<p>TBD</p>
+</section>
+</section>
+<section id="id4">
+<h2>AABB Filter<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<p>TBD</p>
+</section>
+<section id="polygon-filter">
+<h2>Polygon Filter<a class="headerlink" href="#polygon-filter" title="Link to this heading">#</a></h2>
+<p>TBD</p>
+</section>
+<section id="process-geometry">
+<h2>Process Geometry<a class="headerlink" href="#process-geometry" title="Link to this heading">#</a></h2>
+<p>TBD</p>
+</section>
+<section id="id5">
+<h2>Elevation Filter<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<p>TBD</p>
+</section>
+<section id="id6">
+<h2>Exposures no Shielding<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<p>TBD</p>
+</section>
+<section id="id7">
+<h2>Exposures with Shielding<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
+<p>TBD</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nomenclature">Nomenclature</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#route-bound">Route Bound</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aabb-filter">AABB Filter</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#polgon-filter">Polgon Filter</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lateral-bins">Lateral Bins</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#boundaries">Boundaries</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exposures-no-shielding">Exposures no Shielding</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#projections">Projections</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#elevation-filter">Elevation Filter</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exposures">Exposures</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exposures-with-shielding">Exposures with Shielding</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bins">Bins</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Elevation Filter</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Projections</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Exposures</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#non-route-bound">Non-route Bound</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">AABB Filter</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#polygon-filter">Polygon Filter</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#process-geometry">Process Geometry</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Elevation Filter</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Exposures no Shielding</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Exposures with Shielding</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

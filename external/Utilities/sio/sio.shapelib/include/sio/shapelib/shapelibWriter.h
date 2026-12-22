@@ -99,7 +99,6 @@ private:
 	template <class T>
 	void writeAttribute(DBFHandle dbfhandle, const std::string& name, size_t& attributeIndex, const size_t size, const std::vector<Attribute<T>>& attributeList)
 	{
-		//std::cout << "Processing attributes of " << name << std::endl;
 		for (auto attribute : attributeList) {
 			// Add attributes
 			if (attribute.getName().size() > 10) {
@@ -108,9 +107,7 @@ private:
 			addField<const T>(dbfhandle, attribute.getName());
 
 			// Add values
-			//std::cout << "Attribute values: " << std::endl;
 			for (size_t index = 0; index < size; index++) {
-				//std::cout << attribute.getValue(index) << std::endl;
 				writeField<const T>(dbfhandle, index, attributeIndex, attribute.getValue(index));
 			}
 			attributeIndex++;
@@ -140,7 +137,6 @@ inline void ShapelibWriter::addField<const std::string>(DBFHandle dbfhandle, con
 template <>
 inline void ShapelibWriter::addField<const double>(DBFHandle dbfhandle, const std::string& attributeName)
 {
-	// TODO set something sensible here
 	DBFAddField(dbfhandle, attributeName.c_str(), FTDouble, 16, 16);
 }
 
@@ -149,7 +145,6 @@ inline void ShapelibWriter::addField<const double>(DBFHandle dbfhandle, const st
 template <>
 inline void ShapelibWriter::addField<const int>(DBFHandle dbfhandle, const std::string& attributeName)
 {
-	// TODO set something sensible here
 	DBFAddField(dbfhandle, attributeName.c_str(), FTInteger, 16, 0);
 }
 

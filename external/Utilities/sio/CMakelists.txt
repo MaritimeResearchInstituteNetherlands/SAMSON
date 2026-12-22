@@ -2,3 +2,4 @@
 add_subdirectory(sio.logger)
 add_subdirectory(sio.csv)
 add_subdirectory(sio.shapelib)
+add_subdirectory(sio.datamodel)

@@ -1,0 +1,21 @@
+apiVersion: 0.0.2
+inputLocation: \
+outputLocation: \Results\
+exportLocation: \Export\
+parallel: true
+areaModel:
+  links: Area\links.csv
+  waypoints: Area\waypoints.csv
+  vertices: Area\vertices.csv
+trafficModel:
+  shipCategories: Traffic\shipcategories.csv
+  shipsOnLinks: Traffic\shiplinks.csv
+interactionModel:
+  model: ssm
+  accuracy: normal
+  measuresConfig: measure_config.yaml
+  causationFactors: Causation\causationfactors.csv
+  shipLinkData: ModelData\shiplinkdata.csv
+logger:
+  fileName: samson.log
+  logLevel: warning

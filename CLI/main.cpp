@@ -10,13 +10,22 @@
 #include <windows.h>
 #include <debugapi.h>
 #include <sip/processor.h>
+#include <Version.h>
 
 void displayHelp()
 {
     std::cout << "Available arguments:\n";
-    std::cout << "--config-yaml <value>    : Configuration yaml file\n";
-	std::cout << "--actions <value>        : Action file\n";
-    std::cout << "--help                   : Display this help message\n";
+	std::cout << "--config-yaml <value>    : Configuration yaml file" << std::endl;
+	std::cout << "--actions <value>        : Action file" << std::endl;
+	std::cout << "--help                   : Display this help message" << std::endl;
+	std::cout << "--version                : Display the version of SAMSON" << std::endl;
+}
+
+
+
+void displayVersion()
+{
+	std::cout << "SAMSON version: " << SAMSON_VERSION << std::endl;
 }
 
 
@@ -45,6 +54,10 @@ int main(int argc, char *argv[])
 		if (name == "--help")
 		{
 			displayHelp();
+			exit(0);
+		}
+		else if (name == "--version") {
+			displayVersion();
 			exit(0);
 		}
 

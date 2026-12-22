@@ -11,6 +11,7 @@
 #include <sim/InteractionRoles.h>
 #include <sim/ShipShipEntity.h>
 #include <sml/Polygon.h>
+#include <sio/datamodel/DataTypes.h>
 
 namespace sim
 {
@@ -18,7 +19,7 @@ namespace sim
 class SIM_EXPORT Cell : public ModelEntity, public TrafficEntity, public ShipShipEntity
 {
 public:
-	Cell(const size_t& cellIndex, const tdb::Data<tdb::CellScheme>& cellScheme, const tdb::TrafficModel& trafficModel);
+	Cell(const size_t& cellIndex, const sio::datamodel::Data<tdb::CellScheme>& cellScheme, const tdb::TrafficModel& trafficModel);
 
 	inline std::string getDescription() { return std::string("cell ") + m_cellScheme->getUID(); }
 
@@ -39,7 +40,7 @@ public:
 	inline const sml::Polygon& getPolygon() const { return m_polygon; }
 
 protected:
-	const tdb::Data<tdb::CellScheme> m_cellScheme;
+	const sio::datamodel::Data<tdb::CellScheme> m_cellScheme;
 	sml::Coordinate2D m_origin;
 	sml::Polygon m_polygon;
 	double m_area;

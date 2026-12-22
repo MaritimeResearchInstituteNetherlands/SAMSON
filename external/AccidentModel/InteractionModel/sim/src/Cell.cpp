@@ -7,10 +7,10 @@
 // https://eupl.eu/1.2/en/
 
 #include <sim/Cell.h>
-#include <tdb/AreaModel.h>
+#include <sio/datamodel/DataTypes.h>
 
 namespace sim {
-Cell::Cell(const size_t& cellIndex, const tdb::Data<tdb::CellScheme>& cellScheme, const tdb::TrafficModel& trafficModel)
+Cell::Cell(const size_t& cellIndex, const sio::datamodel::Data<tdb::CellScheme>& cellScheme, const tdb::TrafficModel& trafficModel)
 	: ModelEntity(cellIndex)
 	, TrafficEntity(trafficModel)
 	, ShipShipEntity()

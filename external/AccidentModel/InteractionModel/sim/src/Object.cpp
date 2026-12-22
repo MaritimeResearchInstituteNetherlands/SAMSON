@@ -12,7 +12,7 @@
 
 namespace sim
 {
-Object::Object(const size_t objectIndex, const tdb::Data<tdb::ObjectScheme>& objectScheme, const std::vector<sml::Coordinate2D>& coordinates)
+Object::Object(const size_t objectIndex, const sio::datamodel::Data<tdb::ObjectScheme>& objectScheme, const std::vector<sml::Coordinate2D>& coordinates)
 	: ModelEntity(objectIndex)
 	, m_objectScheme(objectScheme)
 	, m_isClosed(false)

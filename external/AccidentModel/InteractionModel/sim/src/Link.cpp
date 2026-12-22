@@ -10,7 +10,7 @@
 
 namespace sim
 {
-Link::Link(const size_t& linkIndex, const tdb::Data<tdb::LinkScheme>& linkScheme, const tdb::TrafficModel& trafficModel)
+Link::Link(const size_t& linkIndex, const sio::datamodel::Data<tdb::LinkScheme>& linkScheme, const tdb::TrafficModel& trafficModel)
 	: ModelEntity(linkIndex)
 	, TrafficEntity(trafficModel)
 	, ShipShipEntity()

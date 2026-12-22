@@ -1,5 +1,6 @@
-.. _`tutorial_qgis`:
+:orphan:
 
+.. _`tutorial_qgis`:
 
 Set-up QGIS for SAMSON 
 ======================

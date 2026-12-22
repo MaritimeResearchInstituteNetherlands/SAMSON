@@ -1,0 +1,1264 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Creating a SAMSON Area &#8212; SAMSON Documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b76e3c8a" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=79ddbcb4" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=ac9b3136"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'source/user_guide/creating_a_study_area';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://srcdoc.marin.nl/SAMSON/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2026.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Configuration Files" href="configuration_files.html" />
+    <link rel="prev" title="Getting Started" href="user_guide_getting_started.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.0" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="SAMSON Documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="SAMSON Documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../theory/index.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../verification/index.html">
+    Verification
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guidance/index.html">
+    Guidance
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../about/index.html">
+    About SAMSON
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../theory/index.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../verification/index.html">
+    Verification
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guidance/index.html">
+    Guidance
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../about/index.html">
+    About SAMSON
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="user_guide_getting_started.html">Getting Started</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Creating a SAMSON Area</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration_files.html">Configuration Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="running_samson.html">Running SAMSON</a></li>
+<li class="toctree-l1"><a class="reference internal" href="result_files.html">Results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exports.html">GIS Exports</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">User Guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Creating a SAMSON Area</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="creating-a-samson-area">
+<span id="user-guide-creating-area"></span><h1>Creating a SAMSON Area<a class="headerlink" href="#creating-a-samson-area" title="Link to this heading">#</a></h1>
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
+<p>A SAMSON area describes the geographical environment, traffic,
+environmental conditions, causation factors and mitigation measures
+required for a risk assessment.</p>
+<p>The input data are stored in a collection of CSV files that are linked
+through unique identifiers. The same geographical area can therefore be
+evaluated with multiple traffic scenarios, environmental conditions and
+risk assumptions.</p>
+</section>
+<section id="coordinate-and-unit-conventions">
+<h2>Coordinate and Unit Conventions<a class="headerlink" href="#coordinate-and-unit-conventions" title="Link to this heading">#</a></h2>
+<p>SAMSON uses geographic coordinates (WGS84) to define locations and
+geometries. All geographical coordinates are expressed in decimal degrees.</p>
+<p>For directions, SAMSON uses the East-North-Up (ENU) convention. Angles
+are expressed in radians and measured counterclockwise from East:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(0\)</span>: East</p></li>
+<li><p><span class="math notranslate nohighlight">\(\pi/2\)</span>: North</p></li>
+<li><p><span class="math notranslate nohighlight">\(\pi\)</span>: West</p></li>
+<li><p><span class="math notranslate nohighlight">\(3\pi/2\)</span>: South</p></li>
+</ul>
+<p>All directions are specified as <em>going-to</em> directions.</p>
+<p>Unless stated otherwise, SAMSON uses SI units for all input values.
+For further details, see <a class="reference internal" href="../theory/theory_conventions.html#theory-conventions"><span class="std std-ref">Conventions</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the <a class="reference internal" href="../theory/index.html#theory"><span class="std std-ref">Theory</span></a> documentation, frequencies are expressed per
+second, following the SI unit convention described in
+<a class="reference internal" href="../theory/theory_conventions.html#theory-conventions"><span class="std std-ref">Conventions</span></a>.</p>
+<p>In practice, SAMSON does not prescribe a fixed time unit for traffic
+frequencies. Users may express passage frequencies per second,
+per year, or using another time unit.</p>
+<p>The selected time unit must be used consistently throughout the
+study. The resulting exposure, event and collision frequencies
+are expressed using the same time unit.</p>
+<p>In particular, the ship-ship causation factor must be consistent
+with the selected time basis.</p>
+</div>
+</section>
+<section id="data-model-overview">
+<h2>Data Model Overview<a class="headerlink" href="#data-model-overview" title="Link to this heading">#</a></h2>
+<p>The relationship between the most important datasets is illustrated
+below.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>vertices
+│
+├── waypoints
+│   └── links
+│       └── shiplinks
+│           └── shiplinkdata
+│
+├── cells
+│   └── shipcells
+│       └── shipcelldata
+│
+├── objects
+├── weatherstations
+└── zones
+
+shipcategories
+├── shiplinks
+├── shipcells
+└── causationfactors
+</pre></div>
+</div>
+</section>
+<section id="case-structure">
+<h2>Case Structure<a class="headerlink" href="#case-structure" title="Link to this heading">#</a></h2>
+<p>A SAMSON case typically contains the following folders:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Area/
+Traffic/
+ModelData/
+Causation/
+Measures/
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>Area</strong> Contains the geographical definition of the study area.</p></li>
+<li><p><strong>Traffic</strong> Contains ship categories and traffic assignments.</p></li>
+<li><p><strong>ModelData</strong> Contains traffic characteristics associated with links and cells.</p></li>
+<li><p><strong>Causation</strong> Contains causation factors.</p></li>
+<li><p><strong>Measures</strong> Contains optional measure definitions such as ERTVs.</p></li>
+</ul>
+</section>
+<section id="identifiers">
+<h2>Identifiers<a class="headerlink" href="#identifiers" title="Link to this heading">#</a></h2>
+<p>SAMSON uses unique identifiers (<code class="docutils literal notranslate"><span class="pre">uid</span></code>) to relate records stored in
+different files.
+Identifiers are case-sensitive and must be unique within a file.
+For example:</p>
+<ul class="simple">
+<li><p>Waypoints reference vertices through <code class="docutils literal notranslate"><span class="pre">vertex_uid</span></code>.</p></li>
+<li><p>Links reference waypoints through <code class="docutils literal notranslate"><span class="pre">start</span></code> and <code class="docutils literal notranslate"><span class="pre">end</span></code>.</p></li>
+<li><p>Shiplinks reference links through <code class="docutils literal notranslate"><span class="pre">link_uid</span></code>.</p></li>
+<li><p>Causation factors reference ship categories through <code class="docutils literal notranslate"><span class="pre">ship_uid</span></code>.</p></li>
+</ul>
+<p>Identifiers may contain both characters and numbers.</p>
+</section>
+<section id="core-area-model">
+<h2>Core Area Model<a class="headerlink" href="#core-area-model" title="Link to this heading">#</a></h2>
+<section id="vertices">
+<h3>Vertices<a class="headerlink" href="#vertices" title="Link to this heading">#</a></h3>
+<p>Vertices form the foundation of the SAMSON geometry model.
+All geometries in SAMSON are represented using geographic coordinates in WGS84.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>EPSG:4326
+</pre></div>
+</div>
+<p>All coordinates stored in the SAMSON vertex table therefore consist of latitude and longitude.
+All geometries are represented through references to vertices stored in
+the shared vertex table.</p>
+<p><strong>File:</strong> <code class="docutils literal notranslate"><span class="pre">vertices.csv</span></code></p>
+<p>Example</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uid,lat,lon
+0,52.970102,5.401205
+1,52.972015,5.408774
+2,52.975441,5.412835
+</pre></div>
+</div>
+</section>
+<section id="waypoints">
+<h3>Waypoints<a class="headerlink" href="#waypoints" title="Link to this heading">#</a></h3>
+<p>Waypoints represent navigational nodes used to define the traffic
+network.</p>
+<p>Each waypoint references a vertex.</p>
+<p><strong>File:</strong> <code class="docutils literal notranslate"><span class="pre">waypoints.csv</span></code></p>
+<p>Example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uid,vertex_uid,description,radius
+WP01,0,North Entrance,1.0
+WP02,1,Channel Bend,1.0
+WP03,2,Harbour Entrance,1.0
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">vertex_uid</span></code> points to the respective <code class="docutils literal notranslate"><span class="pre">uid</span></code> in the vertices table.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">description</span></code> is a general description of the waypoint - not explicitly used in SAMSON.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">radius</span></code> defines the waypoint radius [m]. The field is currently not
+used by the SAMSON calculation engine but is reserved for future
+functionality.</p></li>
+</ul>
+</section>
+<section id="links">
+<h3>Links<a class="headerlink" href="#links" title="Link to this heading">#</a></h3>
+<p>Links define traffic connections between waypoints.
+Links are directed. Therefore, a reverse link needs to be included if
+ships should also be modelled in the other direction.
+Traffic is not stored directly on the link itself.</p>
+<p><strong>File:</strong> <code class="docutils literal notranslate"><span class="pre">links.csv</span></code></p>
+<p>Example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uid,start,end,description
+L01,WP01,WP02,North Route
+L02,WP02,WP03,Harbour Route
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">start</span></code> refers to the waypoint where the (directed) link starts.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">end</span></code> refers to the waypoint where the (directed) link ends.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">description</span></code> is a general description of the link - not explicitly used in SAMSON.</p></li>
+</ul>
+</section>
+<section id="cells">
+<h3>Cells<a class="headerlink" href="#cells" title="Link to this heading">#</a></h3>
+<p>Cells represent traffic regions.
+Cells are polygon geometries represented through ordered vertex lists.
+The polygon geometry should be closed, that is, the first vertex_uid must be
+equal to the last vertex_uid in the ordered vertex list.
+The polygons should be defined in counter-clockwise order.</p>
+<p><strong>File:</strong> <code class="docutils literal notranslate"><span class="pre">cells.csv</span></code></p>
+<p>Example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uid,num_vertex_uids,vertex_uids,...,grid_uid,description
+C01,5,100,101,102,103,100,G01,Square cell
+C02,4,104,105,106,104,G01,Triangular cell
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">num_vertex_uids</span></code> refers to the number of vertices defining the cell boundary.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">vertex_uids,...</span></code> represents an ordered list of vertex identifiers.
+SAMSON constructs the cell geometry by connecting the referenced
+vertices in sequence. The polygon must be closed, meaning that the
+first and last vertex identifier must be identical.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">grid_uid</span></code> is an administrative identifier that can be used to group
+cells. It is currently only used during shapefile export.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">description</span></code> is a general description of the cell - not explicitly used in SAMSON.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Cells should have a minimum length and width of <code class="docutils literal notranslate"><span class="pre">Maximum</span> <span class="pre">sub-cell</span> <span class="pre">grid</span> <span class="pre">size</span></code> (see <a class="reference internal" href="../theory/theory_model_parameters.html#theory-model-parameters"><span class="std std-ref">Model parameters</span></a>)</p>
+</div>
+</section>
+<section id="objects">
+<h3>Objects<a class="headerlink" href="#objects" title="Link to this heading">#</a></h3>
+<p>Objects represent fixed infrastructure or obstacles.
+Objects do not necessarily need to be closed.
+Closed objects should be defined in counter-clockwise order.</p>
+<p>Examples include:</p>
+<ul class="simple">
+<li><p>Platforms</p></li>
+<li><p>Wind farms</p></li>
+<li><p>Wind turbines</p></li>
+</ul>
+<p><strong>File:</strong> <code class="docutils literal notranslate"><span class="pre">objects.csv</span></code></p>
+<p>Example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uid,type,num_vertex_uids,vertex_uids,...,elevation,description
+P01,platform,5,200,201,202,203,204,25.0,Production Platform
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">type</span></code> describes the type of the object - not explicitly used in SAMSON</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">num_vertex_uids</span></code> refers to the number of vertices that define the object.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">vertex_uids,...</span></code> represents an ordered list of vertex identifiers.
+SAMSON constructs the object geometry by connecting the referenced
+vertices in sequence.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">elevation</span></code> is the elevation of the object [m]. A ship can only
+collide with the object when the object elevation lies between the
+ship’s draft and air draft.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">description</span></code> is a general description of the object - not explicitly used in SAMSON.</p></li>
+</ul>
+</section>
+</section>
+<section id="traffic-model">
+<h2>Traffic Model<a class="headerlink" href="#traffic-model" title="Link to this heading">#</a></h2>
+<section id="ship-categories">
+<h3>Ship Categories<a class="headerlink" href="#ship-categories" title="Link to this heading">#</a></h3>
+<p>Ship categories define vessel dimensions and default operating
+characteristics.</p>
+<p><strong>File:</strong> <code class="docutils literal notranslate"><span class="pre">shipcategories.csv</span></code></p>
+<p>Example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uid,type,length,width,height,draft,default_speed,description
+SC01,merchant,120,18,30,6,10,Cargo Vessel
+SC02,tanker,180,28,40,10,8,Tanker
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">type</span></code> is a general description of the type of the ship - not explicitly used in SAMSON.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">length</span></code> is the overall length of the ship [m].</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">width</span></code> is the overall width of the ship [m].</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">height</span></code> is the overall height of the ship (the sum of draft and air draft) [m].</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">draft</span></code> is the draft of the ship [m].</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">default_speed</span></code> is the default speed of the ship [m/s].</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">description</span></code> is a general description of the ship - not explicitly used in SAMSON.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Ship speeds must be strictly positive. A speed of zero is not
+supported by the exposure models.</p>
+<p>This requirement applies to <code class="docutils literal notranslate"><span class="pre">default_speed</span></code> in
+<code class="docutils literal notranslate"><span class="pre">shipcategories.csv</span></code> and to <code class="docutils literal notranslate"><span class="pre">speed</span></code> in <code class="docutils literal notranslate"><span class="pre">shiplinkdata.csv</span></code>
+and <code class="docutils literal notranslate"><span class="pre">shipcelldata.csv</span></code>.</p>
+<p>If no speed is specified for link or cell traffic, the default
+speed of the corresponding ship category is used.</p>
+</div>
+</section>
+<section id="link-traffic">
+<h3>Link Traffic<a class="headerlink" href="#link-traffic" title="Link to this heading">#</a></h3>
+<p>Link traffic is assigned through two files:</p>
+<p><strong>Files:</strong> <code class="docutils literal notranslate"><span class="pre">shiplinks.csv</span></code> <strong>and</strong> <code class="docutils literal notranslate"><span class="pre">shiplinkdata.csv</span></code></p>
+<p><code class="docutils literal notranslate"><span class="pre">shiplinks.csv</span></code> defines which ship categories sail on which links.</p>
+<p>Example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uid,ship_uid,link_uid,shiplinkdata_uid
+SL01,SC01,L01,SLD01
+SL02,SC02,L01,SLD02
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ship_uid</span></code> refers to the <code class="docutils literal notranslate"><span class="pre">uid</span></code> of the ship modelled on the link.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">link_uid</span></code> refers to the <code class="docutils literal notranslate"><span class="pre">uid</span></code> of the link on which the ship is modelled.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">shiplinkdata_uid</span></code> refers to the <code class="docutils literal notranslate"><span class="pre">uid</span></code> of the row in shiplinkdata that describes the traffic.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">shiplinkdata.csv</span></code> defines the traffic characteristics for a ship-link combination.</p>
+<p>Example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uid,frequency,speed,mu,sigma
+SLD01,5000,10,0,25
+SLD02,1000,8,0,35
+</pre></div>
+</div>
+<p>Where:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">frequency</span></code> is the passage frequency [ships/selected time unit].</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">speed</span></code> is the sailing speed [m/s].</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mu</span></code> is the mean lateral position [m], negative offsets are to the right of the link direction.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sigma</span></code> is the standard deviation of the lateral distribution [m].</p></li>
+</ul>
+</section>
+<section id="cell-traffic">
+<h3>Cell Traffic<a class="headerlink" href="#cell-traffic" title="Link to this heading">#</a></h3>
+<p>Cell traffic is assigned through:</p>
+<p><strong>Files:</strong> <code class="docutils literal notranslate"><span class="pre">shipcells.csv</span></code> <strong>and</strong> <code class="docutils literal notranslate"><span class="pre">shipcelldata.csv</span></code></p>
+<p><code class="docutils literal notranslate"><span class="pre">shipcells.csv</span></code> defines which ship categories sail in which cells.</p>
+<p>Example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uid,ship_uid,cell_uid,celldata_uid
+SCL01,SC01,C01,SCD01
+SCL02,SC02,C01,SCD02
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ship_uid</span></code> refers to the <code class="docutils literal notranslate"><span class="pre">uid</span></code> of the ship modelled on the cell.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cell_uid</span></code> refers to the <code class="docutils literal notranslate"><span class="pre">uid</span></code> of the cell on which the ship is modelled.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">celldata_uid</span></code> refers to the <code class="docutils literal notranslate"><span class="pre">uid</span></code> of the row in shipcelldata that describes the traffic.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">shipcelldata.csv</span></code> defines traffic characteristics inside the cell.</p>
+<p>Example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uid,density,speed,direction
+SCD01,0.005,5,3.14
+SCD02,0.1,,
+</pre></div>
+</div>
+<p>Where:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">density</span></code> is the vessel occupancy time per unit area and per
+selected time unit [ship·s/(m²·selected time unit)].
+When the selected time unit is seconds, this corresponds to the
+average number of ships present per square metre.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">speed</span></code> is the average sailing speed [m/s]. If not provided, the default speed of the ship is used as defined in <code class="docutils literal notranslate"><span class="pre">shipcategories.csv</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">direction</span></code> is the modelled traffic direction [rad]. <span class="math notranslate nohighlight">\(0\)</span> implies that the modelled traffic is headed to the east. If not provided, it is assumed that every direction is equally likely.</p></li>
+</ul>
+<div class="admonition-example-calculating-cell-traffic-density admonition">
+<p class="admonition-title">Example: Calculating cell traffic density</p>
+<p>Suppose that 10 vessels are observed within a cell of
+<span class="math notranslate nohighlight">\(1\,\mathrm{km}^2\)</span> during one year. Together, these vessels
+spend 400 hours inside the cell (for example, 40 hours per vessel).
+The density depends on the selected time unit.
+For frequencies expressed per second:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\rho_{\mathrm{second}}
+&amp;= \frac{400\cdot3600}
+{1000^2\cdot365\cdot24\cdot3600}\\
+&amp;\approx 4.57\times10^{-8}.\end{split}\]</div>
+<p>For frequencies expressed per year:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\rho_{\mathrm{year}}
+&amp;= \frac{400\cdot3600}{1000^2}\\
+&amp;= 1.44.\end{split}\]</div>
+<p>The first value represents the average number of vessels
+present per square metre. The second represents accumulated
+vessel occupancy time per square metre per year.</p>
+<p>The selected time unit must be used consistently throughout
+the SAMSON study, including correct calibration of the ship-ship causation factors.</p>
+</div>
+</section>
+</section>
+<section id="environmental-model">
+<h2>Environmental Model<a class="headerlink" href="#environmental-model" title="Link to this heading">#</a></h2>
+<p>The environmental model describes the weather, current and tidal
+conditions that apply within a study area. Environmental conditions are
+defined using a collection of lookup tables that are referenced by one
+or more weather stations.</p>
+<p>A weather station links a geographical location to a set of
+environmental statistics.</p>
+<section id="overview">
+<h3>Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h3>
+<p>The relationships between the environmental tables are shown below.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Weather Station
+│
+├── Wind Strength Table
+│     └── Wind Direction Table
+│
+├── Current Table
+│
+└── Tide Table
+</pre></div>
+</div>
+<p>Multiple weather stations may reference different environmental tables.
+This allows environmental conditions to vary throughout the study area.</p>
+</section>
+<section id="environmental-tables">
+<h3>Environmental Tables<a class="headerlink" href="#environmental-tables" title="Link to this heading">#</a></h3>
+<p>Several CSV files contain multiple logical tables. Individual tables are
+distinguished using the <code class="docutils literal notranslate"><span class="pre">table_uid</span></code> column.</p>
+<p>For example, <code class="docutils literal notranslate"><span class="pre">windstrength.csv</span></code> may contain multiple wind strength
+tables:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uid,table_uid,scale,probability,...
+W01,WIND01,4,0.25,...
+W02,WIND01,5,0.75,...
+
+W03,WIND02,3,0.40,...
+W04,WIND02,4,0.60,...
+</pre></div>
+</div>
+<p>In this example, <code class="docutils literal notranslate"><span class="pre">WIND01</span></code> and <code class="docutils literal notranslate"><span class="pre">WIND02</span></code> represent two different wind
+strength distributions.</p>
+</section>
+<section id="probability-normalization">
+<h3>Probability Normalization<a class="headerlink" href="#probability-normalization" title="Link to this heading">#</a></h3>
+<p>Whenever a table contains a <code class="docutils literal notranslate"><span class="pre">probability</span></code> column, the probabilities
+must be normalized within each individual <code class="docutils literal notranslate"><span class="pre">table_uid</span></code>.
+In other words, the sum of all probabilities belonging to the same
+<code class="docutils literal notranslate"><span class="pre">table_uid</span></code> shall equal one.
+Mathematically:</p>
+<div class="math notranslate nohighlight">
+\[\sum_i P_i = 1\]</div>
+<p>for every unique value of <code class="docutils literal notranslate"><span class="pre">table_uid</span></code>.</p>
+<p>Example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>table_uid,probability
+WIND01,0.25
+WIND01,0.75
+</pre></div>
+</div>
+<p>is valid because:</p>
+<div class="math notranslate nohighlight">
+\[0.25 + 0.75 = 1.0\]</div>
+<p>while:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>table_uid,probability
+WIND01,0.25
+WIND01,0.50
+</pre></div>
+</div>
+<p>is invalid because:</p>
+<div class="math notranslate nohighlight">
+\[0.25 + 0.50 = 0.75\]</div>
+<p>The normalization requirement applies to:</p>
+<ul class="simple">
+<li><p>Wind strength tables.</p></li>
+<li><p>Wind direction tables.</p></li>
+<li><p>Current tables.</p></li>
+</ul>
+<p>Tide tables do not contain probabilities and are therefore exempt from
+this requirement.</p>
+</section>
+<section id="weather-stations">
+<h3>Weather Stations<a class="headerlink" href="#weather-stations" title="Link to this heading">#</a></h3>
+<p>A weather station references the following environmental tables.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Weather Station
+│
+├── Wind Strength Table
+│     └── Wind Direction Table
+│
+├── Current Table
+│
+└── Tide Table
+</pre></div>
+</div>
+<p>Weather stations connect geographical locations with environmental
+conditions.</p>
+<p><strong>File:</strong> <code class="docutils literal notranslate"><span class="pre">weatherstations.csv</span></code></p>
+<p>Example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uid,vertex_uid,description,windstrength_table_uid,current_table_uid,tide_table_uid,tide_angle
+WS01,300,North Sea Station,WIND01,CUR01,TIDE01,1.57
+</pre></div>
+</div>
+<p>Where:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">vertex_uid</span></code> is the <code class="docutils literal notranslate"><span class="pre">uid</span></code> of the vertex corresponding to the
+location of the weather station.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">description</span></code> is human-readable text used for administration only.
+This field does not influence calculations.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">windstrength_table_uid</span></code> is the <code class="docutils literal notranslate"><span class="pre">uid</span></code> of the corresponding wind
+strength table.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">current_table_uid</span></code> is the <code class="docutils literal notranslate"><span class="pre">uid</span></code> of the corresponding current
+table.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tide_table_uid</span></code> is the <code class="docutils literal notranslate"><span class="pre">uid</span></code> of the corresponding tide table.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tide_angle</span></code> is the direction of the tidal flow [rad]. <span class="math notranslate nohighlight">\(0\)</span> implies that the tide direction is going to the east.</p></li>
+</ul>
+</section>
+<section id="wind-strength">
+<h3>Wind Strength<a class="headerlink" href="#wind-strength" title="Link to this heading">#</a></h3>
+<p>Defines the probability distribution of wind strength.</p>
+<p>The file may contain multiple wind strength tables, distinguished by the
+<code class="docutils literal notranslate"><span class="pre">table_uid</span></code> column. Each weather station references a single wind
+strength table through <code class="docutils literal notranslate"><span class="pre">windstrength_table_uid</span></code>.</p>
+<p>Every wind strength class may reference its own wind direction
+distribution.</p>
+<p><strong>File:</strong> <code class="docutils literal notranslate"><span class="pre">windstrength.csv</span></code></p>
+<p>Example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uid,table_uid,scale,probability,wave_height,winddirection_table_uid
+W01,WIND01,4,0.25,1.0,WD01
+W02,WIND01,5,0.15,1.8,WD02
+W03,WIND01,6,0.60,2.5,WD03
+</pre></div>
+</div>
+<p>Where:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">table_uid</span></code> identifies the wind strength table.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scale</span></code> is the Beaufort wind force.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">probability</span></code> is the probability of occurrence of the combination
+of <code class="docutils literal notranslate"><span class="pre">scale</span></code> and <code class="docutils literal notranslate"><span class="pre">table_uid</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wave_height</span></code> is the corresponding significant wave height [m].</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">winddirection_table_uid</span></code> is the <code class="docutils literal notranslate"><span class="pre">uid</span></code> of the wind direction table
+associated with this wind strength class.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For every unique <code class="docutils literal notranslate"><span class="pre">table_uid</span></code>, the probabilities must sum to one.</p>
+</div>
+</section>
+<section id="wind-direction">
+<h3>Wind Direction<a class="headerlink" href="#wind-direction" title="Link to this heading">#</a></h3>
+<p>Defines directional wind statistics.</p>
+<p>The file may contain multiple wind direction tables, distinguished by
+<code class="docutils literal notranslate"><span class="pre">table_uid</span></code>. These tables are referenced by
+<code class="docutils literal notranslate"><span class="pre">winddirection_table_uid</span></code> in <code class="docutils literal notranslate"><span class="pre">windstrength.csv</span></code>.</p>
+<p>The wind direction distribution may vary for different wind strength
+classes.</p>
+<p><strong>File:</strong> <code class="docutils literal notranslate"><span class="pre">winddirection.csv</span></code></p>
+<p>Example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uid,table_uid,angle,probability
+WD01,WD01,0,0.10
+WD02,WD01,0.78,0.20
+WD03,WD01,1.57,0.25
+WD04,WD01,3.14,0.45
+</pre></div>
+</div>
+<p>Where:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">table_uid</span></code> identifies the wind direction table.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">angle</span></code> is the going-to wind direction [rad]. <span class="math notranslate nohighlight">\(0\)</span> implies that the wind is blowing to the east.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">probability</span></code> is the probability associated with the direction.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For every unique <code class="docutils literal notranslate"><span class="pre">table_uid</span></code>, the probabilities must sum to one.</p>
+</div>
+</section>
+<section id="current">
+<h3>Current<a class="headerlink" href="#current" title="Link to this heading">#</a></h3>
+<p>Defines current conditions.</p>
+<p>A current table describes the probability distribution of current
+velocity and current direction at a weather station location. Each row
+represents a possible current state together with its probability of
+occurrence.</p>
+<p>The file may contain multiple current tables, distinguished by
+<code class="docutils literal notranslate"><span class="pre">table_uid</span></code>. Weather stations reference a current table through
+<code class="docutils literal notranslate"><span class="pre">current_table_uid</span></code>.</p>
+<p><strong>File:</strong> <code class="docutils literal notranslate"><span class="pre">current.csv</span></code></p>
+<p>Example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uid,table_uid,velocity,angle,probability
+C01,CUR01,0.5,0.78,0.50
+C02,CUR01,1.0,3.14,0.50
+</pre></div>
+</div>
+<p>Where:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">table_uid</span></code> identifies the current table.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">velocity</span></code> is the current velocity [m/s].</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">angle</span></code> is the current direction [rad]. <span class="math notranslate nohighlight">\(0\)</span> implies that the current is directed to the east.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">probability</span></code> is the probability of occurrence of the current
+condition.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For every unique <code class="docutils literal notranslate"><span class="pre">table_uid</span></code>, the probabilities must sum to one.</p>
+</div>
+</section>
+<section id="tide">
+<h3>Tide<a class="headerlink" href="#tide" title="Link to this heading">#</a></h3>
+<p>Defines the tidal velocity variation as a sum of harmonic tidal velocity constituents.</p>
+<p>The tidal velocity <span class="math notranslate nohighlight">\(v_{tide}\)</span> is reconstructed from the amplitudes,
+angular frequencies and phases stored in the tide table.</p>
+<p>The file may contain multiple tide tables, distinguished by
+<code class="docutils literal notranslate"><span class="pre">table_uid</span></code>. Weather stations reference a tide table through
+<code class="docutils literal notranslate"><span class="pre">tide_table_uid</span></code>.</p>
+<p><strong>File:</strong> <code class="docutils literal notranslate"><span class="pre">tide.csv</span></code></p>
+<p>Example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uid,table_uid,amplitude,angular_frequency,phase
+T01,TIDE01,1.20,0.000141,0.0
+T02,TIDE01,0.35,0.000282,1.57
+</pre></div>
+</div>
+<p>Where:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">table_uid</span></code> identifies the tide table.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">amplitude</span></code> is the velocity amplitude of the tidal constituent [m/s].</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">angular_frequency</span></code> is the angular frequency of the constituent
+[rad/s].</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">phase</span></code> is the phase shift of the constituent [rad].</p></li>
+</ul>
+<p>The instantaneous tidal velocity is computed as:</p>
+<div class="math notranslate nohighlight">
+\[v_{tide}(t)=\sum_i A_i \cos(\omega_i t + \phi_i)\]</div>
+<p>where:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(A_i\)</span> is the constituent velocity amplitude.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\omega_i\)</span> is the constituent angular frequency.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\phi_i\)</span> is the constituent phase.</p></li>
+<li><p><span class="math notranslate nohighlight">\(t\)</span> is time.</p></li>
+</ul>
+<p><span class="math notranslate nohighlight">\(v_{tide}\)</span> is the signed velocity component along the tidal axis.
+The direction of tidal flow is specified separately using
+<code class="docutils literal notranslate"><span class="pre">tide_angle</span></code> in <code class="docutils literal notranslate"><span class="pre">weatherstations.csv</span></code>.</p>
+</section>
+</section>
+<section id="causation-factors">
+<h2>Causation Factors<a class="headerlink" href="#causation-factors" title="Link to this heading">#</a></h2>
+<p>Each ship category requires causation factors.</p>
+<p>These convert exposure frequencies into event frequencies.</p>
+<p><strong>File:</strong> <code class="docutils literal notranslate"><span class="pre">causationfactors.csv</span></code></p>
+<p>Example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ship_uid,ship_ship_factor,drift_factor,ram_factor
+SC01,1.0e-5,5.0e-6,2.0e-6
+SC02,8.0e-6,3.0e-6,1.0e-6
+</pre></div>
+</div>
+<p>Where:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ship_uid</span></code> refers to the <code class="docutils literal notranslate"><span class="pre">uid</span></code> of the ship.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ship_ship_factor</span></code> is the causation factor for ship-ship exposure. It is dimensionless, but depends on the selected time period.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">drift_factor</span></code> is the causation factor for drift exposure. It is the probability of an engine failure per sailed <span class="math notranslate nohighlight">\(m\)</span> [1/m].</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ram_factor</span></code> is the causation factor for ram exposure. It is the probability of a steering failure per sailed <span class="math notranslate nohighlight">\(m\)</span> [1/m].</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The ship-ship causation factor is dimensionless, but its
+numerical value depends on the selected time unit.</p>
+<p>In SAMSON, ship-ship exposure depends on the product of two
+traffic quantities. Consequently, converting both traffic
+quantities from a per-second to a per-year basis increases
+the calculated exposure by the square of the conversion
+factor.</p>
+<p>Causation factors must therefore be calibrated consistently
+with the selected time unit and the corresponding observed
+event frequencies.</p>
+</div>
+</section>
+<section id="measures">
+<h2>Measures<a class="headerlink" href="#measures" title="Link to this heading">#</a></h2>
+<p>Measures can be configured with the measure configuration (see <a class="reference internal" href="configuration_files.html#measure-config-yaml"><span class="std std-ref">measure_config.yaml</span></a>).</p>
+<section id="emergency-response-towing-vessel">
+<span id="user-guide-ertv"></span><h3>Emergency Response Towing Vessel<a class="headerlink" href="#emergency-response-towing-vessel" title="Link to this heading">#</a></h3>
+<p>An Emergency Response Towing Vessel (ERTV) is a mitigation measure that can
+reduce drift collision frequencies by
+intervening before a drifting vessel reaches a hazard (see <a class="reference internal" href="../theory/theory_measures.html#measure-ertv"><span class="std std-ref">Emergency Response Towing Vessel</span></a>).</p>
+<p>The ERTV model is defined through the following files:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ertvs.csv</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ertvoperationdata.csv</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ertvconnectiontables.csv</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ertvobjectblacklist.csv</span></code> (optional)</p></li>
+</ul>
+<section id="data-model">
+<h4>Data Model<a class="headerlink" href="#data-model" title="Link to this heading">#</a></h4>
+<p>The relationship between the ERTV datasets is illustrated below.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ertvs
+│
+└── ertvoperationdata
+       │
+       └── ertvconnectiontables
+</pre></div>
+</div>
+</section>
+<section id="ertv-definitions">
+<h4>ERTV Definitions<a class="headerlink" href="#ertv-definitions" title="Link to this heading">#</a></h4>
+<p>ERTVs are represented as point locations.</p>
+<p>Each ERTV references an operation-data record describing its response
+behaviour.</p>
+<p><strong>File:</strong> <code class="docutils literal notranslate"><span class="pre">ertvs.csv</span></code></p>
+<p>Example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uid,vertex_uid,description,default_speed,operationData_uid
+E01,500,Western ERTV,10,EOD01
+E02,501,Northern ERTV,15,EOD02
+</pre></div>
+</div>
+<p>Where:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">vertex_uid</span></code> refers to the respective <code class="docutils literal notranslate"><span class="pre">uid</span></code> in <code class="docutils literal notranslate"><span class="pre">vertices.csv</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">description</span></code> is a human-readable description.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">default_speed</span></code> is the calm water speed of the ERTV [m/s].</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">operationData_uid</span></code> references a row in <code class="docutils literal notranslate"><span class="pre">ertvoperationdata.csv</span></code>.</p></li>
+</ul>
+</section>
+<section id="operation-data">
+<h4>Operation Data<a class="headerlink" href="#operation-data" title="Link to this heading">#</a></h4>
+<p>Operation data define the operational response characteristics of an
+ERTV.</p>
+<p><strong>File:</strong> <code class="docutils literal notranslate"><span class="pre">ertvoperationdata.csv</span></code></p>
+<p>Example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uid,dispatch_time,lowest_scale,highest_scale,connection_table_uid
+EOD01,3200,0,12,EST0
+EOD02,3200,0,12,EST0
+</pre></div>
+</div>
+<p>Where:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dispatch_time</span></code> is the response delay between the start of the drift
+event and ERTV deployment [s].</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lowest_scale</span></code> is the minimum Beaufort scale for which the ERTV
+is considered operational.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">highest_scale</span></code> is the maximum Beaufort scale for which the ERTV
+is considered operational.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">connection_table_uid</span></code> references an ERTV connection probability
+table.</p></li>
+</ul>
+</section>
+<section id="connection-probability-tables">
+<h4>Connection Probability Tables<a class="headerlink" href="#connection-probability-tables" title="Link to this heading">#</a></h4>
+<p>The probability of successfully establishing a towing connection may
+depend on the environmental conditions.</p>
+<p>Connection probabilities are defined as a function of Beaufort wind
+force.</p>
+<p><strong>File:</strong> <code class="docutils literal notranslate"><span class="pre">ertvconnectiontables.csv</span></code></p>
+<p>Example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uid,table_uid,scale,probability
+01,EST0,0,1.0
+02,EST0,1,1.0
+03,EST0,2,1.0
+04,EST0,3,1.0
+05,EST0,4,1.0
+06,EST0,5,1.0
+07,EST0,6,0.7
+08,EST0,7,0.5
+09,EST0,8,0.3
+10,EST0,9,0.2
+11,EST0,10,0.1
+12,EST0,11,0.05
+13,EST0,12,0.01
+</pre></div>
+</div>
+<p>Where:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">table_uid</span></code> identifies the connection probability table.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scale</span></code> is the Beaufort wind force.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">probability</span></code> is the probability that the ERTV successfully
+establishes a towing connection under the specified wind conditions.</p></li>
+</ul>
+<p>Multiple ERTVs may reference the same connection probability table.</p>
+</section>
+<section id="object-blacklist">
+<h4>Object Blacklist<a class="headerlink" href="#object-blacklist" title="Link to this heading">#</a></h4>
+<p>Not every object in a study area must necessarily be protected by ERTV
+operations.</p>
+<p>Objects can be excluded from ERTV mitigation calculations through the
+optional blacklist file.</p>
+<p><strong>File:</strong> <code class="docutils literal notranslate"><span class="pre">ertvobjectblacklist.csv</span></code></p>
+<p>Example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uid,object_uid
+1,P01
+2,P02
+</pre></div>
+</div>
+<p>Where:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">object_uid</span></code> refers to an object defined in <code class="docutils literal notranslate"><span class="pre">objects.csv</span></code>.</p></li>
+</ul>
+</section>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#coordinate-and-unit-conventions">Coordinate and Unit Conventions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-model-overview">Data Model Overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#case-structure">Case Structure</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#identifiers">Identifiers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#core-area-model">Core Area Model</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vertices">Vertices</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#waypoints">Waypoints</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#links">Links</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cells">Cells</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#objects">Objects</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#traffic-model">Traffic Model</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ship-categories">Ship Categories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#link-traffic">Link Traffic</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cell-traffic">Cell Traffic</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#environmental-model">Environmental Model</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#environmental-tables">Environmental Tables</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#probability-normalization">Probability Normalization</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#weather-stations">Weather Stations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#wind-strength">Wind Strength</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#wind-direction">Wind Direction</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#current">Current</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tide">Tide</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#causation-factors">Causation Factors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#measures">Measures</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#emergency-response-towing-vessel">Emergency Response Towing Vessel</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#data-model">Data Model</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ertv-definitions">ERTV Definitions</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#operation-data">Operation Data</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#connection-probability-tables">Connection Probability Tables</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#object-blacklist">Object Blacklist</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

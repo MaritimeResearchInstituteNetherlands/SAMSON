@@ -122,7 +122,7 @@ void AreaModel::indexDataBase()
 	}
 	// Sort on beaufort scale
 	for (auto& table : m_windStrengthTables) {
-		std::sort(table.second.begin(), table.second.end(), [](Data<WindstrengthScheme> a, Data<WindstrengthScheme> b) { return b->getScale() > a->getScale(); });
+		std::sort(table.second.begin(), table.second.end(), [](sio::datamodel::Data<WindstrengthScheme> a, sio::datamodel::Data<WindstrengthScheme> b) { return b->getScale() > a->getScale(); });
 	}
 
 	// Copy into associated table
@@ -131,7 +131,7 @@ void AreaModel::indexDataBase()
 	}
 	// Sort on angle
 	for (auto& table : m_windDirectionTables) {
-		std::sort(table.second.begin(), table.second.end(), [](Data<WinddirectionScheme> a, Data<WinddirectionScheme> b) { return b->getAngle() > a->getAngle(); });
+		std::sort(table.second.begin(), table.second.end(), [](sio::datamodel::Data<WinddirectionScheme> a, sio::datamodel::Data<WinddirectionScheme> b) { return b->getAngle() > a->getAngle(); });
 	}
 	
 	// Copy into associated table
@@ -146,7 +146,7 @@ void AreaModel::indexDataBase()
 	}
 	// Sort on amplitude
 	for (auto& table : m_tideTables) {
-		std::sort(table.second.begin(), table.second.end(), [](Data<TideScheme> a, Data<TideScheme> b) { return b->getAmplitude() > a->getAmplitude(); });
+		std::sort(table.second.begin(), table.second.end(), [](sio::datamodel::Data<TideScheme> a, sio::datamodel::Data<TideScheme> b) { return b->getAmplitude() > a->getAmplitude(); });
 	}
 }
 
@@ -259,10 +259,10 @@ bool AreaModel::validate()
 	}
 
 	// Ertv
-	for (const auto& weatherstation : m_weatherstations.getIndexedData()) {
-		const VertexScheme::UidType vertexUID = weatherstation->getVertexUID();
+	for (const auto& ertv : m_ertvs.getIndexedData()) {
+		const VertexScheme::UidType vertexUID = ertv->getVertexUID();
 		if (m_vertices.get(vertexUID) == nullptr) {
-			LogError("Waypoint " << weatherstation->getUID() << " has an incorrect vertex " << vertexUID);
+			LogError("Ertv " << ertv->getUID() << " has an incorrect vertex " << vertexUID);
 			valid = false;
 		}
 	}

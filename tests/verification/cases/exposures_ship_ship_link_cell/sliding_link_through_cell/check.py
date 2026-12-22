@@ -6,7 +6,7 @@ from scipy.stats import linregress
 
 
 # Tolerances
-TOL_STDERR = 1e-004
+TOL_STDERR = 1e-005
 TOL_SLOPE = 1e-008         
 
 # Load results
@@ -17,15 +17,13 @@ x_left = df["longitude"].iloc[0:4]
 y_left = df["exposures"].iloc[0:4]
 left = linregress(x_left, y_left)
 
-x_mid = df["longitude"].iloc[3:7]
-y_mid = df["exposures"].iloc[3:7]
-mid = linregress(x_mid, y_mid)
+mid_stderr = np.std(df["exposures"].iloc[3:7])
 
 x_right = df["longitude"].iloc[6:]
 y_right = df["exposures"].iloc[6:]
 right = linregress(x_right, y_right)
 
-results = np.zeros(7)
+results = np.zeros(6)
 
 if len(df) == 10:
     results[0] = 1
@@ -42,7 +40,7 @@ if left.stderr < TOL_STDERR:
 else:
     print("Standard deviation of left 4 samples too large.")
 
-if mid.stderr < TOL_STDERR:
+if mid_stderr < TOL_STDERR:
     results[3] = 1
 else:
     print("Standard deviation of mid 4 samples too large.")
@@ -51,14 +49,9 @@ if right.stderr < TOL_STDERR:
     results[4] = 1
 else:
     print("Standard deviation of right 4 samples too large.")
- 
-if mid.slope < TOL_SLOPE:
-    results[5] = 1
-else:
-    print("Slope mid 4 samples should be zero.")
 
 if np.abs(left.slope + right.slope) < TOL_SLOPE:
-    results[6] = 1
+    results[5] = 1
 else:
     print("The left slope gradient is not opposite to the right slope gradient.")    
  

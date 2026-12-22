@@ -1,0 +1,601 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Best Practices &#8212; SAMSON Documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b76e3c8a" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=79ddbcb4" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=ac9b3136"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'source/guidance/best_practices';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://srcdoc.marin.nl/SAMSON/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2026.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Calibration of Causation Factors" href="causation_factors.html" />
+    <link rel="prev" title="Choosing Between Links and Cells" href="links_vs_cells.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.0" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="SAMSON Documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="SAMSON Documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../theory/index.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../verification/index.html">
+    Verification
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Guidance
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../about/index.html">
+    About SAMSON
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../theory/index.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../verification/index.html">
+    Verification
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Guidance
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../about/index.html">
+    About SAMSON
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="developing_a_new_study.html">Developing a New Study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="links_vs_cells.html">Choosing Between Links and Cells</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Best Practices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="causation_factors.html">Calibration of Causation Factors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ship_object_dimensions.html">Accounting for Ship Dimensions in Ship-Object Exposure</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Guidance</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Best Practices</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="best-practices">
+<h1>Best Practices<a class="headerlink" href="#best-practices" title="Link to this heading">#</a></h1>
+<p>This document contains practical recommendations for developing SAMSON
+studies.
+These recommendations are based on modelling assumptions, numerical
+considerations and lessons learned from validation studies.
+Following these guidelines can improve model robustness and help avoid
+unintended results.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>These recommendations are not strict requirements. Depending on the
+study objectives and available data, alternative modelling choices may
+be appropriate.</p>
+</div>
+<section id="avoid-overlap-between-traffic-and-objects">
+<h2>Avoid Overlap between Traffic and Objects<a class="headerlink" href="#avoid-overlap-between-traffic-and-objects" title="Link to this heading">#</a></h2>
+<p>When a traffic cell overlaps a closed object, SAMSON may generate ship
+traffic at locations that fall inside the object.
+For ship-object calculations, this can result in exposure being
+generated against the interior boundary of the object.
+For many objects, such as offshore platforms, this behaviour is not
+realistic because vessel traffic cannot occur within the object.
+It is therefore recommended to:</p>
+<ul class="simple">
+<li><p>Define cells such that they do not overlap closed objects.</p></li>
+<li><p>Assign lateral distributions such that sublinks do not intersect objects</p></li>
+</ul>
+</section>
+<section id="prefer-reusing-existing-links">
+<h2>Prefer Reusing existing links<a class="headerlink" href="#prefer-reusing-existing-links" title="Link to this heading">#</a></h2>
+<p>As demonstrated by the verification studies, the discretization of a link influences ship-object results
+(<a class="reference internal" href="../tests/test_results/cases/exposures_ship_object_link/link_discretization/documentation.html"><span class="doc">link discretization</span></a>).</p>
+<p>This is particularly relevant when  comparing different area scenarios against each other. In these situations
+the changes in the link structure between scenarios should be minimized to promote solid scenario comparisons.
+This helps ensure that differences in the results are primarily caused by intended scenario modifications instead of
+changes in the area representation itself.</p>
+<p>Defining multiple nearby links instead of reusing existing links can
+unintentionally suppress ship-ship exposure calculations.
+For example, overtaking exposure is only calculated for traffic that
+shares the same link.
+Where possible, traffic streams that use the same physical route should
+therefore be assigned to the same link.</p>
+</section>
+<section id="anchoring-and-waiting-vessels">
+<h2>Anchoring and Waiting Vessels<a class="headerlink" href="#anchoring-and-waiting-vessels" title="Link to this heading">#</a></h2>
+<p>As mentioned in <a class="reference internal" href="../theory/exposure_models/shipship.html#theory-exposures-shipship"><span class="std std-ref">Ship-Ship</span></a>, the ship-ship exposure formulas require strictly positive speeds.
+For vessels sailing at very low speeds, the assumptions of constant speed and direction may also fail.</p>
+<p>It is therefore recommended to exclude anchoring and waiting vessels
+from the regular SAMSON traffic database as their behaviour often does not meet
+the assumptions of the ship-ship exposure models. Where relevant,
+the associated collision risks should be assessed separately.</p>
+</section>
+<section id="self-interactions-of-individual-vessels">
+<h2>Self-Interactions of Individual Vessels<a class="headerlink" href="#self-interactions-of-individual-vessels" title="Link to this heading">#</a></h2>
+<p>In some situations, a large part of the traffic on a link or cell
+may be generated by a single vessel making repeated passages.
+This can occur, for example, on ferry routes.</p>
+<p>SAMSON represents traffic statistically and does not distinguish
+between individual vessels within a traffic stream. Consequently,
+the model may calculate exposure between passages belonging to
+the same physical vessel, even though an individual vessel
+cannot encounter itself.</p>
+<p>One way to address this is to assign the vessel a dedicated ship
+category that is not used for any other vessel.
+The ship-ship exposure involving only this category can
+then be excluded during post-processing.
+Care should be taken not to exclude interactions between different
+vessels that belong to the same ship category.
+Whether such a correction is necessary depends on the traffic
+representation and the characteristics of the study.</p>
+</section>
+<section id="irregular-traffic-streams">
+<h2>Irregular traffic streams<a class="headerlink" href="#irregular-traffic-streams" title="Link to this heading">#</a></h2>
+<p>The ship-ship exposure models are only valid when vessel passages in a modelled traffic stream
+can be modelled by a Poisson process. This is often a reasonable assumption for
+merchant vessels in open water.
+However, some traffic streams may exhibit strong temporal
+variations. Examples include
+fishing activity, recreational traffic and
+traffic restricted to particular tidal windows.</p>
+<p>When these variations are relevant to the study, using a single
+average traffic intensity may not adequately represent the frequency
+of encounters.
+One way to account for temporal variations is to divide the
+observation period into shorter periods during which traffic
+intensities can be assumed approximately constant.</p>
+<p>A separate traffic database can then be constructed for each period.
+SAMSON is run for each database, and the resulting exposure, event
+and collision frequencies are combined to obtain the results for
+the complete observation period.</p>
+<p>Care must be taken to use consistent time units and causation factors
+when combining the results.</p>
+</section>
+<section id="use-closed-cell-geometries">
+<h2>Use Closed Cell Geometries<a class="headerlink" href="#use-closed-cell-geometries" title="Link to this heading">#</a></h2>
+<p>Cell geometries should always be defined as closed polygons.
+This can be achieved by repeating the first <code class="docutils literal notranslate"><span class="pre">vertex_uid</span></code> as the final
+<code class="docutils literal notranslate"><span class="pre">vertex_uid</span></code>.
+Closed geometries reduce ambiguity and improve interoperability with GIS
+software.</p>
+</section>
+<section id="avoid-degenerate-geometries">
+<h2>Avoid Degenerate Geometries<a class="headerlink" href="#avoid-degenerate-geometries" title="Link to this heading">#</a></h2>
+<p>Avoid placing objects directly in front of the start or end of a link.
+This represents a geometric edge case for which link-based and cell-based
+ship-object exposure calculations may not fully agree.</p>
+<p>In these situations, a cell-based representation may provide a more suitable
+approximation, provided the cell discretization adequately represents the traffic.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#avoid-overlap-between-traffic-and-objects">Avoid Overlap between Traffic and Objects</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prefer-reusing-existing-links">Prefer Reusing existing links</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anchoring-and-waiting-vessels">Anchoring and Waiting Vessels</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#self-interactions-of-individual-vessels">Self-Interactions of Individual Vessels</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#irregular-traffic-streams">Irregular traffic streams</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-closed-cell-geometries">Use Closed Cell Geometries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#avoid-degenerate-geometries">Avoid Degenerate Geometries</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

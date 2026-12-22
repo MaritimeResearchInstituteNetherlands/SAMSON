@@ -1,0 +1,225 @@
+uid,type,length,width,height,draft,default_speed,description
+l1t001s1,Dry  Cargo,20.2,6.04,11.64,3.97,0.862,
+l1t001s2,Dry  Cargo,55.68,8.66,10.88,2.64,1.008,
+l1t001s3,Dry  Cargo,106.83,14.78,13.09,5.59,2.59,
+l1t001s4,Dry  Cargo,184.21,28.57,23.67,9.86,4.166,
+l1t001s5,Dry  Cargo,253.03,35.85,26.0,14.08,3.107,
+l1t001s6,Dry  Cargo,356.17,51.39,34.62,15.45,2.694,
+l1t002s1,Fishing,21.35,5.81,9.36,3.27,1.492,
+l1t002s2,Fishing,38.68,8.77,9.42,2.96,2.214,
+l1t002s3,Fishing,108.98,16.15,10.67,5.98,3.728,
+l1t002s4,Fishing,168.0,26.69,13.94,7.18,3.529,
+l1t005s1,Passenger,22.68,5.53,13.91,1.75,1.865,
+l1t005s2,Passenger,43.58,8.91,13.83,1.84,0.931,
+l1t005s3,Passenger,122.37,16.69,21.07,3.51,2.298,
+l1t005s4,Passenger,187.48,27.91,28.72,6.62,5.342,
+l1t005s5,Passenger,252.85,32.0,29.29,7.19,5.756,
+l1t005s6,Passenger,324.44,40.45,28.61,8.66,6.561,
+l1t007s1,Tanker,23.67,5.32,7.67,1.92,1.035,
+l1t007s2,Tanker,46.84,7.51,7.29,2.6,1.404,
+l1t007s3,Tanker,115.51,17.48,12.15,6.82,2.148,
+l1t007s4,Tanker,177.45,29.12,18.34,11.46,3.185,
+l1t007s5,Tanker,257.73,43.65,24.13,14.8,3.903,
+l1t007s6,Tanker,329.67,58.29,29.66,20.43,3.118,
+l1t008s0,Work  vessel,511.0,62.27,12.17,4.85,1.813,
+l1t008s1,Work  vessel,21.62,7.55,9.11,2.24,1.785,
+l1t008s2,Work  vessel,49.18,14.19,9.8,4.13,1.972,
+l1t008s3,Work  vessel,95.86,20.72,15.04,5.88,2.261,
+l1t008s4,Work  vessel,178.04,42.88,25.7,9.28,2.782,
+l1t008s5,Work  vessel,230.84,44.15,25.51,10.6,2.295,
+l1t008s6,Work  vessel,369.68,103.76,33.09,15.91,0.641,
+l2t001s1,Dry  Cargo,12.0,2.0,20.72,13.01,1.197,Bulker
+l2t001s2,Dry  Cargo,64.36,9.57,8.85,3.75,3.297,Bulker
+l2t001s3,Dry  Cargo,115.85,18.38,12.91,7.18,3.385,Bulker
+l2t001s4,Dry  Cargo,186.82,29.75,18.06,11.37,4.081,Bulker
+l2t001s5,Dry  Cargo,247.68,36.9,22.39,15.46,2.893,Bulker
+l2t001s6,Dry  Cargo,306.0,51.35,28.31,18.93,1.207,Bulker
+l2t002s1,Dry  Cargo,22.64,9.38,21.92,5.11,1.841,Container
+l2t002s2,Dry  Cargo,65.55,10.3,27.55,4.38,2.964,Container
+l2t002s3,Dry  Cargo,131.56,20.87,18.81,7.54,4.381,Container
+l2t002s4,Dry  Cargo,176.65,27.02,26.92,9.77,4.168,Container
+l2t002s5,Dry  Cargo,273.21,34.8,31.42,13.1,3.776,Container
+l2t002s6,Dry  Cargo,359.18,51.41,35.08,15.25,2.867,Container
+l2t003s1,Dry  Cargo,20.31,6.07,11.4,3.41,0.847,GDC
+l2t003s2,Dry  Cargo,55.07,8.33,10.23,2.7,0.936,GDC
+l2t003s3,Dry  Cargo,102.96,13.73,11.98,5.27,2.442,GDC
+l2t003s4,Dry  Cargo,173.81,26.73,16.91,9.76,4.417,GDC
+l2t003s5,Dry  Cargo,239.65,35.29,18.1,13.88,3.537,GDC
+l2t004s2,Dry  Cargo,61.75,12.21,18.03,2.21,3.697,RoRo
+l2t004s3,Dry  Cargo,127.33,21.3,24.07,6.49,4.44,RoRo
+l2t004s4,Dry  Cargo,191.34,29.2,29.83,8.26,4.407,RoRo
+l2t004s5,Dry  Cargo,237.41,32.63,33.59,8.96,4.662,RoRo
+l2t004s6,Dry  Cargo,300.0,50.0,29.71,18.55,4.528,RoRo
+l2t005s1,Fishing,21.35,5.81,9.36,3.27,1.492,Fishing
+l2t005s2,Fishing,38.68,8.77,9.42,2.96,2.214,Fishing
+l2t005s3,Fishing,108.98,16.15,10.67,5.98,3.728,Fishing
+l2t005s4,Fishing,168.0,26.69,13.94,7.18,3.529,Fishing
+l2t014s1,Passenger,27.68,8.44,18.34,2.71,1.227,Cruise
+l2t014s2,Passenger,45.64,9.39,14.0,2.12,2.137,Cruise
+l2t014s3,Passenger,113.18,15.66,15.73,3.56,2.907,Cruise
+l2t014s4,Passenger,199.75,27.35,28.99,6.76,5.767,Cruise
+l2t014s5,Passenger,266.86,32.69,29.23,7.83,5.581,Cruise
+l2t014s6,Passenger,324.44,40.45,28.61,8.66,6.561,Cruise
+l2t015s1,Passenger,21.7,6.17,13.48,1.8,1.349,Ferry
+l2t015s2,Passenger,53.92,11.61,13.65,1.77,1.185,Ferry
+l2t015s3,Passenger,129.55,21.34,25.51,4.26,3.379,Ferry
+l2t015s4,Passenger,187.12,27.94,28.91,6.61,5.34,Ferry
+l2t015s5,Passenger,238.5,31.29,29.36,6.55,6.737,Ferry
+l2t016s1,Passenger,22.89,5.26,13.96,1.16,2.025,Passenger
+l2t016s2,Passenger,36.81,7.13,13.93,2.22,0.609,Passenger
+l2t016s3,Passenger,117.46,10.86,17.83,1.5,0.803,Passenger
+l2t018s1,Tanker,23.77,5.34,7.68,1.86,0.6,Chemical
+l2t018s2,Tanker,42.52,6.91,7.47,2.46,0.903,Chemical
+l2t018s3,Tanker,112.03,15.84,10.93,6.02,1.888,Chemical
+l2t018s4,Tanker,169.37,27.01,17.91,10.45,2.989,Chemical
+l2t018s5,Tanker,241.83,40.49,21.45,13.87,2.896,Chemical
+l2t018s6,Tanker,311.79,52.76,13.71,12.5,3.937,Chemical
+l2t019s1,Tanker,10.0,1.0,18.46,12.02,1.039,Chemical/Oil
+l2t019s2,Tanker,61.25,10.46,9.18,3.21,1.335,Chemical/Oil
+l2t019s3,Tanker,121.64,18.86,13.25,7.57,2.6,Chemical/Oil
+l2t019s4,Tanker,179.1,29.51,18.55,11.7,3.126,Chemical/Oil
+l2t019s5,Tanker,235.45,38.17,19.37,14.03,3.292,Chemical/Oil
+l2t019s6,Tanker,334.97,52.08,18.92,16.38,3.581,Chemical/Oil
+l2t020s1,Tanker,25.0,11.0,31.32,3.53,7.484,Liquid  Gas
+l2t020s2,Tanker,77.78,14.0,9.97,4.76,3.441,Liquid  Gas
+l2t020s3,Tanker,109.3,17.73,12.73,6.82,2.478,Liquid  Gas
+l2t020s4,Tanker,168.85,26.79,18.0,9.75,3.934,Liquid  Gas
+l2t020s5,Tanker,286.86,45.57,30.18,12.42,3.506,Liquid  Gas
+l2t020s6,Tanker,311.06,49.39,31.32,12.59,4.399,Liquid  Gas
+l2t021s1,Tanker,21.91,5.08,6.53,2.68,1.634,Oil
+l2t021s2,Tanker,52.87,8.06,6.4,2.65,1.969,Oil
+l2t021s3,Tanker,110.22,15.74,9.36,5.63,1.845,Oil
+l2t021s4,Tanker,183.06,30.74,18.26,12.33,3.197,Oil
+l2t021s5,Tanker,252.45,43.43,23.02,15.31,4.03,Oil
+l2t021s6,Tanker,332.83,59.94,29.73,21.86,2.858,Oil
+l2t022s1,Work  vessel,27.0,9.42,13.19,1.93,0.88,Supply
+l2t023s0,Work  vessel,511.0,62.27,12.17,4.85,1.813,Work  vessel
+l2t023s1,Work  vessel,21.6,7.55,9.1,2.24,1.787,Work  vessel
+l2t023s2,Work  vessel,49.18,14.19,9.8,4.13,1.972,Work  vessel
+l2t023s3,Work  vessel,95.86,20.72,15.04,5.88,2.261,Work  vessel
+l2t023s4,Work  vessel,178.04,42.88,25.7,9.28,2.782,Work  vessel
+l2t023s5,Work  vessel,230.84,44.15,25.51,10.6,2.295,Work  vessel
+l2t023s6,Work  vessel,369.68,103.76,33.09,15.91,0.641,Work  vessel
+l3t001s1,Dry  Cargo,12.0,2.0,20.72,13.01,1.197,Bulker
+l3t001s2,Dry  Cargo,64.36,9.57,8.85,3.75,3.297,Bulker
+l3t001s3,Dry  Cargo,115.85,18.38,12.91,7.18,3.385,Bulker
+l3t001s4,Dry  Cargo,186.82,29.75,18.06,11.37,4.081,Bulker
+l3t001s5,Dry  Cargo,247.68,36.9,22.39,15.46,2.893,Bulker
+l3t001s6,Dry  Cargo,306.0,51.35,28.31,18.93,1.207,Bulker
+l3t002s1,Dry  Cargo,22.64,9.38,21.92,5.11,1.841,Container
+l3t002s2,Dry  Cargo,65.55,10.3,27.55,4.38,2.964,Container
+l3t002s3,Dry  Cargo,131.56,20.87,18.81,7.54,4.381,Container
+l3t002s4,Dry  Cargo,176.65,27.02,26.92,9.77,4.168,Container
+l3t002s5,Dry  Cargo,273.21,34.8,31.42,13.1,3.776,Container
+l3t002s6,Dry  Cargo,359.18,51.41,35.08,15.25,2.867,Container
+l3t003s1,Dry  Cargo,20.3,6.04,11.05,2.05,0.778,GDC
+l3t003s2,Dry  Cargo,54.33,8.24,10.22,2.54,0.802,GDC
+l3t003s3,Dry  Cargo,104.61,13.2,11.44,4.78,1.639,GDC
+l3t003s4,Dry  Cargo,170.46,26.66,16.18,9.08,4.415,GDC
+l3t003s5,Dry  Cargo,241.16,35.1,18.79,14.14,3.524,GDC
+l3t003s6,Dry  Cargo,362.35,56.34,24.24,16.88,2.889,GDC
+l3t004s1,Dry  Cargo,20.39,6.23,13.15,4.36,2.373,GDC
+l3t004s2,Dry  Cargo,72.81,10.59,10.33,4.6,3.466,GDC
+l3t004s3,Dry  Cargo,100.85,14.41,12.67,5.83,3.793,GDC
+l3t004s4,Dry  Cargo,177.7,26.81,17.75,10.48,4.42,GDC
+l3t004s5,Dry  Cargo,226.14,37.04,11.94,11.85,3.838,GDC
+l3t005s2,Dry  Cargo,64.48,12.13,17.09,2.16,3.427,RoRo
+l3t005s3,Dry  Cargo,129.31,21.97,24.43,6.57,4.576,RoRo
+l3t005s4,Dry  Cargo,193.69,31.16,31.02,8.89,4.147,RoRo
+l3t005s5,Dry  Cargo,234.96,33.24,34.24,9.1,4.062,RoRo
+l3t005s6,Dry  Cargo,300.0,50.0,29.71,18.55,4.528,RoRo
+l3t006s2,Dry  Cargo,34.2,13.03,27.57,2.71,5.986,RoRo
+l3t006s3,Dry  Cargo,121.35,19.26,23.0,6.22,4.255,RoRo
+l3t006s4,Dry  Cargo,188.06,26.47,28.17,7.37,5.671,RoRo
+l3t006s5,Dry  Cargo,244.72,30.81,31.66,8.55,6.963,RoRo
+l3t007s1,Fishing,21.35,5.81,9.36,3.27,1.492,Fishing
+l3t007s2,Fishing,38.68,8.77,9.42,2.96,2.214,Fishing
+l3t007s3,Fishing,108.98,16.15,10.67,5.98,3.728,Fishing
+l3t007s4,Fishing,168.0,26.69,13.94,7.18,3.529,Fishing
+l3t022s1,Passenger,27.68,8.44,18.34,2.71,1.227,Cruise
+l3t022s2,Passenger,45.64,9.39,14.0,2.12,2.137,Cruise
+l3t022s3,Passenger,113.18,15.66,15.73,3.56,2.907,Cruise
+l3t022s4,Passenger,199.75,27.35,28.99,6.76,5.767,Cruise
+l3t022s5,Passenger,266.86,32.69,29.23,7.83,5.581,Cruise
+l3t022s6,Passenger,324.44,40.45,28.61,8.66,6.561,Cruise
+l3t023s1,Passenger,21.7,6.17,13.48,1.8,1.349,Ferry
+l3t023s2,Passenger,53.92,11.61,13.65,1.77,1.185,Ferry
+l3t023s3,Passenger,129.55,21.34,25.51,4.26,3.379,Ferry
+l3t023s4,Passenger,187.12,27.94,28.91,6.61,5.34,Ferry
+l3t023s5,Passenger,238.5,31.29,29.36,6.55,6.737,Ferry
+l3t024s1,Passenger,22.89,5.26,13.96,1.16,2.025,Passenger
+l3t024s2,Passenger,36.81,7.13,13.93,2.22,0.609,Passenger
+l3t024s3,Passenger,117.46,10.86,17.83,1.5,0.803,Passenger
+l3t027s1,Tanker,23.77,5.34,7.68,1.86,0.6,Chemical
+l3t027s2,Tanker,42.52,6.91,7.47,2.46,0.903,Chemical
+l3t027s3,Tanker,112.03,15.84,10.93,6.02,1.888,Chemical
+l3t027s4,Tanker,169.37,27.01,17.91,10.45,2.989,Chemical
+l3t027s5,Tanker,241.83,40.49,21.45,13.87,2.896,Chemical
+l3t027s6,Tanker,311.79,52.76,13.71,12.5,3.937,Chemical
+l3t028s1,Tanker,10.0,1.0,18.46,12.02,1.039,Chemical/Oil
+l3t028s2,Tanker,61.25,10.46,9.18,3.21,1.335,Chemical/Oil
+l3t028s3,Tanker,121.64,18.86,13.25,7.57,2.6,Chemical/Oil
+l3t028s4,Tanker,179.1,29.51,18.55,11.7,3.126,Chemical/Oil
+l3t028s5,Tanker,235.45,38.17,19.37,14.03,3.292,Chemical/Oil
+l3t028s6,Tanker,334.97,52.08,18.92,16.38,3.581,Chemical/Oil
+l3t029s1,Tanker,25.0,11.0,31.32,3.53,7.484,Liquid  Gas
+l3t029s3,Tanker,123.0,20.01,16.15,6.43,2.353,Liquid  Gas
+l3t029s4,Tanker,168.51,25.24,20.41,7.91,4.334,Liquid  Gas
+l3t029s5,Tanker,294.22,46.71,31.21,12.48,3.582,Liquid  Gas
+l3t029s6,Tanker,311.06,49.39,31.32,12.59,4.399,Liquid  Gas
+l3t030s2,Tanker,77.78,14.0,9.97,4.76,3.441,Liquid  Gas
+l3t030s3,Tanker,107.03,17.35,12.16,6.89,2.49,Liquid  Gas
+l3t030s4,Tanker,168.93,27.16,17.43,10.18,3.897,Liquid  Gas
+l3t030s5,Tanker,227.56,36.36,21.82,11.93,3.283,Liquid  Gas
+l3t031s1,Tanker,21.91,5.08,6.53,2.68,1.634,Oil
+l3t031s2,Tanker,52.87,8.06,6.4,2.65,1.969,Oil
+l3t031s3,Tanker,110.22,15.74,9.36,5.63,1.845,Oil
+l3t031s4,Tanker,183.06,30.74,18.26,12.33,3.197,Oil
+l3t031s5,Tanker,252.45,43.43,23.02,15.31,4.03,Oil
+l3t031s6,Tanker,332.83,59.94,29.73,21.86,2.858,Oil
+l3t032s1,Work  vessel,27.0,9.42,13.19,1.93,0.88,Supply
+l3t033s2,Work  vessel,65.27,23.86,13.64,2.83,1.761,Work  vessel
+l3t033s3,Work  vessel,115.93,28.62,21.25,6.32,2.354,Work  vessel
+l3t033s4,Work  vessel,179.84,48.17,28.44,12.36,2.359,Work  vessel
+l3t033s5,Work  vessel,232.06,39.16,26.6,9.76,0.538,Work  vessel
+l3t033s6,Work  vessel,371.66,109.58,35.67,16.0,0.307,Work  vessel
+l3t034s1,Work  vessel,22.06,6.51,11.02,1.87,1.645,Work  vessel
+l3t035s1,Work  vessel,16.54,5.66,15.22,1.81,0.919,Work  vessel
+l3t035s2,Work  vessel,56.35,9.7,15.16,2.87,0.996,Work  vessel
+l3t035s3,Work  vessel,98.32,17.54,16.01,5.71,2.696,Work  vessel
+l3t035s4,Work  vessel,163.23,31.32,25.31,9.52,2.261,Work  vessel
+l3t035s5,Work  vessel,227.0,32.0,28.92,11.86,1.518,Work  vessel
+l3t036s1,Work  vessel,16.0,15.99,6.07,1.0,0.115,Work  vessel
+l3t036s2,Work  vessel,66.33,51.57,13.1,4.34,0.425,Work  vessel
+l3t036s3,Work  vessel,91.84,46.53,14.61,5.2,1.418,Work  vessel
+l3t036s4,Work  vessel,186.81,71.39,22.67,9.22,0.518,Work  vessel
+l3t036s5,Work  vessel,228.03,41.85,37.02,12.0,2.709,Work  vessel
+l3t037s1,Work  vessel,22.18,7.32,6.07,1.6,2.316,Work  vessel
+l3t037s2,Work  vessel,53.45,14.74,7.5,4.3,1.79,Work  vessel
+l3t037s3,Work  vessel,81.0,13.0,10.12,5.07,1.78,Work  vessel
+l3t038s5,Work  vessel,278.25,41.56,24.6,14.25,2.707,Work  vessel
+l3t039s0,Work  vessel,511.0,62.27,11.29,4.92,2.368,Work  vessel
+l3t039s1,Work  vessel,22.16,7.64,10.8,1.95,1.87,Work  vessel
+l3t039s2,Work  vessel,52.86,12.66,10.52,4.23,1.954,Work  vessel
+l3t039s3,Work  vessel,94.04,20.92,14.8,6.05,2.112,Work  vessel
+l3t039s4,Work  vessel,179.08,41.13,26.23,8.03,3.107,Work  vessel
+l3t039s5,Work  vessel,231.04,50.48,30.3,10.48,2.4,Work  vessel
+l3t040s1,Work  vessel,21.61,7.89,7.13,3.28,1.929,Work  vessel
+l3t040s2,Work  vessel,38.83,11.82,6.8,4.27,2.412,Work  vessel
+l3t040s3,Work  vessel,91.2,16.4,8.93,5.91,2.553,Work  vessel
+l3t040s4,Work  vessel,182.38,25.93,6.07,2.0,0.98,Work  vessel
+l1t006s0,Recreation,516.46,21.86,17.17,1.85,1.737,
+l1t006s1,Recreation,13.03,4.14,21.13,2.43,1.678,
+l1t006s2,Recreation,45.42,8.23,21.93,3.26,3.037,
+l1t006s3,Recreation,99.47,13.69,34.12,4.3,4.045,
+l1t006s4,Recreation,178.14,9.37,51.4,8.85,3.37,
+l2t017s0,Recreation,516.46,21.86,17.17,1.85,1.737,Recreation
+l2t017s1,Recreation,13.03,4.14,21.13,2.43,1.678,Recreation
+l2t017s2,Recreation,45.42,8.23,21.93,3.26,3.037,Recreation
+l2t017s3,Recreation,99.47,13.69,34.12,4.3,4.045,Recreation
+l2t017s4,Recreation,178.14,9.37,51.4,8.85,3.37,Recreation
+l3t025s0,Recreation,516.46,21.86,17.17,1.85,1.727,Recreation
+l3t025s1,Recreation,13.8,4.36,21.13,2.43,1.638,Recreation
+l3t025s2,Recreation,45.42,7.98,21.93,3.26,3.166,Recreation
+l3t025s3,Recreation,101.23,14.11,34.12,4.3,4.412,Recreation
+l3t025s4,Recreation,192.83,7.68,51.4,8.85,4.298,Recreation

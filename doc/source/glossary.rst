@@ -1,72 +1,129 @@
-.. _`glossary`:
+.. _glossary:
 
-********
 Glossary
-********
+========
 
-.. warning::
+Abbreviations
+-------------
 
-   Under Development
+AIS
+   Automatic Identification System.
 
-The terminology in the SAMSON documentation is listed in this glossary.  
+CLI
+   Command Line Interface.
+
+CRS
+   Coordinate Reference System.
+
+ERTV
+   Emergency Response Towing Vessel.
+
+GIS
+   Geographic Information System.
+
+OSM
+   OpenStreetMap.
+
+QGIS
+   Quantum Geographic Information System.
+
+SAMSON
+   Ship collision frequency Assessment Model for Safety Of Navigation.
+
+Terminology
+-----------
 
 .. glossary::
 
     Area
-        An area holds traffic objects, static objects, weather stations and ERTVs.        
+       Spatial domain used for a SAMSON study.
+
+    Cell
+       Polygonal traffic region used to represent non-route-bound traffic.
 
     Collision
-        Collision is defined as the intersection of two objects.
-        
-    Danger miles
-        The danger miles are the implementation of the exposure between a ship and a static object.    
-        
-    Drift
-        A drifting ship is caused by an engine failure.     
+       Expected collision frequency after applying causation factors and configured mitigation measures.
 
-    Exposure between ship and ship
-        An exposure between two ships occurs when the ship contours overlap eachother. This type of exposure is also called 
-        collison candidate.    
+    Causation Factor
+       Probability that an exposure leads to an event.
 
-    Exposure between ship and static object
-        An exposure between a ship and a static object occurs when the ship contour overlaps the static object. The ship contour 
-        is represented by a rectangular shape. The static object domain is represented by either a polyline or a polygon or a 
-        combination of these.         
-        
+    Drift Event
+       Ship-object event caused by loss of propulsion.
+
+    Event
+       Incident frequency if no avoidance actions were taken.
+
+    Exposure
+       Frequency of potentially hazardous traffic situations.
+
+    Grid
+       Internal SAMSON reference used for cell discretization.
+
     Link
-        A link is represented by a vector. It is the simplified representation of a shipping lane. Only bounded traffic that fulfils 
-        the set criteria is assigned to a link. If not, the ship is tagged as unassigned bounded traffic and added to the raster.
-        
-    Measures implemented
-        Measures result in a reduction of the probability of occurence, but their implementation might involve cost.    
+       Directed traffic connection between two waypoints.
+
+    Meeting Index
+       Internal identifier used by SAMSON to distinguish interaction
+       combinations.
+
+    Object
+       Static infrastructure or obstacle represented in the study area.
 
     Pilot
-        A pilot is a mariner who has specific knowledge of an often dangerous or congested waterway, such as harbors or river mouths. 
-        Maritime pilots know local details such as depth, currents, and hazards. They board and temporarily join the crew to safely 
-        guide the ship's passage, so they must also have expertise in handling ships of all types and sizes.     
-    
-    Ram
-        A ramming ship is caused by a navigational error.    
+        A pilot is a mariner who has specific knowledge of an often dangerous or congested waterway, such as harbors or river mouths.
+        Maritime pilots know local details such as depth, currents, and hazards. They board and temporarily join the crew to safely
+        guide the ship's passage, so they must also have expertise in handling ships of all types and sizes.
 
-    Traffic
-        The ships moving in an area during a specified time period are denoted as traffic.
+    Ram Event
+       Ship-object event caused by steering failure or trajectory deviation.
 
-    Ship
-        Ships are classified in ship types. There are multiple sizes within each type. Each combination of type and size is acccompanied 
-        with a set of main particulars and features. The main particulars represent the ship's main dimensions, which are applied in the 
-        geometrical exposure computations. The features represent for example the cargo type or the number of passengers on board.          
-        
-    Static object 
-        An static object in an area is represented by geometry and might be potential harmful for a drifting or ramming ship.   
+    Ship Category
+       Definition of vessel properties such as dimensions and typical
+       operating characteristics.
 
-    Traffic objects
-        Traffic objects consist of waypoints, links and cells. 
+    Ship Cell
+       Assignment of a ship category to a cell.
+
+    Ship Link
+       Assignment of a ship category to a link.
+
+    Traffic Element
+       Individual traffic assignment represented by a ship link or ship
+       cell.
 
     Traffic separation scheme
-        A routeing measure aimed at the separation of opposing streams of traffic by appropriate means and by the establishment of traffic lanes.       
+        A routeing measure aimed at the separation of opposing streams of traffic by appropriate means and by the establishment of traffic lanes.
+
+    Vertex
+       Geographic coordinate used as a building block for SAMSON
+       geometries.
 
     Waypoint
-        A waypoint is a vertex and represents the end points of a link.
-        
-    Weather station
-        The weather station is represented by a point in an area and holds the probability for wind, waves and/or current.    
+       Navigational node used to construct the traffic network.
+
+Symbols
+-------
+
+:math:`C`
+   Collision frequency.
+
+:math:`E`
+   Event frequency.
+
+:math:`N`
+   Exposure frequency.
+
+:math:`F`
+   Causation factor.
+
+:math:`P`
+   Probability.
+
+:math:`Q`
+   Traffic frequency.
+
+:math:`\mu`
+   Mean lateral position.
+
+:math:`\sigma`
+   Standard deviation of the lateral distribution.

@@ -1,19 +1,19 @@
 import os
-import subprocess
+import sys
+import tomllib
+
+with open("main.toml", "rb") as f:
+    metadata = tomllib.load(f)
+
+path = metadata["externals"][0]
+
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), path)))
+
+from utils.testing import run_samson_test
 
 WORKSPACE = os.getcwd()
+project_name = os.path.basename(WORKSPACE)
 
-command = [
-    "SamsonCLI",
-    "--config-yaml", "config.yaml",
-    "--actions", "actions.txt",
-]
-
-result = subprocess.run(
-    command,
-    cwd=WORKSPACE,
-    capture_output=True,
-    text=True,
-)
-
-print(result.stdout)
+for case_name in ['case1']:
+    case_path = f"{WORKSPACE}/{case_name}"
+    run_samson_test(case_path)

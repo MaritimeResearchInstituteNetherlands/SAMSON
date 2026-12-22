@@ -1,0 +1,669 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Results &#8212; SAMSON Documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b76e3c8a" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=79ddbcb4" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=ac9b3136"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'source/user_guide/result_files';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://srcdoc.marin.nl/SAMSON/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2026.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="GIS Exports" href="exports.html" />
+    <link rel="prev" title="Running SAMSON" href="running_samson.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.0" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="SAMSON Documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="SAMSON Documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../theory/index.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../verification/index.html">
+    Verification
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guidance/index.html">
+    Guidance
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../about/index.html">
+    About SAMSON
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../theory/index.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../verification/index.html">
+    Verification
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guidance/index.html">
+    Guidance
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../about/index.html">
+    About SAMSON
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="user_guide_getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="creating_a_study_area.html">Creating a SAMSON Area</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration_files.html">Configuration Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="running_samson.html">Running SAMSON</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exports.html">GIS Exports</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">User Guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Results</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="results">
+<span id="result-files"></span><h1>Results<a class="headerlink" href="#results" title="Link to this heading">#</a></h1>
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
+<p>SAMSON stores calculation results in a collection of CSV files.</p>
+<p>The generated results contain exposure, event and collision frequencies
+for ship-ship and ship-object interactions. Depending on the configured
+actions and study area, some result files may not be generated.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>All exposure, event and collision frequencies are expressed per
+selected time unit, consistent with the input traffic frequencies.</p>
+<p>For example, if passage frequencies are specified in ships per year,
+the resulting exposure, event and collision frequencies are also
+expressed per year.</p>
+<p>See <a class="reference internal" href="creating_a_study_area.html#user-guide-creating-area"><span class="std std-ref">Creating a SAMSON Area</span></a> for further details on the
+choice of time unit and the required consistency of input data.</p>
+</div>
+</section>
+<section id="result-hierarchy">
+<h2>Result Hierarchy<a class="headerlink" href="#result-hierarchy" title="Link to this heading">#</a></h2>
+<p>SAMSON computes three levels of results:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Exposure
+   │
+   ├── Causation Factors
+   ▼
+Events
+   │
+   ├── Measures
+   ▼
+Collisions
+</pre></div>
+</div>
+<p>Exposure frequencies represent potentially hazardous traffic situations.
+See <a class="reference internal" href="../theory/exposure_models/index.html#theory-exposure-models"><span class="std std-ref">Exposure Models</span></a>.</p>
+<p>Event frequencies represent the expected number of accidents after
+application of causation factors. See <a class="reference internal" href="../theory/causation_factors.html#theory-causation"><span class="std std-ref">Causation Factors</span></a>.</p>
+<p>Collision frequencies represent the expected number of collisions after
+application of mitigation measures. See <a class="reference internal" href="../theory/theory_measures.html#theory-measures"><span class="std std-ref">Measures</span></a>.</p>
+<p>For a detailed explanation of these concepts, see the
+<a class="reference internal" href="../theory/index.html#theory"><span class="std std-ref">Theory</span></a> documentation.</p>
+</section>
+<section id="output-structure">
+<h2>Output Structure<a class="headerlink" href="#output-structure" title="Link to this heading">#</a></h2>
+<p>SAMSON produces results for two interaction categories:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Ship-Ship
+│
+├── link.csv
+├── cell.csv
+├── linkcell.csv
+└── linklink.csv
+
+Ship-Object
+│
+├── linkobject.csv
+└── cellobject.csv
+</pre></div>
+</div>
+<p>Each row in a result file represents an interaction between two
+entities and the corresponding exposure, event and collision
+frequencies.</p>
+</section>
+<section id="ship-ship-results">
+<h2>Ship-Ship Results<a class="headerlink" href="#ship-ship-results" title="Link to this heading">#</a></h2>
+<p>The following files contain ship-ship interaction results.
+The exposure frequencies stored in these files are generated by the ship-ship
+exposure models described in <a class="reference internal" href="../theory/exposure_models/shipship.html#theory-exposures-shipship"><span class="std std-ref">Ship-Ship</span></a>.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">link.csv</span></code> Link traffic interacting with other traffic on the same link.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cell.csv</span></code> Cell traffic interacting with other traffic in the same cell.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">linkcell.csv</span></code> Link traffic interacting with traffic in a cell.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">linklink.csv</span></code> Traffic on two intersecting links.</p></li>
+</ul>
+<p>Each result record contains:</p>
+<ul class="simple">
+<li><dl class="simple">
+<dt>References to the interacting traffic elements.</dt><dd><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">link_uid</span></code> is the uid corresponding to the link. In the case of two different links, a distinction is made between <code class="docutils literal notranslate"><span class="pre">linkA_uid</span></code> and <code class="docutils literal notranslate"><span class="pre">linkB_uid</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cell_uid</span></code> is the uid corresponding to the cell</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">grid_uid</span></code> corresponds to the grid - not explicitly used in SAMSON</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trafficA_uid</span></code> corresponds to the uid in <code class="docutils literal notranslate"><span class="pre">shiplinks</span></code> or <code class="docutils literal notranslate"><span class="pre">shipcells</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trafficB_uid</span></code> corresponds to the uid in <code class="docutils literal notranslate"><span class="pre">shiplinks</span></code> or <code class="docutils literal notranslate"><span class="pre">shipcells</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">meeting_index</span></code> Internal identifier used by SAMSON to distinguish interaction combinations. The value has no physical interpretation and should mainly be used for traceability and debugging.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Results of the interaction</dt><dd><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">exposures</span></code> is the exposure generated by the interaction</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">struck_chance_i</span></code> is the conditional probability that given a collision, A is struck by B</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">struck_chance_j</span></code> is the conditional probability that given a collision, B is struck by A</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">events_i</span></code>/<code class="docutils literal notranslate"><span class="pre">events_j</span></code> is the event frequency attributed to each participant</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">collisions_i</span></code>/<code class="docutils literal notranslate"><span class="pre">collisions_j</span></code> is the collision frequency attributed to each participant</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For ship-ship interactions, traffic elements A and B correspond to the two participants in the encounter.
+Results with suffix _i refer to traffic element A as the struck vessel, while results with suffix _j refer to
+traffic element B as the struck vessel. For example, <code class="docutils literal notranslate"><span class="pre">collisions_i</span></code> denotes the frequency with which A is struck by B</p>
+</div>
+<p>The references to traffic elements differ for the different result files.
+The uids for links and cells are given for convenience of the user.
+The traffic_uids are already tied to a specific link or cell</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">link.csv</span></code> contains <code class="docutils literal notranslate"><span class="pre">link_uid</span></code>, <code class="docutils literal notranslate"><span class="pre">trafficA_uid</span></code> and <code class="docutils literal notranslate"><span class="pre">trafficB_uid</span></code> as both ships sail on the same link.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cell.csv</span></code> contains <code class="docutils literal notranslate"><span class="pre">cell_uid</span></code>, <code class="docutils literal notranslate"><span class="pre">trafficA_uid</span></code> and <code class="docutils literal notranslate"><span class="pre">trafficB_uid</span></code> as both ships sail in the same cell.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">linkcell.csv</span></code> contains <code class="docutils literal notranslate"><span class="pre">link_uid</span></code>, <code class="docutils literal notranslate"><span class="pre">cell_uid</span></code>, <code class="docutils literal notranslate"><span class="pre">trafficA_uid</span></code> and <code class="docutils literal notranslate"><span class="pre">trafficB_uid</span></code> as ship A sails on a link and ship B sails on a cell.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">linklink.csv</span></code> contains <code class="docutils literal notranslate"><span class="pre">linkA_uid</span></code>, <code class="docutils literal notranslate"><span class="pre">linkB_uid</span></code>, <code class="docutils literal notranslate"><span class="pre">trafficA_uid</span></code> and <code class="docutils literal notranslate"><span class="pre">trafficB_uid</span></code> as both ships sail on different links.</p></li>
+</ul>
+</section>
+<section id="ship-object-results">
+<h2>Ship-Object Results<a class="headerlink" href="#ship-object-results" title="Link to this heading">#</a></h2>
+<p>The following files contain ship-object interaction results.
+The exposure frequencies stored in these files are generated by the ship-object
+exposure models described in <a class="reference internal" href="../theory/exposure_models/shipobject.html#theory-exposures-shipobject"><span class="std std-ref">Ship-Object</span></a>.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">linkobject.csv</span></code> Link traffic interacting with an object.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cellobject.csv</span></code> Cell traffic interacting with an object.</p></li>
+</ul>
+<p>Each result record contains:</p>
+<ul class="simple">
+<li><dl class="simple">
+<dt>References to the interacting traffic and object</dt><dd><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">link_uid</span></code> is the uid corresponding to the link</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cell_uid</span></code> is the uid corresponding to the cell</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trafficUID</span></code> corresponds to the uid in <code class="docutils literal notranslate"><span class="pre">shiplinks</span></code> or <code class="docutils literal notranslate"><span class="pre">shipcells</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">objectUID</span></code> corresponds to the uid in <code class="docutils literal notranslate"><span class="pre">objects</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">meeting_index</span></code> is an internal identifier used by SAMSON to
+distinguish interaction combinations. The value has no physical
+interpretation and should mainly be used for traceability and
+debugging.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Results of the interaction</dt><dd><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">driftExposure</span></code> is the drift exposure generated by the interaction</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ramExposure</span></code> is the ram exposure generated by the interaction</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">driftEvents</span></code> is the drift event frequency after application of
+causation factors</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ramEvents</span></code> is the ram event frequency after application of
+causation factors</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">driftCollisions</span></code> is the drift collision frequency after
+application of mitigation measures</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ramCollisions</span></code> is the ram collision frequency after application
+of mitigation measures</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+</ul>
+<p>The references to traffic elements differ for the different result files.
+The uids for links and cells are given for convenience of the user.
+The traffic uid is already tied to a specific link or cell.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">linkobject.csv</span></code> contains <code class="docutils literal notranslate"><span class="pre">link_uid</span></code>, <code class="docutils literal notranslate"><span class="pre">trafficUID</span></code> and
+<code class="docutils literal notranslate"><span class="pre">objectUID</span></code> as the traffic is assigned to a link.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cellobject.csv</span></code> contains <code class="docutils literal notranslate"><span class="pre">cell_uid</span></code>, <code class="docutils literal notranslate"><span class="pre">trafficUID</span></code> and
+<code class="docutils literal notranslate"><span class="pre">objectUID</span></code> as the traffic is assigned to a cell.</p></li>
+</ul>
+</section>
+<section id="using-the-results">
+<h2>Using the Results<a class="headerlink" href="#using-the-results" title="Link to this heading">#</a></h2>
+<p>In most studies the collision frequencies are the primary output of
+interest. However, in some situations, exposure and event frequencies are also relevant</p>
+<ul class="simple">
+<li><p>Exposure is useful for checking and validating the inner work process of SAMSON</p></li>
+<li><p>Differences between events and collisions show the effectiveness of
+mitigation measures.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#result-hierarchy">Result Hierarchy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#output-structure">Output Structure</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ship-ship-results">Ship-Ship Results</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ship-object-results">Ship-Object Results</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-the-results">Using the Results</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -18,10 +18,10 @@ struct ShipObjectMeeting
 	size_t index;							// Meeting index unique to the interactionType
 	size_t i;								// Local link ship index
 	size_t j;								// Object index
-	double driftExposure = 0.0;				// Summed danger distances for drift (per second rate?) // TODO
+	double driftExposure = 0.0;				// Summed danger distances for drift (per second rate?)
 	double driftEvents = 0.0;				// Summed drift events per second
 	double driftCollisions = 0.0;			// Summed drift collisions per second
-	double ramExposure = 0.0;				// Summed danger distances for ram (// TODO)
+	double ramExposure = 0.0;				// Summed danger distances for ram 
 	double ramEvents = 0.0;					// Summed ram events per second
 	double ramCollisions = 0.0;				// Summed ram collisions per second
 };

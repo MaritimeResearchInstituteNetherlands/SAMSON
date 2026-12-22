@@ -9,25 +9,23 @@
 #pragma once
 
 #include "tdb_export.h"
-#include <tdb/Model.h>
 #include <tdb/TrafficSchemes.h>
+#include <sio/datamodel/Model.h>
 
 namespace tdb {
 
-// TODO consider ShipLink -> ShipOnLink
-// TODO move the using stuff to the tdb::ShipLink etc place, better location
-using IndexedShipCategories = IndexedDataTable<ShipCategoryScheme, ShipCategoryScheme::UidType>;
-using IndexedShipLinks = IndexedDataTable<ShipLinkScheme, ShipLinkScheme::UidType>;
-using IndexedShipCells = IndexedDataTable<ShipCellScheme, ShipCellScheme::UidType>;
+using IndexedShipCategories = sio::datamodel::IndexedDataTable<ShipCategoryScheme, ShipCategoryScheme::UidType>;
+using IndexedShipLinks = sio::datamodel::IndexedDataTable<ShipLinkScheme, ShipLinkScheme::UidType>;
+using IndexedShipCells = sio::datamodel::IndexedDataTable<ShipCellScheme, ShipCellScheme::UidType>;
 
 struct TrafficModelDataBase
 {
-	DataTable<ShipCategoryScheme> shipCategoryDataBase;
-	DataTable<ShipLinkScheme> shipLinkDataBase;
-	DataTable<ShipCellScheme> shipCellDataBase;
+	sio::datamodel::DataTable<ShipCategoryScheme> shipCategoryDataBase;
+	sio::datamodel::DataTable<ShipLinkScheme> shipLinkDataBase;
+	sio::datamodel::DataTable<ShipCellScheme> shipCellDataBase;
 };
 
-class TDB_EXPORT TrafficModel : public BaseModel
+class TDB_EXPORT TrafficModel : public sio::datamodel::Model
 {
 public:
 	TrafficModel();

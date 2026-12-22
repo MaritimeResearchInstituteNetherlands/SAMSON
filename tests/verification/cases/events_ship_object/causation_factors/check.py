@@ -1,67 +1,34 @@
 import os
+import sys
+import tomllib
+
 import numpy as np
 import pandas as pd
 
-# Workspace settings
-WORKSPACE_INI = os.getcwd()
-OUTPUT_DIR = "Results"
-OUTPUT_FILE = "linkobject.csv"
+with open("main.toml", "rb") as f:
+    metadata = tomllib.load(f)
 
-# Load results
-exposures_csv = os.path.join(WORKSPACE_INI, OUTPUT_DIR, OUTPUT_FILE)
-df = pd.read_csv(exposures_csv, delimiter=",", skipinitialspace=True)
+path = metadata["externals"][0]
 
-# Constants
-DRIFT_CAUS = 1.0e-5
-RAM_CAUS = 1.0e-6
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), path)))
 
-results = np.zeros(5)
+WORKSPACE = os.getcwd()
+case_name = 'case1'
+project_name = os.path.basename(WORKSPACE)
 
-# Check number of exposures/events
-if len(df) == 1:
-    results[0] = 1
-else:
-    results[0] = 0
-    print("Incorrect number of exposures/events.")
+case_path = f"{WORKSPACE}/{case_name}"
 
-# Check drift event
-drift_exposure = df["driftExposure"].iloc[0]
+ok = True
+linkobject_exposures = pd.read_csv(f"{case_path}/Results/linkobject.csv").iloc[0]
+cellobject_exposures = pd.read_csv(f"{case_path}/Results/cellobject.csv").iloc[0]
+causation_factors = pd.read_csv(f"{case_path}/Causation/causationfactors.csv").iloc[0].to_dict()
 
-if drift_exposure != 0:
-    results[1] = 1
-
-    drift_event = DRIFT_CAUS * drift_exposure
-    drift_ratio = df["driftEvents"].iloc[0] / drift_event
-    drift_tol = 1e-6
-
-    if abs(1 - drift_ratio) < drift_tol:
-        results[2] = 1
-    else:
-        results[2] = 0
-        print("Incorrect drift event.")
-else:
-    results[1:3] = 0
-    print("Drift exposure should not be equal to zero.")
-
-# Check ram event
-ram_exposure = df["ramExposure"].iloc[0]
-
-if ram_exposure != 0:
-    results[3] = 1
-
-    ram_event = RAM_CAUS * ram_exposure
-    ram_ratio = df["ramEvents"].iloc[0] / ram_event
-    ram_tol = 1e-6
-
-    if abs(1 - ram_ratio) < ram_tol:
-        results[4] = 1
-    else:
-        results[4] = 0
-        print("Incorrect ram event.")
-else:
-    results[3:5] = 0
-    print("Ram exposure should not be equal to zero.")
-
-# Final check
-if np.prod(results) > 0.5:
-    print("ok")
+for collision_type in ['drift', 'ram']:
+    for my_df, key in zip([linkobject_exposures, cellobject_exposures], ['link', 'cell']):
+        exposure_col = f"{collision_type}Exposure"
+        events_col = f"{collision_type}Events"
+        if np.abs(my_df[exposure_col] * causation_factors[f"{collision_type}_factor"] - my_df[events_col]) > 1e-7:
+            print(f'Causation factor for {collision_type} does not work as expected for {key}s')
+            ok = False
+if ok:
+    print('ok')

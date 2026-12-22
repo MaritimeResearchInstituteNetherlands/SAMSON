@@ -18,11 +18,7 @@ MODEL_DATA_DIR = os.path.join(".", "ModelData")
 RESULTS_DIR = os.path.join(".", "Results")
 AREA_DIR = os.path.join(".", "Area")
 
-SAMSON_CMD = [
-    "SamsonCLI",
-    "--config-yaml", "config.yaml",
-    "--actions", "actions.txt",
-]
+SAMSON_CMD = ["SamsonCLI", "--config-yaml", "config.yaml", "--actions", "actions.txt", ]
 
 RESULTS_FILENAME = "linkcell.csv"
 VERTICES_FILENAME = "vertices.csv"
@@ -42,11 +38,7 @@ x1, y1 = df_vertices.loc[1, ["lon", "lat"]]
 
 link = LineString([(x0, y0), (x1, y1)])
 
-gdf = gpd.GeoDataFrame(
-    {"name": ["link"]},
-    geometry=[link],
-    crs="EPSG:4326",
-)
+gdf = gpd.GeoDataFrame({"name": ["link"]}, geometry=[link], crs="EPSG:4326", )
 
 gdf_metric = gdf.to_crs("EPSG:32631")
 
@@ -70,19 +62,15 @@ for theta in THETAS:
     coords = list(gdf_rot.geometry.iloc[0].coords)
     df_vertices.loc[0, ["lon", "lat"]] = coords[0]
     df_vertices.loc[1, ["lon", "lat"]] = coords[1]
-    
+
     print(np.degrees(theta))
     print(df_vertices)
 
     df_vertices.to_csv(vertices_path, index=False, header=True)
 
     # Run Samson
-    result = subprocess.run(
-        SAMSON_CMD,
-        cwd=WORKSPACE,
-        capture_output=True,
-        text=True,
-        check=False,  # set True for strict failure handling
+    result = subprocess.run(SAMSON_CMD, cwd=WORKSPACE, capture_output=True, text=True, check=False,
+        # set True for strict failure handling
     )
 
     if result.stdout:
@@ -107,9 +95,7 @@ for theta in THETAS:
 
     # Expect exactly one exposure row
     if len(df_import) == 1:
-        rows.append(
-            {"exposures": df_import.loc[0, "exposures"]}
-        )
+        rows.append({"exposures": df_import.loc[0, "exposures"]})
     else:
         print("Mismatch of expected exposures.")
 

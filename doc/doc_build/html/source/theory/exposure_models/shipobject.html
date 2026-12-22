@@ -1,0 +1,865 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Ship-Object &#8212; SAMSON Documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b76e3c8a" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=79ddbcb4" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../_static/documentation_options.js?v=ac9b3136"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'source/theory/exposure_models/shipobject';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://srcdoc.marin.nl/SAMSON/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2026.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Causation Factors" href="../causation_factors.html" />
+    <link rel="prev" title="Ship-Ship" href="shipship.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.0" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.png" class="logo__image only-light" alt="SAMSON Documentation - Home"/>
+    <img src="../../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="SAMSON Documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../verification/index.html">
+    Verification
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guidance/index.html">
+    Guidance
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../glossary.html">
+    Glossary
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../about/index.html">
+    About SAMSON
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../verification/index.html">
+    Verification
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guidance/index.html">
+    Guidance
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../glossary.html">
+    Glossary
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../about/index.html">
+    About SAMSON
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../theory_conventions.html">Conventions</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../core_concepts/index.html">Core concepts</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../core_concepts/theory_area.html">Area</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../core_concepts/theory_ships.html">Ships</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../core_concepts/theory_traffic.html">Traffic description</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Exposure Models</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="shipship.html">Ship-Ship</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Ship-Object</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../causation_factors.html">Causation Factors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory_measures.html">Measures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory_model_parameters.html">Model parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Theory</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Exposure Models</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Ship-Object</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="ship-object">
+<span id="theory-exposures-shipobject"></span><h1>Ship-Object<a class="headerlink" href="#ship-object" title="Link to this heading">#</a></h1>
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
+<p>Ship-object exposure represents the amount of sailing distance from which an unintended course
+deviation would result in contact with an object. The frequency of such deviations is accounted
+for separately through the causation factor.
+Multiplying exposure with the causation factor yields ship-object events.
+The event frequency quantifies how often a ship has a unintended course deviation where it will hit the object
+after a certain amount of time. Finally, the
+collision frequency is obtained by applying measures, that define
+under which conditions the vessel can avoid contact with the object.</p>
+<p>Ship-object exposure is historically referred to as ‘danger miles’.
+Unlike ship-ship exposure, which is expressed as a frequency
+(<span class="math notranslate nohighlight">\(s^{-1}\)</span>), ship-object exposure has units of length per unit
+time (<span class="math notranslate nohighlight">\(m\,s^{-1}\)</span>). This unit should be interpreted as the number
+of danger miles per second.
+Two types of ship-object exposure are distinguished:</p>
+<ul class="simple">
+<li><p>Ram exposure</p></li>
+<li><p>Drift exposure</p></li>
+</ul>
+<p>Ram exposure describes the frequency of collision opportunities caused by a <strong>steering failure</strong>. That is, ships that have an
+unintended deviation from their intended sailing trajectory.</p>
+<p>Drift exposure describes the frequency of collision opportunities caused by an <strong>engine failure</strong>.
+That is, collisions by vessels that are not under control and drift under the influence of environmental conditions.</p>
+</section>
+<section id="general-methodology">
+<h2>General methodology<a class="headerlink" href="#general-methodology" title="Link to this heading">#</a></h2>
+<p>The ship-object exposure models are based on the same general
+principle. At any point in time a vessel can deviate unintentionally
+from its course. When this happens, it is assumed that the direction
+of the vessel does not change. That is, the ship movement after the deviation
+can be defined by a straight line. Exposure occurs when</p>
+<ol class="arabic simple">
+<li><p>A vessel deviates from its intended trajectory.</p></li>
+<li><p>The resulting trajectory (straight line) intersects the object geometry.</p></li>
+<li><p>The corresponding departure direction occurred with a non-zero probability.</p></li>
+</ol>
+<p>For each object, the set of collision trajectories is determined from
+the object geometry and the location of the traffic route. The
+probability associated with these trajectories is subsequently used to
+compute the corresponding exposure.</p>
+<section id="traffic-object-interactions">
+<span id="theory-traffic-object-general"></span><h3>Traffic-Object Interactions<a class="headerlink" href="#traffic-object-interactions" title="Link to this heading">#</a></h3>
+<p>Ship-object exposures are evaluated between traffic elements and objects.
+Suppose that we have a traffic element (link or cell). For each combination
+of traffic element and object, we can define an interval <span class="math notranslate nohighlight">\([\theta_0,\theta_1]\)</span>
+with the property that for any direction <span class="math notranslate nohighlight">\(\alpha \in [\theta_0,\theta_1]\)</span>,
+there exists a probability that the ship hits the object when it starts moving
+in direction <span class="math notranslate nohighlight">\(\alpha\)</span>. The exposure frequency <span class="math notranslate nohighlight">\(N_c\)</span> for a collision is</p>
+<div class="math notranslate nohighlight">
+\[N_c = \int_{\theta_0}^{\theta_1} P_d(\theta)\, F_h(\theta)\, d\theta\]</div>
+<p>Where</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(P_d(\theta)\)</span> is the probability that a ship starts moving in direction <span class="math notranslate nohighlight">\(\theta\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(F_h(\theta)\)</span> is the frequency with which a ship hits the object given direction <span class="math notranslate nohighlight">\(\theta\)</span></p></li>
+</ul>
+<p><span class="math notranslate nohighlight">\(P_d\)</span> is model dependent: for ram exposure it models slight course deviations. This implies
+that, <span class="math notranslate nohighlight">\(P_d\)</span> depends on the orientation of the ship. For drift exposure it models the probability
+that a ship starts drifting in a specified direction as result of an engine failure.</p>
+<p>Because <span class="math notranslate nohighlight">\(F_h\)</span> depends on the traffic element, two types of interactions are distinguished:</p>
+<ul class="simple">
+<li><p>Link-object interactions</p></li>
+<li><p>Cell-object interactions</p></li>
+</ul>
+<p>Below, the approaches for both types of interactions is further detailed.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In contrast to previous SAMSON implementations, the interval of valid
+directions <span class="math notranslate nohighlight">\([\theta_0,\theta_1]\)</span> is constructed
+separately for each traffic element and object combination. This improves the
+representation of small exposure regions but causes the resulting
+discretization to depend on the underlying traffic element geometry.
+Most notably, if a link is split into two, the direction intervals change and
+may affect exposure. On top of that,the calculations are computationally more demanding.</p>
+</div>
+<section id="link-object-interactions">
+<span id="exposure-link-object"></span><h4>Link-Object Interactions<a class="headerlink" href="#link-object-interactions" title="Link to this heading">#</a></h4>
+<p>Link-object interactions represent exposures between link traffic and an object.
+The position of a vessel on the link is described using the lateral
+traffic distribution associated with the link. The sublink
+discretization defined in <a class="reference internal" href="../core_concepts/theory_traffic.html#theory-traffic-discretization"><span class="std std-ref">Traffic discretization</span></a> is used to
+evaluate exposure probabilities along the width of the traffic lane.
+For each combination of sublink and object, the direction
+interval <span class="math notranslate nohighlight">\(B=[\theta_0,\theta_1]\)</span> defines a set of angles that result in a
+collision. Suppose that <span class="math notranslate nohighlight">\(B\)</span> is discretized with bins <span class="math notranslate nohighlight">\(B_k=[\theta_{k,0},\theta_{k,1}]\)</span>.
+The procedure is illustrated in <a class="reference internal" href="#fig-shipobjectlinkanglebounds"><span class="std std-numref">Fig. 10</span></a>.</p>
+<figure class="align-center" id="id3">
+<span id="fig-shipobjectlinkanglebounds"></span><img alt="ship_object_link_angle_bounds" src="../../../_images/finding_the_angles.svg" /><figcaption>
+<p><span class="caption-number">Fig. 10 </span><span class="caption-text">Illustration of the procedure for deriving the direction interval for a combination of link and object.</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>For direction bin <span class="math notranslate nohighlight">\(k\)</span> and sublink <span class="math notranslate nohighlight">\(i\)</span>, let</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\alpha_k\)</span> denote the representative direction associated with the direction bin.</p></li>
+<li><p><span class="math notranslate nohighlight">\(P_d(\alpha_k)\)</span> denote the probability associated with the direction bin,</p></li>
+<li><p><span class="math notranslate nohighlight">\(S_k\)</span> denote the exposed length associated with the direction bin and sublink,</p></li>
+<li><p><span class="math notranslate nohighlight">\(Q\)</span> denote the passage frequency over the link.</p></li>
+<li><p><span class="math notranslate nohighlight">\(p_i\)</span> denote the probability of the sublink, such that <span class="math notranslate nohighlight">\(p_i\,Q\)</span> is the passage frequency over the sublink.</p></li>
+</ul>
+<p>We need to derive <span class="math notranslate nohighlight">\(F_h(\alpha_k,i)\)</span>: the hit frequency for sublink <span class="math notranslate nohighlight">\(i\)</span> given direction <span class="math notranslate nohighlight">\(\alpha_k\)</span>.
+In order to do this, we need to find the length <span class="math notranslate nohighlight">\(S_k\)</span> of the link segment where direction
+<span class="math notranslate nohighlight">\(\alpha_k\)</span> results in hitting the object.</p>
+<p>The procedure is illustrated in <a class="reference internal" href="#fig-shipobjectlinksegments"><span class="std std-numref">Fig. 11</span></a>.
+The distances <span class="math notranslate nohighlight">\(D_{0k}\)</span> and <span class="math notranslate nohighlight">\(D_{1k}\)</span> between link segment and object
+segment are used in <a class="reference internal" href="../theory_measures.html#theory-measures"><span class="std std-ref">Measures</span></a> to reduce the hit frequency. They are
+not relevant for calculating exposure, because exposure expresses the hit frequency
+when no avoidance actions are undertaken.</p>
+<figure class="align-center" id="id4">
+<span id="fig-shipobjectlinksegments"></span><img alt="ship_object_link_segments" src="../../../_images/link_object_rays1.svg" /><figcaption>
+<p><span class="caption-number">Fig. 11 </span><span class="caption-text">Illustration of the procedure for deriving the length of segment <span class="math notranslate nohighlight">\(S_k\)</span>
+given sublink, object and direction <span class="math notranslate nohighlight">\(\alpha_k\)</span>.</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The contribution of direction bin <span class="math notranslate nohighlight">\(k\)</span> for sublink <span class="math notranslate nohighlight">\(i\)</span> to the exposure equals</p>
+<div class="math notranslate nohighlight">
+\[F_h(\alpha_k,i) = p_i Q S_k.\]</div>
+<p>The total exposure frequency between link and object is obtained by summing over all direction
+bins and all sublinks:</p>
+<div class="math notranslate nohighlight">
+\[N_e = Q \sum_k\sum_i p_i P_d(\alpha_k) S_k.\]</div>
+<p>The dimension of the ship-object exposure is</p>
+<div class="math notranslate nohighlight">
+\[[N] = m\,s^{-1}.\]</div>
+</section>
+<section id="cell-object-interactions">
+<span id="exposure-cell-object"></span><h4>Cell-Object Interactions<a class="headerlink" href="#cell-object-interactions" title="Link to this heading">#</a></h4>
+<p>Cell-object interactions represent exposures between cell traffic and an object.</p>
+<p>Unlike link traffic, cell traffic is uniformly distributed over the cell.
+The point discretization defined in <a class="reference internal" href="../core_concepts/theory_traffic.html#theory-traffic-discretization"><span class="std std-ref">Traffic discretization</span></a> is used to
+evaluate exposure frequencies.</p>
+<p>Let <span class="math notranslate nohighlight">\(i\)</span> be a subcell of cell <span class="math notranslate nohighlight">\(C\)</span>.
+Let the direction interval <span class="math notranslate nohighlight">\(B=[\theta_{i0},\theta_{i1}]\)</span> define a set of angles that result in a
+collision with the object from subcell <span class="math notranslate nohighlight">\(i\)</span>.</p>
+<p>For a subcell <span class="math notranslate nohighlight">\(i\)</span>, let</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(P_d(\theta)\)</span> denote the probability density function for the direction.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\rho\)</span> denote the traffic density of the cell.</p></li>
+<li><p><span class="math notranslate nohighlight">\(u\)</span> denote the speed of the ship in the cell.</p></li>
+<li><p><span class="math notranslate nohighlight">\(A\)</span> denote the area of the cell.</p></li>
+<li><p><span class="math notranslate nohighlight">\(p_i\)</span> denote the fraction of the cell area represented by subcell <span class="math notranslate nohighlight">\(i\)</span>. That is, <span class="math notranslate nohighlight">\(p_i A\)</span> is the area of subcell <span class="math notranslate nohighlight">\(i\)</span></p></li>
+</ul>
+<p>The distance <span class="math notranslate nohighlight">\(S\)</span> travelled within the cell equals</p>
+<div class="math notranslate nohighlight">
+\[S = \rho u p_i A .\]</div>
+<p>This is the equivalent of <span class="math notranslate nohighlight">\(S_k\)</span> in the link-object case. However,
+as cells are discretized using points, each subcell has equal exposed
+length. Therefore, the contribution of subcell <span class="math notranslate nohighlight">\(i\)</span> to the exposure equals</p>
+<div class="math notranslate nohighlight">
+\[N_k = \rho u p_i A \int_{\theta_{i0}}^{\theta_{i1}} P_d(\theta) \, d\theta.\]</div>
+<p>The total exposure frequency is obtained by summing over all subcells:</p>
+<div class="math notranslate nohighlight">
+\[N = \sum_i \rho u p_i A  \int_{\theta_{i0}}^{\theta_{i1}} P_d(\theta) \, d\theta
+  =  \rho u A  \sum_i p_i \int_{\theta_{i0}}^{\theta_{i1}} P_d(\theta) \, d\theta\]</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Presently, ship dimensions are not taken into account when calculating ship-object exposure. The calculated
+exposure frequencies belong to the centroid of the ship. In some cases, this results in an underestimation
+of the calculated exposure. In <a class="reference internal" href="../../guidance/ship_object_dimensions.html#guidance-ship-object-dimensions"><span class="std std-ref">Accounting for Ship Dimensions in Ship-Object Exposure</span></a> is explained how exposure, event and collision
+frequencies including length/breadth of the ship can be obtained.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In practice, some objects might not be reachable from a certain traffic element, due to e.g. bathymetry.
+These shielding effects are currently not implemented, but SAMSON is designed such that this functionality
+can be added in the future.</p>
+</div>
+</section>
+</section>
+</section>
+<section id="ram-exposure">
+<h2>Ram exposure<a class="headerlink" href="#ram-exposure" title="Link to this heading">#</a></h2>
+<p>Ram exposure describes the frequency of collision opportunities caused by a steering failure.
+That is, ships that have an unintended deviation from their intended sailing trajectory.
+Small steering failures are more likely than larger steering failures.
+Therefore, it is natural to describe the probability of a deviation using a
+normal distribution. The choice for parameters of this distribution are derived
+from the previous SAMSON implementation, which considered a discrete probability distribution
+for heading deviations. The fitted normal distribution, implemented in SAMSON, is shown in <a class="reference internal" href="#fig-shipobjectramdis"><span class="std std-numref">Fig. 12</span></a>.</p>
+<figure class="align-center" id="id5">
+<span id="fig-shipobjectramdis"></span><img alt="ship_object_ram_dis" src="../../../_images/ram_distribution.svg" /><figcaption>
+<p><span class="caption-number">Fig. 12 </span><span class="caption-text">Normal distribution fit from legacy ram heading data</span><a class="headerlink" href="#id5" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>For each traffic element and object combination, the direction
+discretization defined above determines the angular bins that
+result in a collision. The steering failure function determines the
+probability of each angular bin.</p>
+</section>
+<section id="drift-exposure">
+<h2>Drift exposure<a class="headerlink" href="#drift-exposure" title="Link to this heading">#</a></h2>
+<p>Drift exposure describes the frequency of collision opportunities caused
+by engine failures. That is, collisions by vessels that are no longer
+under propulsion and drift under the influence of environmental
+conditions.</p>
+<p>Similar to ram exposure, the ship-object methodology requires a
+probability distribution over the direction discretization defined for
+each traffic element and object combination. For drift events, this
+distribution cannot be specified directly. Instead, it must be derived
+from a model that describes the drift behaviour of a disabled vessel
+under the prevailing environmental conditions.</p>
+<p>SAMSON currently implements a single drift model, referred to as the
+SAMSON drift model. The model combines the effects of wind, waves,
+currents and tide to determine both the drift direction and the drift
+velocity. The resulting drift-direction probabilities are subsequently
+used to evaluate the probability associated with each direction bin.</p>
+<p>The following sections describe the SAMSON drift model and the
+derivation of drift-direction probabilities.</p>
+<section id="samson-drift-model">
+<h3>SAMSON drift model<a class="headerlink" href="#samson-drift-model" title="Link to this heading">#</a></h3>
+<p>The SAMSON drift model combines three velocity contributions:</p>
+<ul class="simple">
+<li><p>Wind- and wave-induced drift velocity (<span class="math notranslate nohighlight">\(v_{drag}\)</span>)</p></li>
+<li><p>Current velocity (<span class="math notranslate nohighlight">\(v_{current}\)</span>)</p></li>
+<li><p>Tide-induced velocity (<span class="math notranslate nohighlight">\(v_{tide}\)</span>)</p></li>
+</ul>
+<p>The first two components determine the drift direction. The tidal
+velocity subsequently modifies the drift speed along this direction.</p>
+<p>The SAMSON drift calculation therefore proceeds in three steps:</p>
+<ol class="arabic simple">
+<li><p>Calculate the wind- and wave-induced drift velocity
+<span class="math notranslate nohighlight">\(v_{drag}\)</span>.</p></li>
+<li><p>Combine <span class="math notranslate nohighlight">\(v_{drag}\)</span> and <span class="math notranslate nohighlight">\(v_{current}\)</span> to determine the
+drift direction.</p></li>
+<li><p>Project the tidal velocity onto the drift direction and add this
+contribution to obtain the effective drift velocity.</p></li>
+</ol>
+<p>The resulting drift velocity can be written as</p>
+<div class="math notranslate nohighlight">
+\[v_d   =   v_{drag}   +   v_{current}   +   v_{tide,\parallel}\]</div>
+<p>where <span class="math notranslate nohighlight">\(v_{tide,\parallel}\)</span> denotes the component of the tidal
+velocity aligned with the drift direction.</p>
+<p>The sections below describe how the individual velocity components are
+determined.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In reality, tidal currents generally have a component perpendicular
+to the drift direction. As a result, a drifting vessel does not
+follow a perfectly straight trajectory and the drift direction
+gradually changes over time.</p>
+<p>Explicitly modelling this curved drift path would require the drift
+direction to be recalculated continuously throughout the drift,
+substantially increasing the complexity of the model.</p>
+<p>SAMSON therefore determines the drift direction from
+<span class="math notranslate nohighlight">\(v_{drag}\)</span> and <span class="math notranslate nohighlight">\(v_{current}\)</span> only, and subsequently adds
+the component of <span class="math notranslate nohighlight">\(v_{tide}\)</span> aligned with that direction.
+This preserves the effect of tide on the drift speed while retaining
+a straight-line drift trajectory.</p>
+<p>Although this simplification may affect individual drift trajectories,
+its influence on the total collision frequency is expected to be relatively small.
+A curved trajectory may cause a vessel to reach an object from a starting position
+that would not result in a collision under the straight-line approximation. Conversely,
+other starting positions that would result in a collision under the approximation may
+no longer lead to a collision. When exposure is integrated over many possible starting
+positions, these differences may partly compensate, limiting their influence on the
+total collision frequency.</p>
+</div>
+<section id="wind-and-wave-drift">
+<span id="ship-object-drift-velocity"></span><h4>Wind and Wave Drift<a class="headerlink" href="#wind-and-wave-drift" title="Link to this heading">#</a></h4>
+<p>The wind and wave induced drift velocity concept is derived from <span id="id1">[<a class="reference internal" href="../references.html#id10" title="G.F.M. Remery and G. van Oortmerssen. The mean wave, wind and current forces on offshore structures and their role in the design of mooring systems. In Offshore Technology Conference, OTC–1741. OTC, 1973.">RvO73</a>]</span>.
+During a drift event no propulsion forces act on the ship. The drag velocity is a result
+of the equilibrium of the environmental forces acting on a ship
+body. These forces originate from wind loads on the superstructure and wave drift
+forces. It is assumed that</p>
+<ul class="simple">
+<li><p>Wind and waves act in the same direction;</p></li>
+<li><p>The drifting ship moves purely in the lateral direction exerted by wind and waves (one degree of freedom);</p></li>
+<li><p>The wind direction and velocity are kept constant during the drift event;</p></li>
+<li><p>A state of equilibrium of forces that work on the ship, ignoring mass effects.</p></li>
+</ul>
+<p>Using these assumptions, we have the following equilibrium:</p>
+<div class="math notranslate nohighlight" id="equation-eq-sso-sum-forces">
+<span class="eqno">(1)<a class="headerlink" href="#equation-eq-sso-sum-forces" title="Link to this equation">#</a></span>\[F_{w} + F_{s} - F_{drag} = 0\]</div>
+<p>With:</p>
+<div class="math notranslate nohighlight" id="equation-eq-sso-wind-force">
+<span class="eqno">(2)<a class="headerlink" href="#equation-eq-sso-wind-force" title="Link to this equation">#</a></span>\[F_{w}=\frac{1}{2}\rho_{air}A_{l}C_{w}v_{w}^2\]</div>
+<div class="math notranslate nohighlight" id="equation-eq-sso-wind-lat">
+<span class="eqno">(3)<a class="headerlink" href="#equation-eq-sso-wind-lat" title="Link to this equation">#</a></span>\[A_{l}=\left(H-T\right)L\]</div>
+<div class="math notranslate nohighlight" id="equation-eq-sso-drift-force">
+<span class="eqno">(4)<a class="headerlink" href="#equation-eq-sso-drift-force" title="Link to this equation">#</a></span>\[F_{s}=\frac{1}{16}\rho_{water}g{\zeta}^2LR^2\]</div>
+<div class="math notranslate nohighlight" id="equation-eq-sso-current-force">
+<span class="eqno">(5)<a class="headerlink" href="#equation-eq-sso-current-force" title="Link to this equation">#</a></span>\[F_{drag}=\frac{1}{2}\rho_{water}TLC_{d}v_{d}^2\]</div>
+<p>Solving for the drag velocity yields</p>
+<div class="math notranslate nohighlight" id="equation-eq-sso-drift-vel">
+<span class="eqno">(6)<a class="headerlink" href="#equation-eq-sso-drift-vel" title="Link to this equation">#</a></span>\[v_{drag}=\sqrt{\frac{\rho_{air}}{\rho_{water}}\frac{A_{l}}{TL}\frac{C_{w}}{C_{d}}v_{w}^2+\frac{1}{8}\frac{{\zeta}^2g}{T}\frac{R^2}{C_{d}}}\]</div>
+<p>The wave drift coefficient (<span class="math notranslate nohighlight">\(R\)</span>) is based on empirical coefficients <span id="id2">[<a class="reference internal" href="../references.html#id10" title="G.F.M. Remery and G. van Oortmerssen. The mean wave, wind and current forces on offshore structures and their role in the design of mooring systems. In Offshore Technology Conference, OTC–1741. OTC, 1973.">RvO73</a>]</span> and applied for all ship types and classes.</p>
+<div class="math notranslate nohighlight" id="equation-eq-sso-drift-r">
+<span class="eqno">(7)<a class="headerlink" href="#equation-eq-sso-drift-r" title="Link to this equation">#</a></span>\[\begin{split}R = \begin{cases}
+      \begin{split}
+        -1.4736(kT)^3+2.4765(kT)^2-0.0315(kT) &amp;\text{, for } kT\leq1 \\
+                                             1 &amp;\text{, for } kT&gt;1 \\
+      \end{split}
+    \end{cases}\end{split}\]</div>
+<p>For deep water the wave number (<span class="math notranslate nohighlight">\(k\)</span>) is:</p>
+<div class="math notranslate nohighlight" id="equation-eq-sso-wave-num">
+<span class="eqno">(8)<a class="headerlink" href="#equation-eq-sso-wave-num" title="Link to this equation">#</a></span>\[k=\frac{(2\pi)^2}{T_{p}^2g}\]</div>
+<p>The Remery model provides the magnitude of the wind-induced drift
+velocity. To determine drift-direction probabilities, the resulting
+velocity must be combined with the current contributions.</p>
+<p>For a given drift direction, the corresponding environmental
+conditions can be reconstructed using the vector model described
+below. This ultimately determines the probability of each angular bin.</p>
+</section>
+<section id="current-contribution">
+<h4>Current contribution<a class="headerlink" href="#current-contribution" title="Link to this heading">#</a></h4>
+<p>The ambient current velocity is obtained directly from the hydrodynamic
+input data. Both magnitude and direction are retained during the drift
+calculation and are combined with the wind- and wave-induced drift
+velocity to determine the drift direction.</p>
+</section>
+<section id="tidal-contribution">
+<h4>Tidal contribution<a class="headerlink" href="#tidal-contribution" title="Link to this heading">#</a></h4>
+<p>Tidal currents are represented as a sum of harmonic tidal velocity
+constituents. The instantaneous tidal velocity is computed as</p>
+<div class="math notranslate nohighlight">
+\[v_{tide}(t)   =   \sum_i   A_i   \cos(   \omega_i t+\phi_i   )\]</div>
+<p>where</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(A_i\)</span> is the velocity amplitude of the tidal constituent [m/s],</p></li>
+<li><p><span class="math notranslate nohighlight">\(\omega_i\)</span> is the constituent angular frequency [rad/s],</p></li>
+<li><p><span class="math notranslate nohighlight">\(\phi_i\)</span> is the constituent phase.</p></li>
+</ul>
+<p>The tidal current direction is assumed fixed. For a drift direction <span class="math notranslate nohighlight">\(\theta_d\)</span>
+and tidal-current direction <span class="math notranslate nohighlight">\(\theta_t\)</span>,
+only the component acting in the drift direction contributes to the
+effective drift velocity.</p>
+<p>This projected tidal contribution is given by</p>
+<div class="math notranslate nohighlight">
+\[v_{tide,\parallel}   =   v_{tide}(t)\cos(\theta_d-\theta_t).\]</div>
+<p>The resulting effective drift speed becomes</p>
+<div class="math notranslate nohighlight">
+\[v_d   =   |\mathbf{v}_{drag} + \mathbf{v}_{current}|   +   v_{tide,\parallel}.\]</div>
+<p>SAMSON evaluates this expression numerically over a 24-hour simulation
+period for multiple starting positions within the dominant tidal cycle.
+The dominant tidal cycle is determined from the beat period of the two
+largest tidal constituents.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Different drift incidents may occur at different phases of the tidal
+cycle. SAMSON therefore evaluates multiple starting positions within the
+dominant tidal cycle to account for this variability.</p>
+</div>
+</section>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#general-methodology">General methodology</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#traffic-object-interactions">Traffic-Object Interactions</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#link-object-interactions">Link-Object Interactions</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#cell-object-interactions">Cell-Object Interactions</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ram-exposure">Ram exposure</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#drift-exposure">Drift exposure</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#samson-drift-model">SAMSON drift model</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#wind-and-wave-drift">Wind and Wave Drift</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#current-contribution">Current contribution</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tidal-contribution">Tidal contribution</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

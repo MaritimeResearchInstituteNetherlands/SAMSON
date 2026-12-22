@@ -1,0 +1,1394 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Ship-Ship &#8212; SAMSON Documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b76e3c8a" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=79ddbcb4" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../_static/documentation_options.js?v=ac9b3136"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'source/theory/exposure_models/shipship';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://srcdoc.marin.nl/SAMSON/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2026.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Ship-Object" href="shipobject.html" />
+    <link rel="prev" title="Exposure Models" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.0" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.png" class="logo__image only-light" alt="SAMSON Documentation - Home"/>
+    <img src="../../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="SAMSON Documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../verification/index.html">
+    Verification
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guidance/index.html">
+    Guidance
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../glossary.html">
+    Glossary
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../about/index.html">
+    About SAMSON
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../verification/index.html">
+    Verification
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guidance/index.html">
+    Guidance
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../glossary.html">
+    Glossary
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../about/index.html">
+    About SAMSON
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../theory_conventions.html">Conventions</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../core_concepts/index.html">Core concepts</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../core_concepts/theory_area.html">Area</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../core_concepts/theory_ships.html">Ships</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../core_concepts/theory_traffic.html">Traffic description</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Exposure Models</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Ship-Ship</a></li>
+<li class="toctree-l2"><a class="reference internal" href="shipobject.html">Ship-Object</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../causation_factors.html">Causation Factors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory_measures.html">Measures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory_model_parameters.html">Model parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Theory</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Exposure Models</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Ship-Ship</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="ship-ship">
+<span id="theory-exposures-shipship"></span><h1>Ship-Ship<a class="headerlink" href="#ship-ship" title="Link to this heading">#</a></h1>
+<p>A ship-ship exposure represents the expected frequency of collisions between
+two ships under the assumption that neither vessel
+undertakes evasive action.</p>
+<p>In SAMSON, ships are represented by rectangular
+geometries with representative lengths, beams, speeds and headings.
+The vessel dimensions are assumed constant during an encounter and the
+vessels are assumed to move at constant speed along straight trajectories.</p>
+<p>An exposure occurs when the geometries of two ships overlap. Rather
+than simulating individual ship trajectories, SAMSON determines the
+expected frequency of such overlaps from aggregated traffic
+characteristics such as traffic intensities, traffic densities,
+lateral traffic distributions, vessel dimensions and representative
+speeds.</p>
+<p>The resulting exposure represents the expected number of
+potential collisions per unit time. Multiplying the exposure
+by the observation period yields the expected exposure count during that period.</p>
+<p>The SAMSON ship-ship model is based on the method proposed by Pedersen in <span id="id1">[<a class="reference internal" href="../references.html#id18" title="Preben Pedersen. Collision and grounding mechanics. The Danish Society of Naval Architects and Marine Engineers, pages 125-157, 01 1995.">Ped95</a>]</span>.</p>
+<section id="nomenclature">
+<h2>Nomenclature<a class="headerlink" href="#nomenclature" title="Link to this heading">#</a></h2>
+<p>The subscripts <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(j\)</span> refer to the two ships involved
+in the interaction. The notation <span class="math notranslate nohighlight">\(\vec{u_i}\)</span> is used for velocity vectors,
+<span class="math notranslate nohighlight">\(u_i\)</span> is used to denote the magnitude of the velocity vector.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id6">
+<caption><span class="caption-number">Table 3 </span><span class="caption-text">Symbols used in the exposure model</span><a class="headerlink" href="#id6" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 60%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Symbol</p></th>
+<th class="head"><p>Meaning</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(b\)</span></p></td>
+<td><p>Ship beam</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{m}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(l\)</span></p></td>
+<td><p>Ship length</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{m}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(u\)</span></p></td>
+<td><p>Ship speed</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{m\,s^{-1}}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(Q\)</span></p></td>
+<td><p>Traffic flow rate over the link</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{ships\,s^{-1}}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(A\)</span></p></td>
+<td><p>Area of the cell</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{m^2}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(L\)</span></p></td>
+<td><p>Length of the link</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{m}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\rho\)</span></p></td>
+<td><p>Average traffic density within the cell</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{ships\,m^{-2}}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\mu\)</span></p></td>
+<td><p>Mean lateral position of ships on the link</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{m}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\sigma\)</span></p></td>
+<td><p>Standard deviation of the lateral position distribution</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{m}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\theta\)</span></p></td>
+<td><p>Smallest angular separation between <span class="math notranslate nohighlight">\(u_i\)</span> and <span class="math notranslate nohighlight">\(u_j\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{rad}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(b_{ij}\)</span></p></td>
+<td><p>Average beam of ships <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(j\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{m}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(u_{ij}\)</span></p></td>
+<td><p>Magnitude of the relative velocity of ships <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(j\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{m\,s^{-1}}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(D_{ij}\)</span></p></td>
+<td><p>Effective collision width of ships <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(j\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{m}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(P_{ij}\)</span></p></td>
+<td><p>Probability that ships <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(j\)</span> overlap laterally</p></td>
+<td><p><span class="math notranslate nohighlight">\(-\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(N_{ij}\)</span></p></td>
+<td><p>Exposure per unit time</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{s^{-1}}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="fundamentals">
+<h2>Fundamentals<a class="headerlink" href="#fundamentals" title="Link to this heading">#</a></h2>
+<p>All ship-ship exposure models implemented in SAMSON are based on a
+relative-motion formulation. Rather than considering the motion of two
+ships simultaneously, the encounter is analysed in a reference frame
+moving with one of the vessels. In this reference frame, one ship is
+stationary while the second ship moves with a relative velocity
+<span class="math notranslate nohighlight">\(u_{ij}\)</span>. Let <span class="math notranslate nohighlight">\(\theta\)</span> denote the smallest angular separation (<span class="math notranslate nohighlight">\(\theta in [0,\pi]\)</span>) between the
+headings of the velocity vectors <span class="math notranslate nohighlight">\(u_i\)</span> and <span class="math notranslate nohighlight">\(u_j\)</span> of
+ships <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(j\)</span>. Then the relative velocity can be written as</p>
+<div class="math notranslate nohighlight">
+\[u_{ij} = \sqrt{u_i^2 + u_j^2 - 2u_i u_j \cos(\theta) }\]</div>
+<p>A collision occurs whenever the centre point of the
+moving ship passes through a collision region surrounding the stationary
+ship. The collision region forms a collision cross section around the
+stationary ship. The width of this cross section measured
+perpendicular to the relative velocity vector is referred to as the
+effective collision width <span class="math notranslate nohighlight">\(D_{ij}\)</span>.</p>
+<p>Consequently, ship-ship exposure depends primarily on two quantities:</p>
+<ul class="simple">
+<li><p>the relative velocity <span class="math notranslate nohighlight">\(u_{ij}\)</span>;</p></li>
+<li><p>the effective collision width <span class="math notranslate nohighlight">\(D_{ij}\)</span>.</p></li>
+</ul>
+<p>The product</p>
+<div class="math notranslate nohighlight">
+\[u_{ij} D_{ij}\]</div>
+<p>represents the area swept by the collision cross section per unit time.
+Consequently, it can be interpreted as the rate at which a single ship
+sweeps out potential collision opportunities. All ship-ship exposure models
+implemented in SAMSON can be interpreted as combinations of traffic densities
+and the swept collision area <span class="math notranslate nohighlight">\(u_{ij}D_{ij}\)</span>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The representative ship speeds <span class="math notranslate nohighlight">\(u_i\)</span> and <span class="math notranslate nohighlight">\(u_j\)</span> must
+be strictly positive:</p>
+<div class="math notranslate nohighlight">
+\[u_i &gt; 0, \qquad u_j &gt; 0.\]</div>
+<p>Zero speeds are not supported by the ship-ship exposure models.</p>
+</div>
+<section id="effective-collision-width">
+<h3>Effective collision width<a class="headerlink" href="#effective-collision-width" title="Link to this heading">#</a></h3>
+<p>The effective collision width can be interpreted as the apparent width
+of both vessels when viewed perpendicular to the relative velocity
+vector. It is obtained by projecting the ship geometries onto a direction
+perpendicular to their relative motion.</p>
+<figure class="align-center" id="fig-strikingstruckcaseec">
+<img alt="../../../_images/striking_struck_case2.svg" src="../../../_images/striking_struck_case2.svg" /><figcaption>
+<p><span class="caption-number">Fig. 2 </span><span class="caption-text">Construction of the effective collision width for a crossing
+encounter. The effective collision width is measured
+perpendicular to the relative velocity vector.</span><a class="headerlink" href="#fig-strikingstruckcaseec" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>As illustrated in the figure, the effective collision width consists
+of contributions resulting from the projected ship lengths and ship
+beams. The total effective collision width can be determined as</p>
+<div class="math notranslate nohighlight">
+\[D_{ij}
+=
+l_j \frac{u_i \sin\theta}{u_{ij}}
++
+b_j \sqrt{
+    1 -
+    \left(
+        \frac{u_i \sin\theta}{u_{ij}}
+    \right)^2
+}
++
+l_i \frac{u_j \sin\theta}{u_{ij}}
++
+b_i \sqrt{
+    1 -
+    \left(
+        \frac{u_j \sin\theta}{u_{ij}}
+    \right)^2
+},\]</div>
+<p>with <span class="math notranslate nohighlight">\(\theta \in [0,\pi]\)</span>.
+A more detailed derivation of <span class="math notranslate nohighlight">\(D_{ij}\)</span> can be found in <a class="reference internal" href="#detailed-collision-width"><span class="std std-ref">Geometric derivation of the collision width</span></a>.
+For overtaking and head-on situations
+(<span class="math notranslate nohighlight">\(\theta = 0\)</span> or <span class="math notranslate nohighlight">\(\theta=\pi\)</span>), the projected length
+contributions vanish and the effective collision width reduces to</p>
+<div class="math notranslate nohighlight">
+\[D_{ij}=b_i+b_j.\]</div>
+<p>For crossing encounters, projected ship lengths contribute to the
+effective collision width, causing <span class="math notranslate nohighlight">\(D_{ij}\)</span> to depend on the
+encounter angle.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The expression for <span class="math notranslate nohighlight">\(D_{ij}\)</span> assumes a
+nonzero relative velocity. The case when both vessels have identical
+velocity vectors, is handled separately in SAMSON. In this case,
+no collision are created due to relative motion.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The quantity <span class="math notranslate nohighlight">\(D_{ij}\)</span> is referred to as the <em>effective
+collision width</em>. It represents the width of the collision cross
+section measured perpendicular to the relative velocity vector.
+In the original methodology of Pedersen <span id="id2">[<a class="reference internal" href="../references.html#id18" title="Preben Pedersen. Collision and grounding mechanics. The Danish Society of Naval Architects and Marine Engineers, pages 125-157, 01 1995.">Ped95</a>]</span>,
+this quantity is commonly referred to as the <em>apparent collision
+diameter</em>. The term <em>effective collision width</em> is used in SAMSON
+because the quantity does not represent a physical ship diameter,
+but rather an encounter-dependent collision cross section.</p>
+</div>
+</section>
+<section id="striking-vessel-attribution">
+<span id="theory-striking-struck"></span><h3>Striking-vessel attribution<a class="headerlink" href="#striking-vessel-attribution" title="Link to this heading">#</a></h3>
+<p>The effective collision width <span class="math notranslate nohighlight">\(D_{ij}\)</span> determines the total
+ship-ship exposure, but does not distinguish which vessel acts as
+the striking vessel and which vessel is struck. This information can
+be relevant for determining consequences of a collision.</p>
+<p>In SAMSON, a geometric attribution
+method is introduced that can be applied consistently across
+crossing, head-on and overtaking encounters.</p>
+<p>The effective collision width is decomposed into two contributions:</p>
+<div class="math notranslate nohighlight">
+\[\displaystyle
+D_{ij} = D_{i\to j} + D_{j\to i},\]</div>
+<p>where, <span class="math notranslate nohighlight">\(D_{i\to j}\)</span> represents the width associated with ship <span class="math notranslate nohighlight">\(i\)</span>
+striking ship <span class="math notranslate nohighlight">\(j\)</span> and similarly for <span class="math notranslate nohighlight">\(D_{j\to i}\)</span> (see <a class="reference internal" href="#fig-strikingstruckcaseec"><span class="std std-numref">Fig. 2</span></a>).
+The corresponding conditional probabilities are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}P(i \rightarrow j)  &amp;=  \frac{D_{i\to j}}{D_{ij}},\\
+P(j \rightarrow i)  &amp;=  \frac{D_{j\to i}}{D_{ij}}.\end{split}\]</div>
+<p>The attribution is based on which vessel’s beam first comes into contact with the other vessel.
+Four geometric cases are
+distinguished, depending on the relative motion of the vessels.
+The detailed geometric derivation and attribution rules are
+presented in <a class="reference internal" href="#striking-vessel-details"><span class="std std-ref">Striking-Vessel contributions</span></a>.</p>
+</section>
+</section>
+<section id="ship-ship-models-in-samson">
+<h2>Ship-ship models in SAMSON<a class="headerlink" href="#ship-ship-models-in-samson" title="Link to this heading">#</a></h2>
+<p>SAMSON selects the ship-ship exposure model based on the interacting
+traffic elements.
+Various ship-ship exposure models are implemented in SAMSON based on
+the interaction between the different traffic elements, see <a class="reference internal" href="#tab-exposure-types"><span class="std std-numref">Table 4</span></a>.</p>
+<div class="pst-scrollable-table-container"><span id="tab-exposure-types"></span><table class="table" id="id7">
+<caption><span class="caption-number">Table 4 </span><span class="caption-text">Ship-ship interactions modelled in SAMSON.</span><a class="headerlink" href="#id7" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Interaction</p></th>
+<th class="head"><p>Model</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Link</p></td>
+<td><p><a class="reference internal" href="#overtaking-exposure"><span class="std std-ref">Overtaking</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Link - Link opposite</p></td>
+<td><p><a class="reference internal" href="#headon-exposure"><span class="std std-ref">Head-On</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Link - Link crossing</p></td>
+<td><p><a class="reference internal" href="#crossing-exposure"><span class="std std-ref">Crossing</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Cell - Cell</p></td>
+<td><p><a class="reference internal" href="#cell-exposure"><span class="std std-ref">Cell</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Link - Cell</p></td>
+<td><p><a class="reference internal" href="#linkcell-exposure"><span class="std std-ref">Link-Cell</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>One of the core assumptions in the ship-ship exposure models is that modelled traffic
+streams are independent of each other and that vessel passages are independent of each other.
+For merchant vessels in open waters, this assumption is generally true. However, in situations
+where traffic is strongly concentrated in particular time intervals, the exposure models cannot
+represent temporal correlations between traffic streams.</p>
+</div>
+</section>
+<section id="link-based-exposure-models">
+<h2>Link-Based Exposure Models<a class="headerlink" href="#link-based-exposure-models" title="Link to this heading">#</a></h2>
+<p>The link-based model considers interactions between ships <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(j\)</span> sailing on two directed links.
+A directed link is defined by a start waypoint and an end waypoint.
+Three interaction types are distinguished:</p>
+<ul class="simple">
+<li><p>Overtaking interactions</p></li>
+<li><p>Head-on interactions</p></li>
+<li><p>Crossing interactions</p></li>
+</ul>
+<p>An overtaking interaction may occur when both ships sail on the same link.
+A crossing interaction may occur when two ships sail on links that share the same end waypoint.
+A head-on interaction may occur when two ships sail on links that share the same pair of
+waypoints but have opposite directions.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you would define two links, <span class="math notranslate nohighlight">\(L_1\,,L_2\)</span>, both defined from waypoint <span class="math notranslate nohighlight">\(A\)</span> to waypoint <span class="math notranslate nohighlight">\(B\)</span>, then
+a ship sailing on <span class="math notranslate nohighlight">\(L_1\)</span> and a ship sailing on <span class="math notranslate nohighlight">\(L_2\)</span> will not generate overtaking exposure, because
+they are not sailing on the same link.</p>
+</div>
+<section id="overtaking-exposure-model">
+<span id="overtaking-exposure"></span><h3>Overtaking Exposure Model<a class="headerlink" href="#overtaking-exposure-model" title="Link to this heading">#</a></h3>
+<p>The overtaking model considers interactions between ships sailing
+on the same link. The model is conceptually composed of two parts:</p>
+<ol class="arabic simple">
+<li><p>The encounter frequency, which determines how often one ship
+overtakes another.</p></li>
+<li><p>The overlap probability, which determines how often an encounter
+results in an exposure.</p></li>
+</ol>
+<p>The exposure is obtained by multiplying both terms.</p>
+<p>Consider ship types <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(j\)</span> with passage frequencies
+<span class="math notranslate nohighlight">\(Q_i\)</span> and <span class="math notranslate nohighlight">\(Q_j\)</span>, representative speeds <span class="math notranslate nohighlight">\(u_i\)</span> and
+<span class="math notranslate nohighlight">\(u_j\)</span>, and widths <span class="math notranslate nohighlight">\(b_i\)</span> and <span class="math notranslate nohighlight">\(b_j\)</span>.</p>
+<section id="encounter-frequency">
+<h4>Encounter frequency<a class="headerlink" href="#encounter-frequency" title="Link to this heading">#</a></h4>
+<p>In overtaking situations, the encounter angle between both ships is <span class="math notranslate nohighlight">\(\theta=0\)</span>.
+Substituting this angle into the general formula, the relative velocity between both ships
+reduces to</p>
+<div class="math notranslate nohighlight">
+\[u_{ij} = |u_i-u_j|.\]</div>
+<p>For a traffic intensity <span class="math notranslate nohighlight">\(Q_i\)</span>, the expected number of ships of
+type <span class="math notranslate nohighlight">\(i\)</span> present per unit length equals</p>
+<div class="math notranslate nohighlight">
+\[\frac{Q_i}{u_i}\]</div>
+<p>Likewise, the expected number of ships of type <span class="math notranslate nohighlight">\(j\)</span> present per
+unit length equals</p>
+<div class="math notranslate nohighlight">
+\[\frac{Q_j}{u_j}\]</div>
+<p>The expected overtaking rate per unit length of link is obtained from
+the relative velocity and the expected ship densities:</p>
+<div class="math notranslate nohighlight">
+\[\frac{Q_i Q_j}{u_i u_j}u_{ij}\]</div>
+<p>For a link of length <span class="math notranslate nohighlight">\(L\)</span>, the overtaking frequency becomes</p>
+<div class="math notranslate nohighlight">
+\[L \frac{Q_i Q_j}{u_i u_j}u_{ij}\]</div>
+</section>
+<section id="overlap-probability">
+<span id="overtaking-overlap-probability"></span><h4>Overlap probability<a class="headerlink" href="#overlap-probability" title="Link to this heading">#</a></h4>
+<p>An encounter does not necessarily result in an exposure. An exposure is
+only counted when the lateral separation between the ship centre lines is
+sufficiently small for the ship geometries to overlap.</p>
+<p>Define</p>
+<div class="math notranslate nohighlight">
+\[b_{ij} = \frac{b_i+b_j}{2}\]</div>
+<p>The quantity <span class="math notranslate nohighlight">\(b_{ij}\)</span> represents the maximum lateral separation
+between the ship centre lines for which the rectangular ship
+geometries overlap.</p>
+<p>The overlap probability <span class="math notranslate nohighlight">\(P_{ij}\)</span> is the probability that the
+lateral separation between both ships is smaller than
+<span class="math notranslate nohighlight">\(b_{ij}\)</span>.</p>
+<p>Let <span class="math notranslate nohighlight">\(f_i\)</span> and <span class="math notranslate nohighlight">\(f_j\)</span> denote the lateral positions of
+ships <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(j\)</span>, respectively. The lateral separation is
+then given by</p>
+<div class="math notranslate nohighlight">
+\[d = f_i - f_j.\]</div>
+<p><span class="math notranslate nohighlight">\(f_i\)</span> and <span class="math notranslate nohighlight">\(f_j\)</span> are normally distributed with parameters <span class="math notranslate nohighlight">\((\mu_i,\sigma_i)\)</span> and
+<span class="math notranslate nohighlight">\((\mu_j,\sigma_j)\)</span>. Since the sum of two independent normally distributed random variables
+is itself normally distributed, <span class="math notranslate nohighlight">\(d=f_i + (-f_j)\)</span> is also normally distributed with parameters</p>
+<div class="math notranslate nohighlight">
+\[\mu_{ij} = \mu_i - \mu_j,  \sigma_{ij}    =    \sqrt{\sigma_i^2+\sigma_j^2}.\]</div>
+<p>The overlap probability is therefore</p>
+<div class="math notranslate nohighlight">
+\[P_{ij}=\Theta(b_{ij},\mu_{ij},\sigma_{ij})-\Theta(-b_{ij},\mu_{ij},\sigma_{ij}),\]</div>
+<p>where <span class="math notranslate nohighlight">\(\Theta\)</span> denotes the cumulative normal distribution function of a normal distribution
+with parameters <span class="math notranslate nohighlight">\((\mu_{ij},\sigma_{ij})\)</span>.</p>
+</section>
+<section id="exposure">
+<h4>Exposure<a class="headerlink" href="#exposure" title="Link to this heading">#</a></h4>
+<p>Finally, the overtaking exposure for ships <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(j\)</span> equals</p>
+<div class="math notranslate nohighlight">
+\[N_{ij} = L P_{ij} \frac{Q_i Q_j}{u_i u_j}u_{ij}.\]</div>
+<p>The exposure is proportional to the density of both ship types
+and to their relative velocity. A higher traffic density increases the
+number of opportunities for overtaking, whereas a higher relative
+velocity increases the frequency at which those opportunities occur.</p>
+<p>The dimensions of the exposure are</p>
+<div class="math notranslate nohighlight">
+\[[L][Q]^2[u]^{-1}=s^{-1}\]</div>
+<p>which corresponds to an expected number of encounters per unit time.</p>
+<p>In overtaking situations, the struck ship is the vessel with the
+lowest speed. All exposure is assigned to this ship, adhering
+to the definition in <a class="reference internal" href="#theory-striking-struck"><span class="std std-ref">Striking-vessel attribution</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In SAMSON, overtaking exposure is only calculated for ships sailing on the same link.
+Therefore, it is internally categorized as a link model. For head-on and crossing exposure,
+two links are involved. So these models are categorized as link-link models.</p>
+</div>
+</section>
+</section>
+<section id="head-on-exposure-model">
+<span id="headon-exposure"></span><h3>Head-on Exposure Model<a class="headerlink" href="#head-on-exposure-model" title="Link to this heading">#</a></h3>
+<p>The derivation of the head-on exposure is similar to the overtaking
+exposure. There are only slight differences to the relative velocity and the
+computation of the overlap probability, due to the fact that the encounter angle
+<span class="math notranslate nohighlight">\(\theta=\pi\)</span> instead of <span class="math notranslate nohighlight">\(0\)</span>.
+In this case, the relative velocity between both ships becomes</p>
+<div class="math notranslate nohighlight">
+\[u_{ij} = u_i + u_j\]</div>
+<p>Unlike the overtaking model, the ships are sailing on oppositely directed
+links. According to the sign convention of the lateral coordinate
+system, positive offsets are located on the left-hand side of a link.
+Consequently, opposite directions on the same physical link have
+opposite lateral axes.</p>
+<p>Following the methodology described in <a class="reference internal" href="#overtaking-exposure"><span class="std std-ref">Overtaking Exposure Model</span></a>, the lateral
+separation between both ships equals</p>
+<div class="math notranslate nohighlight">
+\[d = f_i + f_j.\]</div>
+<p>Therefore, the mean of the corresponding normal distribution becomes</p>
+<div class="math notranslate nohighlight">
+\[\mu_{ij} = \mu_i + \mu_j,\]</div>
+<p>while the standard deviation remains unchanged:</p>
+<div class="math notranslate nohighlight">
+\[\sigma_{ij} = \sqrt{\sigma_i^2 + \sigma_j^2}.\]</div>
+<p>The overlap probability <span class="math notranslate nohighlight">\(P_{ij}\)</span> is then computed according to the
+procedure described in <a class="reference internal" href="#overtaking-overlap-probability"><span class="std std-ref">Overlap probability</span></a>.
+The resulting head-on exposure becomes</p>
+<div class="math notranslate nohighlight">
+\[N_{ij}    =    L P_{ij}    \frac{Q_iQ_j}{u_i u_j}    (u_i+u_j)\]</div>
+<p>In head-on situations, neither ship overtakes the other. Therefore, exposure is
+distributed equally over both vessels, adhering to the definition in <a class="reference internal" href="#theory-striking-struck"><span class="std std-ref">Striking-vessel attribution</span></a>.</p>
+</section>
+<section id="crossing-exposure-model">
+<span id="crossing-exposure"></span><h3>Crossing Exposure Model<a class="headerlink" href="#crossing-exposure-model" title="Link to this heading">#</a></h3>
+<p>For crossing exposures, ships sail on different links that intersect at
+an angle <span class="math notranslate nohighlight">\(\theta\)</span>. An important property of the crossing model is that
+the resulting exposure frequency is independent of the lateral traffic
+distributions. Although the distributions determine where encounters occur
+within the meeting area, integration over the complete meeting area removes
+their influence on the exposure frequency.</p>
+<p>In SAMSON, crossing exposure is evaluated for pairs of links that share
+a common end waypoint.</p>
+<section id="id3">
+<h4>Exposure<a class="headerlink" href="#id3" title="Link to this heading">#</a></h4>
+<p>Encounters between ships travelling on two different links can only occur
+within their common meeting area, which forms a parallelogram (see <a class="reference internal" href="#fig-crossingtrafficlanes"><span class="std std-numref">Fig. 3</span></a>). To determine
+the exposure, the traffic streams are decomposed into infinitesimal lanes.
+For link <span class="math notranslate nohighlight">\(i\)</span>, a lane of width <span class="math notranslate nohighlight">\(du\)</span> is located at a lateral
+offset <span class="math notranslate nohighlight">\(u\)</span> from the link centre line. Likewise, for link <span class="math notranslate nohighlight">\(j\)</span>,
+a lane of width <span class="math notranslate nohighlight">\(dv\)</span> is located at offset <span class="math notranslate nohighlight">\(v\)</span>.</p>
+<figure class="align-center" id="fig-crossingtrafficlanes">
+<img alt="crossing_traffic_lanes" src="../../../_images/crossing_traffic_lanes.svg" /><figcaption>
+<p><span class="caption-number">Fig. 3 </span><span class="caption-text">Visualization of the crossing traffic links.</span><a class="headerlink" href="#fig-crossingtrafficlanes" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The average traffic density in each lane is described by the lateral
+distribution functions <span class="math notranslate nohighlight">\(f_i(u)\)</span> and <span class="math notranslate nohighlight">\(f_j(v)\)</span>. For a traffic
+intensity <span class="math notranslate nohighlight">\(Q_i\)</span>, the expected number of ships of type <span class="math notranslate nohighlight">\(i\)</span>
+present per unit length in a lane at offset <span class="math notranslate nohighlight">\(u\)</span> equals</p>
+<div class="math notranslate nohighlight">
+\[\frac{Q_i f_i(u)}{u_i},\]</div>
+<p>where <span class="math notranslate nohighlight">\(u_i\)</span> is the average ship speed on link <span class="math notranslate nohighlight">\(i\)</span>.
+Similarly, the expected number of ships of type <span class="math notranslate nohighlight">\(j\)</span> present per
+unit length equals</p>
+<div class="math notranslate nohighlight">
+\[\frac{Q_j f_j(v)}{u_j}.\]</div>
+<p>Let <span class="math notranslate nohighlight">\(f_i^*(x,y)\)</span> and <span class="math notranslate nohighlight">\(f_j^*(x,y)\)</span> denote the corresponding
+density functions expressed in the global coordinate system. The exposure
+between ships of types <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(j\)</span> is then</p>
+<div class="math notranslate nohighlight">
+\[N_{ij} = \iint \frac{Q_i f_i^* (x,y)}{u_i} \frac{Q_j f_j^*(x,y)}{u_j} u_{ij} D_{ij}  \, dx \, dy,\]</div>
+<p>where <span class="math notranslate nohighlight">\(u_{ij}\)</span> is the relative encounter speed and <span class="math notranslate nohighlight">\(D_{ij}\)</span>
+is the effective collision width.</p>
+<p>Transforming from the global coordinates <span class="math notranslate nohighlight">\((x,y)\)</span> to the local link
+coordinates <span class="math notranslate nohighlight">\((u,v)\)</span> yields</p>
+<div class="math notranslate nohighlight">
+\[dx\,dy =   \frac{du\,dv}{\sin\theta},\]</div>
+<p>where <span class="math notranslate nohighlight">\(\theta\)</span> is the crossing angle between the two links.
+Substituting gives</p>
+<div class="math notranslate nohighlight">
+\[N_{ij} =   \frac{Q_i Q_j}{u_i u_j} u_{ij} D_{ij} \iint f_i(u)\,f_j(v)  \frac{\, du \, dv}{\sin\theta}.\]</div>
+<p>Since <span class="math notranslate nohighlight">\(f_i\)</span> and <span class="math notranslate nohighlight">\(f_j\)</span> are independent probability density
+functions,</p>
+<div class="math notranslate nohighlight">
+\[\int f_i(u)\,du = 1,
+\qquad
+\int f_j(v)\,dv = 1,\]</div>
+<p>it follows that</p>
+<div class="math notranslate nohighlight">
+\[N_{ij} = \frac{1}{\sin\theta}\frac{Q_i Q_j}{u_i u_j} u_{ij} D_{ij}.\]</div>
+<p>The crossing exposure corresponds to the combined
+frequency of both striking-vessel scenarios.</p>
+<p>The exposure for ship <span class="math notranslate nohighlight">\(i\)</span> striking ship <span class="math notranslate nohighlight">\(j\)</span>
+becomes</p>
+<div class="math notranslate nohighlight">
+\[N_{i\rightarrow j} =  P(i\rightarrow j) N_{ij}\]</div>
+<p>and similarly</p>
+<div class="math notranslate nohighlight">
+\[N_{j\rightarrow i}    =    P(j\rightarrow i) N_{ij}.\]</div>
+<p>The distinction between the two striking-vessel scenarios is important
+because the collision consequences generally depend on which vessel acts
+as the striking vessel and which vessel is struck.</p>
+<p>As <span class="math notranslate nohighlight">\(\theta\)</span> approaches <span class="math notranslate nohighlight">\(0\)</span> or <span class="math notranslate nohighlight">\(\pi\)</span>, the
+meeting area becomes increasingly elongated. Mathematically, the meeting area scales with
+<span class="math notranslate nohighlight">\(1/\sin(\theta)\)</span> and therefore becomes unbounded as
+<span class="math notranslate nohighlight">\(\theta\)</span> approaches <span class="math notranslate nohighlight">\(0\)</span> or <span class="math notranslate nohighlight">\(\pi\)</span>. In these situations, the
+assumption that the overlap of the traffic flows is a parallelogram is
+not valid anymore. Instead, the traffic streams behave more like parallel traffic flows,
+corresponding to the overtaking/head-on models.
+Consequently, the crossing model is only applied within a predefined
+range of crossing angles. In SAMSON, crossing exposure is evaluated for
+angles between <span class="math notranslate nohighlight">\(\frac{1}{18}\pi\)</span> and <span class="math notranslate nohighlight">\(\frac{17}{18}\pi\)</span>
+(Between <span class="math notranslate nohighlight">\(10^\circ\)</span> and <span class="math notranslate nohighlight">\(170^\circ\)</span>).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The crossing formulation is valid only for sufficiently large crossing angles.
+A unified formulation that converges continuously to the head-on and overtaking
+models has not yet been implemented in SAMSON.</p>
+</div>
+</section>
+</section>
+</section>
+<section id="cell-exposure-model">
+<span id="cell-exposure"></span><h2>Cell Exposure Model<a class="headerlink" href="#cell-exposure-model" title="Link to this heading">#</a></h2>
+<p>The cell model considers interactions of ships <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(j\)</span> modelled in the same cell <span class="math notranslate nohighlight">\(C\)</span>.
+Let <span class="math notranslate nohighlight">\(\theta\)</span> denote the angle between the directions of movement
+of ships <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(j\)</span>.</p>
+<p>Unlike the link-based models, a single exposure equation can be used for
+all interaction angles in a cell. The distinction between crossing,
+head-on and overtaking interactions only affects the relative velocity
+and effective collision width.</p>
+<section id="id4">
+<h3>Exposure<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<p>Let <span class="math notranslate nohighlight">\(\rho_i\)</span> and <span class="math notranslate nohighlight">\(\rho_j\)</span> denote the average traffic densities of the two ship types.
+Assuming uniform traffic densities within the cell, the exposure becomes</p>
+<div class="math notranslate nohighlight">
+\[N_{ij} =\iint \rho_i\rho_j u_{ij}D_{ij}dA = \rho_i\rho_j u_{ij}D_{ij}A.\]</div>
+<p>The attribution for striking and struck vessels is</p>
+<div class="math notranslate nohighlight">
+\[N_{i\rightarrow j}  =  P(i\rightarrow j)N_{ij}, \qquad    N_{j\rightarrow i} =  P(j\rightarrow i)N_{ij}.\]</div>
+<p>Unlike the link-link crossing model, no geometric correction factor
+depending on <span class="math notranslate nohighlight">\(\theta\)</span> appears in the exposure equation. The
+interaction area of the cell is independent of the encounter angle,
+whereas the interaction area of two crossing links depends on the
+crossing geometry.</p>
+<p>The above formulation assumes that the cell is embedded in a continuous
+traffic-density field. The boundaries of an individual cell do not
+represent physical barriers; encounters occurring close to a cell
+boundary may involve vessels located in neighbouring cells.</p>
+<p>When deriving exposure from a finite cell, a boundary correction term
+appears because part of the collision region may extend outside the
+cell. The exposure density</p>
+<div class="math notranslate nohighlight">
+\[\rho_i \rho_j u_{ij} D_{ij}\]</div>
+<p>should therefore be interpreted as a local property of the continuous
+traffic field rather than a property of an isolated cell.</p>
+</section>
+<section id="exposure-for-isotropic-heading-distributions">
+<h3>Exposure for isotropic heading distributions<a class="headerlink" href="#exposure-for-isotropic-heading-distributions" title="Link to this heading">#</a></h3>
+<p>The above formulation is valid for any encounter angle <span class="math notranslate nohighlight">\(\theta\)</span>. In some applications however,
+vessel headings within a cell may be approximately uniformly distributed over all directions.</p>
+<p>Assuming that vessel headings <span class="math notranslate nohighlight">\(\psi_i\)</span> and <span class="math notranslate nohighlight">\(\psi_j\)</span> are
+independent and uniformly distributed on <span class="math notranslate nohighlight">\([0,2\pi)\)</span>, the encounter
+angle</p>
+<div class="math notranslate nohighlight">
+\[\theta = \min\left(|\psi_i-\psi_j|, 2\pi-|\psi_i-\psi_j| \right).\]</div>
+<p>is uniformly distributed on <span class="math notranslate nohighlight">\([0,\pi)\)</span>. The exposure is then obtained by integrating over <span class="math notranslate nohighlight">\(\theta\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[N_{ij} = \rho_i\rho_j A \frac{1}{\pi} \int_0^\pi u_{ij}(\theta)D_{ij}(\theta)\, d\theta\]</div>
+</section>
+<section id="consistency-with-head-on-and-overtaking-exposure">
+<h3>Consistency with head-on and overtaking exposure<a class="headerlink" href="#consistency-with-head-on-and-overtaking-exposure" title="Link to this heading">#</a></h3>
+<p>The exposure model for cell interaction has a simpler geometric formulation than for links
+as cells do not have the complexity of normal lateral distributions.
+It can be shown that the general cell-exposure
+formulation reduces exactly to the classical head-on and overtaking
+exposure models.</p>
+<p>Consider a rectangular cell with length <span class="math notranslate nohighlight">\(L\)</span> and width <span class="math notranslate nohighlight">\(w\)</span>, such that the cell
+area is</p>
+<div class="math notranslate nohighlight">
+\[A=wL\]</div>
+<p>Suppose that ships <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(j\)</span> travel in opposite directions along the length of the cell.</p>
+<p>The relation between density, speed and passage frequency is</p>
+<div class="math notranslate nohighlight">
+\[Q = \rho u w\]</div>
+<p>The lateral positions of the two ships <span class="math notranslate nohighlight">\(f_i\)</span> and <span class="math notranslate nohighlight">\(f_j\)</span> are assumed to be uniformly distributed
+over the width of the cell (<span class="math notranslate nohighlight">\(f_i,f_j \sim U(0,w)\)</span>).
+The overlap probability is defined as the probability
+that the lateral separation distance between <span class="math notranslate nohighlight">\(f_i\)</span> and <span class="math notranslate nohighlight">\(f_j\)</span> is smaller than <span class="math notranslate nohighlight">\(b_{ij}\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[P_{ij} = P(|f_i-f_j|&lt;b_{ij})\]</div>
+<p>Because <span class="math notranslate nohighlight">\(f_i\)</span> and <span class="math notranslate nohighlight">\(f_j\)</span> are independent and uniformly distributed on <span class="math notranslate nohighlight">\([0,w]\)</span>,
+their joint density is uniform on the square <span class="math notranslate nohighlight">\([0,w]^2\)</span>. The overlap probability is therefore
+equal to the fraction of the square satisfying <span class="math notranslate nohighlight">\(|f_i-f_j|&lt;b_{ij}\)</span>, shown as the blue region
+in <a class="reference internal" href="#fig-overlapprobabilitycell"><span class="std std-numref">Fig. 4</span></a>.</p>
+<figure class="align-center" id="fig-overlapprobabilitycell">
+<img alt="overlap_probability_cell" src="../../../_images/overlap_probability_cell.svg" /><figcaption>
+<p><span class="caption-number">Fig. 4 </span><span class="caption-text">Visualization of the joint distribution of <span class="math notranslate nohighlight">\(f_i\)</span> and <span class="math notranslate nohighlight">\(f_j\)</span>. In blue shaded region the two ships overlap.</span><a class="headerlink" href="#fig-overlapprobabilitycell" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Therefore</p>
+<div class="math notranslate nohighlight">
+\[P_{ij} = 1 - \frac{(w-b_{ij})^2}{w^2} =  \frac{b_i + b_j}{w} - \frac{(b_i+b_j)^2}{4w^2}\]</div>
+<p>The quadratic correction term <span class="math notranslate nohighlight">\(\frac{(b_i+b_j)^2}{4w^2}\)</span> results from treating the rectangular cell
+as an isolated region. In a continuous traffic-density field, encounters near the cell boundary may
+also involve vessels outside the cell. When these interactions are accounted for consistently, the
+local exposure formulation approaches the continuous-density result. Under these assumptions,
+the overlap probability can be written as</p>
+<div class="math notranslate nohighlight">
+\[P_{ij} = \frac{b_i + b_j}{w}.\]</div>
+<p>Using this overlap probability and substituting <span class="math notranslate nohighlight">\(Q_i=\rho_i u_i w\)</span> and
+<span class="math notranslate nohighlight">\(Q_j=\rho_j u_j w\)</span> into the head-on exposure formula derived for links gives:</p>
+<div class="math notranslate nohighlight">
+\[N_{ij} = L \frac{b_i + b_j}{w} \frac{Q_iQ_j}{u_i u_j} u_{ij} = \rho_i \rho_j \frac{b_i + b_j}{w} L w w u_{ij} = \rho_i \rho_j u_{ij} D_{ij} A.\]</div>
+<p>The above derivation was performed for a rectangular cell with a well-defined
+width <span class="math notranslate nohighlight">\(w\)</span>. The resulting expression no longer depends on the width of the rectangular cell.
+This indicates that the exposure formulation depends primarily on the local traffic densities and
+area rather than the particular discretization geometry. Consequently, the same formulation can be
+adopted for cells of arbitrary shape.</p>
+<p>This demonstrates that the general cell-exposure formulation is consistent with the classical head-on
+exposure model under the assumptions described above. The same argument
+applies to overtaking encounters.</p>
+<p>Consequently, the cell model provides a single exposure formulation for
+crossing, head-on, and overtaking interactions. The interaction type
+only affects the relative velocity <span class="math notranslate nohighlight">\(u_{ij}\)</span> and effective collision
+width <span class="math notranslate nohighlight">\(D_{ij}\)</span>, while the exposure formulation itself remains
+unchanged.</p>
+</section>
+</section>
+<section id="link-cell-exposure-model">
+<span id="linkcell-exposure"></span><h2>Link-Cell Exposure Model<a class="headerlink" href="#link-cell-exposure-model" title="Link to this heading">#</a></h2>
+<p>The link-cell model considers interactions between ships sailing on a
+link and ships sailing in a cell.
+Rather than introducing a separate exposure model, the link-cell model
+is reformulated as a cell-cell interaction problem. To
+achieve this, the link traffic is converted into an approximately equivalent cell
+representation.
+This cell representation is obtained by discretizing the link into parallel thin strips,
+approximating the continuous lateral traffic distribution by a piecewise constant distribution.
+If the original link had a frequency <span class="math notranslate nohighlight">\(Q\)</span>, the lateral position distribution can be
+used to calculate the frequency on each strip. Each strip has a width <span class="math notranslate nohighlight">\(w\)</span> and a probability <span class="math notranslate nohighlight">\(p\)</span>.
+The strip therefore carries a traffic frequency <span class="math notranslate nohighlight">\(pQ\)</span>.
+When the speed of the ship on the link is <span class="math notranslate nohighlight">\(u\)</span>, the corresponding density of the strip is</p>
+<div class="math notranslate nohighlight">
+\[\rho_i = p\frac{Q}{uw}\]</div>
+<p>With this cell representation, the
+general cell exposure model can be applied on the intersection of strips and cells.
+The procedure is illustrated in <a class="reference internal" href="#fig-linkcellintersection"><span class="std std-numref">Fig. 5</span></a>.</p>
+<figure class="align-center" id="fig-linkcellintersection">
+<img alt="link_cell_intersection" src="../../../_images/link_cell_intersection.svg" /><figcaption>
+<p><span class="caption-number">Fig. 5 </span><span class="caption-text">Link-cell interaction represented as an equivalent cell-cell
+interaction</span><a class="headerlink" href="#fig-linkcellintersection" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="geometric-derivation-of-the-collision-width">
+<span id="detailed-collision-width"></span><h2>Geometric derivation of the collision width<a class="headerlink" href="#geometric-derivation-of-the-collision-width" title="Link to this heading">#</a></h2>
+<p>The effective collision width is obtained by projecting the lengths
+and beams of both vessels onto a direction perpendicular to their
+relative velocity (see e.g. <a class="reference internal" href="#fig-strikingstruckcase1"><span class="std std-numref">Fig. 6</span></a>).</p>
+<p>Let <span class="math notranslate nohighlight">\(L_i^*\)</span> and <span class="math notranslate nohighlight">\(L_j^*\)</span> denote the projected lengths of
+vessels <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(j\)</span>, respectively, and let
+<span class="math notranslate nohighlight">\(B_i^*\)</span> and <span class="math notranslate nohighlight">\(B_j^*\)</span> denote their projected beams.</p>
+<p>Using the angles <span class="math notranslate nohighlight">\(\alpha\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span> defined by the
+relative-velocity triangle, these contributions are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}L_i^* &amp;= l_i\sin\beta,\\
+L_j^* &amp;= l_j\sin\alpha,\\
+B_i^* &amp;= b_i\cos\beta,\\
+B_j^* &amp;= b_j\cos\alpha.\end{split}\]</div>
+<p>For a non-degenerate relative velocity triangle, the law of sines gives</p>
+<div class="math notranslate nohighlight">
+\[\frac{u_j}{\sin\beta}
+= \frac{u_i}{\sin\alpha}
+= \frac{u_{ij}}{\sin\theta}.\]</div>
+<p>Using this relation and
+<span class="math notranslate nohighlight">\(\cos \sin ^{-1} x=\sqrt{1-\sin^2x}\)</span>, the projected contributions
+can be expressed as</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}L_i^* &amp;= l_i\frac{u_j\sin\theta}{u_{ij}},\\
+L_j^* &amp;= l_j\frac{u_i\sin\theta}{u_{ij}},\\
+B_i^* &amp;= b_i\sqrt{1-\left(
+    \frac{u_j\sin\theta}{u_{ij}}\right)^2},\\
+B_j^* &amp;= b_j\sqrt{1-\left(
+    \frac{u_i\sin\theta}{u_{ij}}\right)^2}.\end{split}\]</div>
+<p>The total effective collision width is therefore</p>
+<div class="math notranslate nohighlight">
+\[D_{ij}=L_i^*+L_j^*+B_i^*+B_j^*.\]</div>
+<section id="relation-to-the-five-part-geometric-decomposition">
+<h3>Relation to the five-part geometric decomposition<a class="headerlink" href="#relation-to-the-five-part-geometric-decomposition" title="Link to this heading">#</a></h3>
+<p>The effective collision width can also be divided into five
+contributions, as illustrated in the figures below.
+This decomposition is useful for identifying which parts of the
+collision width correspond to the different striking-vessel
+scenarios.
+The five contributions are related to the projected vessel
+dimensions by</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}D_1 &amp;= \frac{1}{2}L_j^*,\\
+D_2 &amp;= \frac{1}{2}(B_i^*+B_j^*),\\
+D_3 &amp;= L_i^*,\\
+D_4 &amp;= \frac{1}{2}(B_i^*+B_j^*),\\
+D_5 &amp;= \frac{1}{2}L_j^*.\end{split}\]</div>
+</section>
+</section>
+<section id="striking-vessel-contributions">
+<span id="striking-vessel-details"></span><h2>Striking-Vessel contributions<a class="headerlink" href="#striking-vessel-contributions" title="Link to this heading">#</a></h2>
+<p>The decomposition of the effective collision width into
+<span class="math notranslate nohighlight">\(D_{i\to j}\)</span> and <span class="math notranslate nohighlight">\(D_{j\to i}\)</span> depends on the
+relative motion of the vessels.</p>
+<p>In SAMSON, the attribution is based on which vessel’s beam first
+comes into contact with the other vessel.</p>
+<p>The cases are illustrated below, together with the corresponding
+attribution formulas.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Recall that <span class="math notranslate nohighlight">\(D_{i \to j}\)</span> is defined as the part of the effective collision width
+where the beam of ship <span class="math notranslate nohighlight">\(i\)</span> comes into contact with ship <span class="math notranslate nohighlight">\(j\)</span>.</p>
+</div>
+<section id="case-1-ship-j-overtakes-ship-i">
+<h3>Case 1: Ship <span class="math notranslate nohighlight">\(j\)</span> overtakes ship <span class="math notranslate nohighlight">\(i\)</span><a class="headerlink" href="#case-1-ship-j-overtakes-ship-i" title="Link to this heading">#</a></h3>
+<p>Ship <span class="math notranslate nohighlight">\(j\)</span> overtakes ship <span class="math notranslate nohighlight">\(i\)</span> when</p>
+<div class="math notranslate nohighlight">
+\[u_j\cos\theta &gt; u_i.\]</div>
+<p>In this situation, all projected beam contributions are assigned
+to ship <span class="math notranslate nohighlight">\(j\)</span> striking ship <span class="math notranslate nohighlight">\(i\)</span>.</p>
+<figure class="align-center" id="fig-strikingstruckcase1">
+<img alt="../../../_images/striking_struck_case1.svg" src="../../../_images/striking_struck_case1.svg" /><figcaption>
+<p><span class="caption-number">Fig. 6 </span><span class="caption-text">Geometric decomposition of the effective collision width when ship <span class="math notranslate nohighlight">\(j\)</span> overtakes ship <span class="math notranslate nohighlight">\(i\)</span>.</span><a class="headerlink" href="#fig-strikingstruckcase1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The striking-vessel contributions can be deduced from <a class="reference internal" href="#fig-strikingstruckcase1"><span class="std std-numref">Fig. 6</span></a>, resulting in</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}D_{i\to j} &amp;= L_j^*,\\
+D_{j\to i} &amp;= L_i^* + B_i^* + B_j^*.\end{split}\]</div>
+</section>
+<section id="case-2-near-parallel-encounter-without-overtaking">
+<h3>Case 2: Near-parallel encounter without overtaking<a class="headerlink" href="#case-2-near-parallel-encounter-without-overtaking" title="Link to this heading">#</a></h3>
+<p>When the encounter angle is smaller than <span class="math notranslate nohighlight">\(\pi/2\)</span>, but
+neither vessel overtakes the other, the striking-vessel contributions are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}D_{i\to j} &amp;= L_j^* + B_i^*,\\
+D_{j\to i} &amp;= L_i^* + B_j^*.\end{split}\]</div>
+<p>In <a class="reference internal" href="#fig-strikingstruckcase2"><span class="std std-numref">Fig. 7</span></a>, the collision width decomposition for this case is shown.
+The above formula can be justified by the following observation. Suppose that ship <span class="math notranslate nohighlight">\(j\)</span> has
+zero breadth. Under this assumption, it can be observed that the total length of <span class="math notranslate nohighlight">\(D_{i \to j}\)</span>
+remains unchanged. This implies that <span class="math notranslate nohighlight">\(D_{i \to j}\)</span> does not depend on the breadth of ship <span class="math notranslate nohighlight">\(j\)</span>.</p>
+<figure class="align-center" id="fig-strikingstruckcase2">
+<img alt="../../../_images/striking_struck_case2.svg" src="../../../_images/striking_struck_case2.svg" /><figcaption>
+<p><span class="caption-number">Fig. 7 </span><span class="caption-text">Geometric decomposition of the effective collision width for a near-parallel encounter
+without overtaking.</span><a class="headerlink" href="#fig-strikingstruckcase2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="case-3-ship-i-overtakes-ship-j">
+<h3>Case 3: Ship <span class="math notranslate nohighlight">\(i\)</span> overtakes ship <span class="math notranslate nohighlight">\(j\)</span><a class="headerlink" href="#case-3-ship-i-overtakes-ship-j" title="Link to this heading">#</a></h3>
+<p>Ship <span class="math notranslate nohighlight">\(i\)</span> overtakes ship <span class="math notranslate nohighlight">\(j\)</span> when</p>
+<div class="math notranslate nohighlight">
+\[u_i\cos\theta &gt; u_j.\]</div>
+<p>In this situation, all projected beam contributions are assigned
+to ship <span class="math notranslate nohighlight">\(i\)</span> striking ship <span class="math notranslate nohighlight">\(j\)</span>. This case is the opposite of case 1,
+where ship <span class="math notranslate nohighlight">\(j\)</span> overtakes ship <span class="math notranslate nohighlight">\(i\)</span>, which explains the striking-vessel contributions</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}D_{i\to j} &amp;= L_j^* + B_i^* + B_j^*,\\
+D_{j\to i} &amp;= L_i^*.\end{split}\]</div>
+<p>However, the formulas can also be inferred from <a class="reference internal" href="#fig-strikingstruckcase3"><span class="std std-numref">Fig. 8</span></a>. Specifically,
+it can be observed that <span class="math notranslate nohighlight">\(D_{j\to i}\)</span> does not change when the breadth of ships <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(j\)</span>
+are set to zero.</p>
+<figure class="align-center" id="fig-strikingstruckcase3">
+<img alt="../../../_images/striking_struck_case3.svg" src="../../../_images/striking_struck_case3.svg" /><figcaption>
+<p><span class="caption-number">Fig. 8 </span><span class="caption-text">Geometric decomposition of the effective collision width when ship <span class="math notranslate nohighlight">\(i\)</span> overtakes ship <span class="math notranslate nohighlight">\(j\)</span>.</span><a class="headerlink" href="#fig-strikingstruckcase3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="case-4-opposing-encounter">
+<h3>Case 4: Opposing encounter<a class="headerlink" href="#case-4-opposing-encounter" title="Link to this heading">#</a></h3>
+<p>For encounter angles between <span class="math notranslate nohighlight">\(\pi/2\)</span> and <span class="math notranslate nohighlight">\(\pi\)</span>, the beams of ships <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(j\)</span>
+come into contact with each other. In this case, the geometric definition of striking-vessel does
+not uniquely define which vessel was struck.
+Therefore, the projected beam contribution <span class="math notranslate nohighlight">\(D_{i \leftrightarrow j}\)</span>
+is divided equally between the two striking-vessel scenarios.</p>
+<figure class="align-center" id="fig-strikingstruckcase4">
+<img alt="../../../_images/striking_struck_case4.svg" src="../../../_images/striking_struck_case4.svg" /><figcaption>
+<p><span class="caption-number">Fig. 9 </span><span class="caption-text">Geometric decomposition of the effective collision width for an opposing encounter.
+In this case, the collision width is divided into three parts,
+<span class="math notranslate nohighlight">\(\bar D_{i\to j}\)</span>, <span class="math notranslate nohighlight">\(\bar D_{j\to i}\)</span> and <span class="math notranslate nohighlight">\(D_{i \leftrightarrow j}\)</span>.</span><a class="headerlink" href="#fig-strikingstruckcase4" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The striking-vessel contributions are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}D_{i\to j} &amp;= L_j^* + \frac{1}{2} \left( B_i^* +B_j^* \right),\\
+D_{j\to i} &amp;= L_i^* + \frac{1}{2} \left( B_i^* +B_j^* \right).\end{split}\]</div>
+</section>
+<section id="summary">
+<h3>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h3>
+<p>The attribution of this width depends on the relative motion of
+the vessels. The four cases are summarized in
+<a class="reference internal" href="#tab-striking-vessel-attribution"><span class="std std-numref">Table 5</span></a>.</p>
+<div class="pst-scrollable-table-container"><span id="tab-striking-vessel-attribution"></span><table class="table" id="id8">
+<caption><span class="caption-number">Table 5 </span><span class="caption-text">Striking-vessel attribution for the four encounter cases.</span><a class="headerlink" href="#id8" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 38%" />
+<col style="width: 38%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Encounter case</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(D_{i\to j}\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(D_{j\to i}\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(u_j\cos\theta &gt;u_i\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(L_j^*\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(L_i^*+B_i^*+B_j^*\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(u_i\cos\theta &gt;u_j\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(L_j^*+B_i^*+B_j^*\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(L_i^*\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\theta \in [0,\frac{1}{2}\pi)\)</span>, neither vessel overtakes</p></td>
+<td><p><span class="math notranslate nohighlight">\(L_j^*+B_i^*\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(L_i^*+B_j^*\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\theta \in [\frac{1}{2}\pi,\pi]\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(L_j^*+\frac{1}{2}(B_i^*+B_j^*)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(L_i^*+\frac{1}{2}(B_i^*+B_j^*)\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In the third case, neither vessel overtakes the other, meaning that
+<span class="math notranslate nohighlight">\(u_i\cos\theta\leq u_j\)</span> and <span class="math notranslate nohighlight">\(u_j\cos\theta\leq u_i\)</span>.</p>
+</section>
+<section id="continuity-of-the-attribution">
+<h3>Continuity of the attribution<a class="headerlink" href="#continuity-of-the-attribution" title="Link to this heading">#</a></h3>
+<p>The striking-vessel attribution is continuous at the transitions
+between overtaking and near-parallel encounters.</p>
+<p>At the boundary <span class="math notranslate nohighlight">\(u_i\cos\theta=u_j\)</span>, the projected beam
+contribution <span class="math notranslate nohighlight">\(B_j^*\)</span> becomes zero. Similarly, at
+<span class="math notranslate nohighlight">\(u_j\cos\theta=u_i\)</span>, the projected beam contribution
+<span class="math notranslate nohighlight">\(B_i^*\)</span> becomes zero. Consequently, the attribution formulas
+agree at both overtaking boundaries.</p>
+<p>However, at <span class="math notranslate nohighlight">\(\theta=\pi/2\)</span>, the attribution changes from
+assigning each vessel its own projected beam contribution to
+dividing the combined beam contribution equally between the two
+striking-vessel scenarios.</p>
+<p>This introduces a discontinuity in <span class="math notranslate nohighlight">\(D_{i\to j}\)</span> of</p>
+<div class="math notranslate nohighlight">
+\[\Delta D_{i\to j}
+= \frac{1}{2}(B_j^*-B_i^*),\]</div>
+<p>with an equal and opposite discontinuity in <span class="math notranslate nohighlight">\(D_{j\to i}\)</span>.
+The discontinuity vanishes when the projected beam contributions
+are equal.</p>
+<p>The total effective collision width <span class="math notranslate nohighlight">\(D_{ij}\)</span> remains
+continuous, as the discontinuities in the two attributed
+contributions cancel.</p>
+</section>
+<section id="relation-to-existing-attribution-methods">
+<h3>Relation to existing attribution methods<a class="headerlink" href="#relation-to-existing-attribution-methods" title="Link to this heading">#</a></h3>
+<p>For opposing encounters, SAMSON divides the projected beam contributions equally between the two striking-vessel
+scenarios. This is consistent with the attribution approach described in <span id="id5">[<a class="reference internal" href="../references.html#id19" title="Peter Friis-Hansen. Basic modelling principles for prediction of collision and grounding frequencies. Technical Report Rev. 4, 2008.03.09, Technical University of Denmark, 3 2008.">FH08</a>]</span>.</p>
+<p>For near-parallel and overtaking encounters, SAMSON instead determines the allocation from
+the relative motion of the vessels and the corresponding geometric contributions.
+This allows the same attribution framework to be applied across different encounter
+types, without changing the formulation of the total effective collision width.</p>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nomenclature">Nomenclature</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fundamentals">Fundamentals</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#effective-collision-width">Effective collision width</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#striking-vessel-attribution">Striking-vessel attribution</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ship-ship-models-in-samson">Ship-ship models in SAMSON</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#link-based-exposure-models">Link-Based Exposure Models</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#overtaking-exposure-model">Overtaking Exposure Model</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#encounter-frequency">Encounter frequency</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#overlap-probability">Overlap probability</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exposure">Exposure</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#head-on-exposure-model">Head-on Exposure Model</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#crossing-exposure-model">Crossing Exposure Model</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Exposure</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cell-exposure-model">Cell Exposure Model</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Exposure</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exposure-for-isotropic-heading-distributions">Exposure for isotropic heading distributions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#consistency-with-head-on-and-overtaking-exposure">Consistency with head-on and overtaking exposure</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#link-cell-exposure-model">Link-Cell Exposure Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#geometric-derivation-of-the-collision-width">Geometric derivation of the collision width</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#relation-to-the-five-part-geometric-decomposition">Relation to the five-part geometric decomposition</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#striking-vessel-contributions">Striking-Vessel contributions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#case-1-ship-j-overtakes-ship-i">Case 1: Ship <span class="math notranslate nohighlight">\(j\)</span> overtakes ship <span class="math notranslate nohighlight">\(i\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#case-2-near-parallel-encounter-without-overtaking">Case 2: Near-parallel encounter without overtaking</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#case-3-ship-i-overtakes-ship-j">Case 3: Ship <span class="math notranslate nohighlight">\(i\)</span> overtakes ship <span class="math notranslate nohighlight">\(j\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#case-4-opposing-encounter">Case 4: Opposing encounter</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#continuity-of-the-attribution">Continuity of the attribution</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#relation-to-existing-attribution-methods">Relation to existing attribution methods</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

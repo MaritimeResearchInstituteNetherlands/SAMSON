@@ -1,0 +1,771 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Measures &#8212; SAMSON Documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b76e3c8a" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=79ddbcb4" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=ac9b3136"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'source/theory/theory_measures';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://srcdoc.marin.nl/SAMSON/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2026.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Model parameters" href="theory_model_parameters.html" />
+    <link rel="prev" title="Causation Factors" href="causation_factors.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.0" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="SAMSON Documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="SAMSON Documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../verification/index.html">
+    Verification
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guidance/index.html">
+    Guidance
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../about/index.html">
+    About SAMSON
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../verification/index.html">
+    Verification
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guidance/index.html">
+    Guidance
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../about/index.html">
+    About SAMSON
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="theory_conventions.html">Conventions</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="core_concepts/index.html">Core concepts</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="core_concepts/theory_area.html">Area</a></li>
+<li class="toctree-l2"><a class="reference internal" href="core_concepts/theory_ships.html">Ships</a></li>
+<li class="toctree-l2"><a class="reference internal" href="core_concepts/theory_traffic.html">Traffic description</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="exposure_models/index.html">Exposure Models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="exposure_models/shipship.html">Ship-Ship</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exposure_models/shipobject.html">Ship-Object</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="causation_factors.html">Causation Factors</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Measures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theory_model_parameters.html">Model parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Theory</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Measures</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="measures">
+<span id="theory-measures"></span><h1>Measures<a class="headerlink" href="#measures" title="Link to this heading">#</a></h1>
+<p>By combining the exposures and the associated causation factors, the number of ship-ship, drift and ram events can be calculated.
+Measures can be applied to reduce the number of predicted accidents. Measures are divided into ship-ship measures and ship-object
+measures.</p>
+<p>All probabilities in this chapter represent failure probabilities,
+unless stated otherwise.</p>
+<p>Measures are applied to each individual exposure contribution <span class="math notranslate nohighlight">\(N_k\)</span> (see <a class="reference internal" href="exposure_models/shipobject.html#theory-traffic-object-general"><span class="std std-ref">Traffic-Object Interactions</span></a>).
+If <span class="math notranslate nohighlight">\(C_f\)</span> is the causation factor and if the product of all active measure failure probabilities is <span class="math notranslate nohighlight">\(P\)</span>,
+then the contribution of <span class="math notranslate nohighlight">\(N_k\)</span> to the total collision frequency is <span class="math notranslate nohighlight">\(P\,C_f\,N_k\)</span>.</p>
+<section id="ship-ship-measures">
+<h2>Ship-Ship Measures<a class="headerlink" href="#ship-ship-measures" title="Link to this heading">#</a></h2>
+<p>Presently, no ship-ship measures are implemented in SAMSON.</p>
+</section>
+<section id="ship-object-measures">
+<h2>Ship-Object Measures<a class="headerlink" href="#ship-object-measures" title="Link to this heading">#</a></h2>
+<section id="drift">
+<h3>Drift<a class="headerlink" href="#drift" title="Link to this heading">#</a></h3>
+<p>Measures can be taken to prevent a collision between ship and object during a drift event. These measures reduce the probability
+of a collision. The following drift measures exist within SAMSON:</p>
+<ol class="arabic simple">
+<li><p>Engine repair measure</p></li>
+<li><p>Deploy an anchor</p></li>
+<li><p>Deploy an ERTV</p></li>
+<li><p>Minimum passing distance</p></li>
+</ol>
+<section id="engine-repair-function">
+<span id="measure-engine-repair"></span><h4>Engine repair function<a class="headerlink" href="#engine-repair-function" title="Link to this heading">#</a></h4>
+<p>A drift event starts due to an engine failure. Depending on several factors, the time needed to repair the engine differs.
+The probability that the engine is not repaired after <span class="math notranslate nohighlight">\(t\)</span> seconds is described by the engine repair function:</p>
+<div class="math notranslate nohighlight">
+\[
+P_{en}(t) = \begin{cases}
+              \begin{split}
+                                           1 &amp;\text{, for } t&lt;900s \\
+                \frac{3600}{1.5(t-900)+3600} &amp;\text{, for } t\geq 900s
+              \end{split}
+            \end{cases}
+\]</div><p>This formula is presented in <span id="id1">[<a class="reference internal" href="references.html#id14" title="C. van der Tak. Analysis of the reported drifters in 2002-2003. collected by the netherlands coastguard from 2002-2003. Technical Report Memo, Dutch Coastguard, Den Helder, 4 2004.">vdT04</a>]</span> and is based on data from the Dutch Coastguard
+about drifting ships in the Dutch part of the North Sea.</p>
+<p>The engine-repair probability depends on the time available before the
+drifting vessel reaches the threatened object. The time-to-collision <span class="math notranslate nohighlight">\(t\)</span> is obtained from the drift distance and the
+effective drift velocity.
+The drift velocity depends on the ship’s characteristics and environmental factors such as wind, waves, and (tidal) currents.
+The derivation of the general drift velocity is detailed in <a class="reference internal" href="exposure_models/shipobject.html#ship-object-drift-velocity"><span class="std std-ref">Wind and Wave Drift</span></a>.
+If tidal currents are modelled, the effective drift velocity becomes
+time dependent due to the varying tidal contribution.</p>
+<p>The effective drift velocity per timestep can be used to determine the available repair time
+and therefore directly influences the engine-repair probability.</p>
+</section>
+<section id="anchor-deployment">
+<span id="measure-anchoring"></span><h4>Anchor deployment<a class="headerlink" href="#anchor-deployment" title="Link to this heading">#</a></h4>
+<p>An anchor can be deployed to prevent the ship from drifting in the event of engine failure.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id3">
+<caption><span class="caption-number">Table 6 </span><span class="caption-text">Probability of anchor failure by Beaufort scale</span><a class="headerlink" href="#id3" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Beaufort Class</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(P_{an}\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>0.010</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>0.010</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>0.010</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p>0.010</p></td>
+</tr>
+<tr class="row-even"><td><p>4</p></td>
+<td><p>0.035</p></td>
+</tr>
+<tr class="row-odd"><td><p>5</p></td>
+<td><p>0.070</p></td>
+</tr>
+<tr class="row-even"><td><p>6</p></td>
+<td><p>0.126</p></td>
+</tr>
+<tr class="row-odd"><td><p>7</p></td>
+<td><p>0.210</p></td>
+</tr>
+<tr class="row-even"><td><p>8</p></td>
+<td><p>0.350</p></td>
+</tr>
+<tr class="row-odd"><td><p>9</p></td>
+<td><p>0.490</p></td>
+</tr>
+<tr class="row-even"><td><p>10</p></td>
+<td><p>0.630</p></td>
+</tr>
+<tr class="row-odd"><td><p>11</p></td>
+<td><p>0.700</p></td>
+</tr>
+<tr class="row-even"><td><p>12</p></td>
+<td><p>1.000</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="emergency-response-towing-vessel">
+<span id="measure-ertv"></span><h4>Emergency Response Towing Vessel<a class="headerlink" href="#emergency-response-towing-vessel" title="Link to this heading">#</a></h4>
+<p>An Emergency Response Towing Vessel (ERTV) can be deployed to assist a drifting ship
+and thereby reduce the probability of a drift collision
+The model implemented in SAMSON is based on the concepts outlined in <span id="id2">[<a class="reference internal" href="references.html#id16" title="Y. Koldenhof. Effectiviteit ertv binnen samson. Technical Report 77001.602-5-MO-rev.1.0, MARIN, 2 2025.">Kol25</a>]</span>.</p>
+<p>Multiple ERTVs can be modelled within a study area. Each ERTV is characterized by the following attributes:</p>
+<ul class="simple">
+<li><p>The dispatch time: the time between the start of the drift incident and the departure of the ERTV (<span class="math notranslate nohighlight">\(T_0\)</span>)</p></li>
+<li><p>The location of the ERTV</p></li>
+<li><p>The calm-water speed of the ERTV (<span class="math notranslate nohighlight">\(v_0\)</span>)</p></li>
+<li><p>The Beaufort wind-force range in which the ERTV is operational</p></li>
+</ul>
+<section id="model-description">
+<h5>Model description<a class="headerlink" href="#model-description" title="Link to this heading">#</a></h5>
+<p>Consider a vessel that starts drifting towards an object <span class="math notranslate nohighlight">\(O\)</span> under a wind force of <span class="math notranslate nohighlight">\(B\)</span> Beaufort. Let <span class="math notranslate nohighlight">\(T_{drift}\)</span> denote the time required for the vessel to drift from its current position to object <span class="math notranslate nohighlight">\(O\)</span>.</p>
+<p>The ERTV is assumed to prevent the drift collision by establishing a towing connection before the drifting vessel reaches object <span class="math notranslate nohighlight">\(O\)</span>.</p>
+<p>For each potential drift collision, the model selects the available ERTV with the shortest distance to the threatened object <span class="math notranslate nohighlight">\(O\)</span>. Let <span class="math notranslate nohighlight">\(D_{ertv}\)</span> denote the distance between the selected ERTV and object <span class="math notranslate nohighlight">\(O\)</span>.</p>
+<p>The operational transit speed of the ERTV is assumed to decrease with increasing wind force. The speed at Beaufort scale <span class="math notranslate nohighlight">\(B\)</span> is approximated by</p>
+<div class="math notranslate nohighlight">
+\[v(B)=v_0\,f_{red}(B)\]</div>
+<p>where <span class="math notranslate nohighlight">\(v_0\)</span> is the calm-water speed of the ERTV and <span class="math notranslate nohighlight">\(f_{red}(B)\)</span> is a wind-dependent speed reduction factor.</p>
+<p>The reduction factor is defined as</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}f_{red}(B)=
+\begin{cases}
+1, &amp; B &lt; 5, \\
+1 - 0.01171875(B-4)^2, &amp;  5 \leq B \leq 12.
+\end{cases}\end{split}\]</div>
+<p>The resulting values are shown below.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id4">
+<caption><span class="caption-number">Table 7 </span><span class="caption-text">Wind reduction factor by Beaufort scale</span><a class="headerlink" href="#id4" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Beaufort scale</p></th>
+<th class="head"><p>Speed reduction factor (<span class="math notranslate nohighlight">\(f_{red}\)</span>)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0–4</p></td>
+<td><p>1.00</p></td>
+</tr>
+<tr class="row-odd"><td><p>5</p></td>
+<td><p>0.99</p></td>
+</tr>
+<tr class="row-even"><td><p>6</p></td>
+<td><p>0.95</p></td>
+</tr>
+<tr class="row-odd"><td><p>7</p></td>
+<td><p>0.89</p></td>
+</tr>
+<tr class="row-even"><td><p>8</p></td>
+<td><p>0.81</p></td>
+</tr>
+<tr class="row-odd"><td><p>9</p></td>
+<td><p>0.71</p></td>
+</tr>
+<tr class="row-even"><td><p>10</p></td>
+<td><p>0.58</p></td>
+</tr>
+<tr class="row-odd"><td><p>11</p></td>
+<td><p>0.43</p></td>
+</tr>
+<tr class="row-even"><td><p>12</p></td>
+<td><p>0.25</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Assuming that the ERTV can travel directly to object <span class="math notranslate nohighlight">\(O\)</span>, the response time of the selected ERTV is given by</p>
+<div class="math notranslate nohighlight">
+\[T_{ertv}
+=
+T_0 +
+\frac{D_{ertv}}
+     {v_0\,f_{red}(B)}\]</div>
+<p>where the first term represents the dispatch delay and the second term represents the travel time to the threatened object.</p>
+</section>
+<section id="probability-of-successful-intervention">
+<h5>Probability of successful intervention<a class="headerlink" href="#probability-of-successful-intervention" title="Link to this heading">#</a></h5>
+<p>The probability that the ERTV successfully prevents the drift collision is computed as</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}P_{ERTV}
+=
+\begin{cases}
+P_{conn}(B), &amp; T_{ertv} &lt; T_{drift}, \\
+0, &amp; T_{ertv} \geq T_{drift}.
+\end{cases}\end{split}\]</div>
+<p>The connection probability <span class="math notranslate nohighlight">\(P_{conn}(B)\)</span> represents the probability that the ERTV
+successfully establishes a towing connection under wind force <span class="math notranslate nohighlight">\(B\)</span>. These probabilities
+can be based on expert judgement or historical data.</p>
+</section>
+<section id="model-assumptions">
+<h5>Model assumptions<a class="headerlink" href="#model-assumptions" title="Link to this heading">#</a></h5>
+<p>The current implementation relies on the following simplifying assumptions:</p>
+<ul class="simple">
+<li><p>The ERTV travels in a straight line to the threatened object.</p></li>
+<li><p>The ERTV departs immediately after the dispatch time <span class="math notranslate nohighlight">\(T_0\)</span>.</p></li>
+<li><p>Weather conditions remain constant during the intervention.</p></li>
+<li><p>Only a single ERTV is deployed for a given drift incident.</p></li>
+<li><p>A successful intervention requires the ERTV to arrive before the drifting vessel reaches object <span class="math notranslate nohighlight">\(O\)</span>.</p></li>
+<li><p>The distance to the threatened object is used as a proxy for the intervention distance. The model does not explicitly simulate interception of the drifting vessel.</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="ram">
+<h3>Ram<a class="headerlink" href="#ram" title="Link to this heading">#</a></h3>
+<section id="avoidance-function">
+<span id="measure-avoidance"></span><h4>Avoidance function<a class="headerlink" href="#avoidance-function" title="Link to this heading">#</a></h4>
+<p>A ram event occurs due to a navigational error. Not all navigational errors result in a collision. In most cases
+the error is detected and acted upon. Nevertheless, a collision may still
+occur when the available time and distance are insufficient to avoid the
+object.</p>
+<p>To account for this effect, SAMSON can apply an avoidance function.  The
+probability that a ram event results in a collision decreases with
+increasing ramming distance and depends on the ship length.</p>
+<div class="math notranslate nohighlight">
+\[P_{av} = e^{-0.1\frac{d}{L}},\]</div>
+<p>where:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(d\)</span> is the ramming distance [m];</p></li>
+<li><p><span class="math notranslate nohighlight">\(L\)</span> is the ship length [m].</p></li>
+</ul>
+<p>When the distance between ship and object increases, the probability that the
+object can be successfully avoided increases.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It can be observed that the avoidance function does not depend on the speed of the vessel. As a consequence,
+the ram collision frequency for ships that sail at a lower speed can be relatively high compared to ships
+sailing at a higher speed under otherwise identical conditions.</p>
+<p>Further research is required to develop and validate an avoidance
+model that incorporates both vessel manoeuvrability and speed.</p>
+</div>
+</section>
+</section>
+<section id="minimum-passing-distance">
+<span id="measure-passing-distance"></span><h3>Minimum Passing Distance<a class="headerlink" href="#minimum-passing-distance" title="Link to this heading">#</a></h3>
+<p>The engine repair function and the avoidance function require the distance
+between drift/ram startpoint and the object to evaluate their effect.
+It can happen that this distance is very small. In this case, the minimum passing distance measure can be used to
+clip this distance to a minimum value (see <a class="reference internal" href="theory_model_parameters.html#theory-model-parameters"><span class="std std-ref">Model parameters</span></a>).</p>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ship-ship-measures">Ship-Ship Measures</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ship-object-measures">Ship-Object Measures</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#drift">Drift</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#engine-repair-function">Engine repair function</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#anchor-deployment">Anchor deployment</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#emergency-response-towing-vessel">Emergency Response Towing Vessel</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#model-description">Model description</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#probability-of-successful-intervention">Probability of successful intervention</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#model-assumptions">Model assumptions</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ram">Ram</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#avoidance-function">Avoidance function</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#minimum-passing-distance">Minimum Passing Distance</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

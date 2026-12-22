@@ -1,0 +1,653 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Calibration of Causation Factors &#8212; SAMSON Documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b76e3c8a" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=79ddbcb4" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=ac9b3136"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'source/guidance/causation_factors';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://srcdoc.marin.nl/SAMSON/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2026.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Accounting for Ship Dimensions in Ship-Object Exposure" href="ship_object_dimensions.html" />
+    <link rel="prev" title="Best Practices" href="best_practices.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.0" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="SAMSON Documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="SAMSON Documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../theory/index.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../verification/index.html">
+    Verification
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Guidance
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../about/index.html">
+    About SAMSON
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../theory/index.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../verification/index.html">
+    Verification
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Guidance
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../about/index.html">
+    About SAMSON
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="developing_a_new_study.html">Developing a New Study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="links_vs_cells.html">Choosing Between Links and Cells</a></li>
+<li class="toctree-l1"><a class="reference internal" href="best_practices.html">Best Practices</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Calibration of Causation Factors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ship_object_dimensions.html">Accounting for Ship Dimensions in Ship-Object Exposure</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Guidance</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Calibration of Causation Factors</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="calibration-of-causation-factors">
+<span id="guidance-causation"></span><h1>Calibration of Causation Factors<a class="headerlink" href="#calibration-of-causation-factors" title="Link to this heading">#</a></h1>
+<p>Causation factors convert calculated exposure into event frequencies.
+Their calibration requires historical accident or failure statistics
+that are representative of the traffic and operating conditions
+considered in the study.</p>
+<p>The usual calibration approach differs between ship-ship and ship-object
+interactions. Ship-ship causation factors are calibrated by comparing
+modelled exposure with observed collision frequencies. For ship-object
+interactions, drift causation factors can be estimated from observed
+engine failures. Ram causation factors are more difficult to quantify,
+as historical data on steering failures is limited. Therefore, an approach
+is presented inferring the steering failure rate from historical ship-object
+collisions.</p>
+<p>The theoretical definitions of causation factors are described in
+<a class="reference internal" href="../theory/causation_factors.html#theory-causation"><span class="std std-ref">Causation Factors</span></a>.</p>
+<section id="ship-ship-causation-factors">
+<h2>Ship-Ship Causation Factors<a class="headerlink" href="#ship-ship-causation-factors" title="Link to this heading">#</a></h2>
+<p>The calibration of ship-ship causation factors requires a traffic
+database representing an area for which historical ship-ship accident
+statistics are available.
+The traffic database should represent the traffic situation during
+the observation period as closely as possible. This includes traffic
+intensities, vessel categories, sailing speeds, lateral distributions
+and the allocation of traffic to links and cells.</p>
+<p>Using this traffic database, SAMSON calculates ship-ship exposure
+frequencies for the reference situation.
+The causation factors are subsequently determined by comparing the
+calculated exposure with the observed collision frequencies.
+For an aggregated group of interactions, the causation factor is</p>
+<div class="math notranslate nohighlight">
+\[F_x = \frac{C_x}{N_x},\]</div>
+<p>where:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(F_x\)</span> is the causation factor for group <span class="math notranslate nohighlight">\(x\)</span> (e.g. all cargo vessels);</p></li>
+<li><p><span class="math notranslate nohighlight">\(C_x\)</span> is the observed collision frequency for that group;</p></li>
+<li><p><span class="math notranslate nohighlight">\(N_x\)</span> is the corresponding modelled exposure frequency.</p></li>
+</ul>
+<p>The observed collision frequency and modelled exposure
+must refer to the same traffic population, geographical area and
+observation period.</p>
+<section id="aggregation-by-ship-type">
+<h3>Aggregation by Ship Type<a class="headerlink" href="#aggregation-by-ship-type" title="Link to this heading">#</a></h3>
+<p>Ideally, causation factors would be calibrated separately for different
+vessel categories, encounter types and operating conditions.</p>
+<p>In practice, historical collision statistics are often too limited
+to support such detailed calibration.</p>
+<p>The current SAMSON implementation therefore uses causation factors
+defined per struck ship category. The calculated exposure is aggregated
+according to this classification, and the observed collision statistics
+must be attributed consistently.</p>
+<p>For ship category <span class="math notranslate nohighlight">\(i\)</span>, the causation factor becomes</p>
+<div class="math notranslate nohighlight">
+\[F(i) = \frac{C(i)}{N(i)},\]</div>
+<p>where <span class="math notranslate nohighlight">\(C(i)\)</span> is the observed frequency of collisions in which
+a vessel of category <span class="math notranslate nohighlight">\(i\)</span> is struck, and <span class="math notranslate nohighlight">\(N(i)\)</span> is the
+corresponding exposure frequency.</p>
+<p>Historical accident databases do not always contain sufficient
+information to identify the striking and struck vessels. In such
+cases, additional assumptions may be required to allocate observed
+collisions to the relevant vessel categories.
+Care must be taken to avoid double-counting collisions when
+aggregating accident statistics.</p>
+</section>
+</section>
+<section id="ship-object-causation-factors">
+<h2>Ship-Object Causation Factors<a class="headerlink" href="#ship-object-causation-factors" title="Link to this heading">#</a></h2>
+<p>SAMSON distinguishes between drift and ram models in ship-object
+exposure calculations.</p>
+<p>Both causation factors represent the occurrence rate of an initiating
+failure per unit travelled distance.</p>
+<section id="drift-causation-factors">
+<h3>Drift Causation Factors<a class="headerlink" href="#drift-causation-factors" title="Link to this heading">#</a></h3>
+<p>Drift events are initiated by failures that cause vessels to lose
+propulsion or otherwise become unable to maintain their intended
+course and start drifting due to environmental forces.</p>
+<p>The drift causation factor can be estimated by relating the number
+of relevant drifting incidents to the total distance travelled by
+the corresponding vessel population.</p>
+<div class="math notranslate nohighlight">
+\[F_{\mathrm{drift},i}
+=
+\frac{n_{\mathrm{drift},i}}{D_i},\]</div>
+<p>where:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(F_{\mathrm{drift},i}\)</span> is the drift causation factor for
+ship category <span class="math notranslate nohighlight">\(i\)</span> [1/m];</p></li>
+<li><p><span class="math notranslate nohighlight">\(n_{\mathrm{drift},i}\)</span> is the number of observed drifting
+incidents for that category;</p></li>
+<li><p><span class="math notranslate nohighlight">\(D_i\)</span> is the total distance travelled by vessels of that
+category during the observation period [m].</p></li>
+</ul>
+<p>An initiating failure does not
+necessarily lead to a collision, since the vessel may recover
+propulsion or drift away from nearby objects.
+The causation factor describes the occurrence of the initiating
+failure. The subsequent probability of reaching an object is
+accounted for by the ship-object exposure model, while the effects
+of configured mitigation measures are considered separately.</p>
+<p>Depending on the number of available observations, drift
+causation factors can be estimated for individual ship categories
+or groups of ship categories.</p>
+</section>
+<section id="ram-causation-factors">
+<h3>Ram Causation Factors<a class="headerlink" href="#ram-causation-factors" title="Link to this heading">#</a></h3>
+<p>Ram events are associated with failures that cause vessels to
+deviate unintentionally from their intended course.</p>
+<p>Data describing the occurrence of relevant steering
+failures is difficult to obtain compared to engine failures. An alternative approach is
+therefore to calibrate ram causation factors against observed
+ship-object collision frequencies.</p>
+<p>This approach requires a representative historical traffic database,
+a corresponding definition of the objects within the study area,
+and historical statistics of ship-object collisions.
+In order to achieve this, the ram causation factors should be set to <span class="math notranslate nohighlight">\(1\)</span>.
+Given calibrated drift causation factors,
+the number of drift collisions <span class="math notranslate nohighlight">\(C_{drift}\)</span> can be determined.
+If the total number of
+ship-object collisions in the study area and observation period is <span class="math notranslate nohighlight">\(C_{tot}\)</span>, the number of
+ram collisions can be estimated as</p>
+<div class="math notranslate nohighlight">
+\[C_{\mathrm{ram,target}}
+=
+C_{\mathrm{tot}}
+-
+C_{\mathrm{drift}}.\]</div>
+<p>The ram causation factors can subsequently be adjusted to reproduce
+this target frequency.</p>
+<p>This approach assumes that the observed collisions can be
+represented by the drift and ram models of SAMSON.</p>
+</section>
+</section>
+<section id="representativeness-and-uncertainty">
+<h2>Representativeness and Uncertainty<a class="headerlink" href="#representativeness-and-uncertainty" title="Link to this heading">#</a></h2>
+<p>Causation factors derived from historical observations are subject
+to uncertainty.
+Important sources of uncertainty include:</p>
+<ul class="simple">
+<li><p>Limited numbers of observed accidents or failures.</p></li>
+<li><p>Incomplete or inconsistent incident reporting.</p></li>
+<li><p>Differences between historical and modelled traffic situations.</p></li>
+<li><p>Uncertainty in the calculated exposure frequencies.</p></li>
+<li><p>Changes of causation factors over time.</p></li>
+</ul>
+<p>Consequently, calibrated causation factors should be handled with care.</p>
+<p>The modeller should assess whether the calibrated causation factors are
+representative of the study conditions and consider the associated uncertainty
+when interpreting the calculated collision frequencies.</p>
+<p>Generally, causation factors are calibrated once for a reference situation.
+It is often implicitly assumed that the same causation factors are applicable to
+other traffic scenarios. However, each time it should be assessed if the causation factors
+remain sufficiently representative to this newly modelled situation.</p>
+<p>Although uncertainty in causation factors affects absolute collision frequencies, relative
+differences between scenarios are less sensitive to this uncertainty, when the same causation
+factors are reused. This is particularly true when the relative contributions of the different
+exposure categories remain similar between scenarios.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ship-ship-causation-factors">Ship-Ship Causation Factors</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aggregation-by-ship-type">Aggregation by Ship Type</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ship-object-causation-factors">Ship-Object Causation Factors</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#drift-causation-factors">Drift Causation Factors</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ram-causation-factors">Ram Causation Factors</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#representativeness-and-uncertainty">Representativeness and Uncertainty</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

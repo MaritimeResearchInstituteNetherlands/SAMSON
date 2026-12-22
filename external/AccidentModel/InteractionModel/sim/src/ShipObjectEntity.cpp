@@ -35,7 +35,7 @@ void ShipObjectEntity::computeExposures()
 		for (size_t i = 0; i < m_numShips; i++) {
 			for (size_t j = 0; j < m_numObjects; j++) {
 				ShipObjectMeeting meeting;
-				meeting.index = i + j * m_numShips; // TODO is not required
+				meeting.index = i + j * m_numShips; // TODO is not required, saving memory use
 				meeting.i = i;
 				meeting.j = j;
 				computeExposure(meeting, meeting.driftExposure, meeting.ramExposure);

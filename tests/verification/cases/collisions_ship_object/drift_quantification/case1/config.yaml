@@ -1,28 +1,30 @@
----
-apiVersion : "0.0.2"
-inputLocation: "\\"
-outputLocation: "\\Results\\"
-exportLocation: "\\Export\\"
+apiVersion: 0.0.2
+inputLocation: \
+outputLocation: \Results\
+exportLocation: \Export\
+parallel: true
 areaModel:
-  vertices: "Area\\vertices.csv"
-  waypoints: "Area\\waypoints.csv"
-  links: "Area\\links.csv"
-  cells: "Area\\cells.csv"
-  objects: "Area\\objects.csv"
-  zones: "Area\\zones.csv"
-  weatherstations: "Area\\weatherstations.csv"
-  windstrength: "Area\\windstrength.csv"
-  winddirection: "Area\\winddirection.csv"
-  current: "Area\\current.csv"
-  tide: "Area\\tide.csv"
+  links: Area\links.csv
+  waypoints: Area\waypoints.csv
+  cells: Area\cells.csv
+  objects: Area\objects.csv
+  weatherstations: Area\weatherstations.csv
+  winddirection: Area\winddirection.csv
+  windstrength: Area\windstrength.csv
+  tide: Area\tide.csv
+  current: Area\current.csv
+  vertices: Area\vertices.csv
 trafficModel:
-  shipCategories: "Traffic\\shipcategories.csv"
-  shipsOnLinks: "Traffic\\shiplinks.csv"
-  shipsOnCells: "Traffic\\shipcells.csv"
+  shipCategories: Traffic\shipcategories.csv
+  shipsOnLinks: Traffic\shiplinks.csv
+  shipsOnCells: Traffic\shipcells.csv
 interactionModel:
-  model: "sem"
-  shipLinkData: "ModelData\\shiplinkdata.csv"
-  shipCellData: "ModelData\\shipcelldata.csv"
-  causationFactors: "Causation\\causationfactors.csv"
+  model: ssm
+  accuracy: normal
+  measuresConfig: measure_config.yaml
+  causationFactors: Causation\causationfactors.csv
+  shipLinkData: ModelData\shiplinkdata.csv
+  shipCellData: ModelData\shipcelldata.csv
 logger:
-  fileName: "samson.log"
+  fileName: samson.log
+  logLevel: info

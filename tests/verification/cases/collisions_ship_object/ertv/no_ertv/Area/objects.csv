@@ -1,0 +1,16 @@
+uid,type,num_vertex_uids,vertex_uids,...,elevation,description
+p001,basic_object,2,21 ,35,0,test
+p011,basic_object,2,19 ,34,0,test
+p021,basic_object,2,18 ,33,0,test
+p031,basic_object,2,17 ,32,0,test
+p041,basic_object,2,16 ,31,0,test
+p051,basic_object,2,15 ,30,0,test
+p061,basic_object,2,14 ,29,0,test
+p071,basic_object,2,13 ,28,0,test
+p081,basic_object,2,12 ,27,0,test
+p091,basic_object,2,11 ,26,0,test
+p101,basic_object,2,10 ,25,0,test
+p111,basic_object,2,9 ,24,0,test
+p121,basic_object,2,8 ,23,0,test
+p131,basic_object,2,7 ,22,0,test
+p141,basic_object,2,6 ,20,0,test

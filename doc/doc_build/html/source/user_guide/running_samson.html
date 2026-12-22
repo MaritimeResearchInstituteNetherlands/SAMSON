@@ -1,0 +1,755 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Running SAMSON &#8212; SAMSON Documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b76e3c8a" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=79ddbcb4" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=ac9b3136"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'source/user_guide/running_samson';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://srcdoc.marin.nl/SAMSON/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2026.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Results" href="result_files.html" />
+    <link rel="prev" title="Configuration Files" href="configuration_files.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.0" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="SAMSON Documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="SAMSON Documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../theory/index.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../verification/index.html">
+    Verification
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guidance/index.html">
+    Guidance
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../about/index.html">
+    About SAMSON
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../theory/index.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../verification/index.html">
+    Verification
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guidance/index.html">
+    Guidance
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../about/index.html">
+    About SAMSON
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="user_guide_getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="creating_a_study_area.html">Creating a SAMSON Area</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration_files.html">Configuration Files</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Running SAMSON</a></li>
+<li class="toctree-l1"><a class="reference internal" href="result_files.html">Results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exports.html">GIS Exports</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">User Guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Running SAMSON</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="running-samson">
+<span id="id1"></span><h1>Running SAMSON<a class="headerlink" href="#running-samson" title="Link to this heading">#</a></h1>
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
+<p>SAMSON studies are executed through the SAMSON Command Line Interface
+(CLI).</p>
+<p>A typical workflow consists of:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Create Study Area
+       │
+       ▼
+
+Configure SAMSON
+       │
+       ▼
+
+Execute SAMSON
+       │
+       ▼
+
+Review Results
+</pre></div>
+</div>
+<p>The study area and configuration files are described in
+<a class="reference internal" href="creating_a_study_area.html"><span class="doc">Creating a SAMSON Area</span></a> and
+<a class="reference internal" href="configuration_files.html"><span class="doc">Configuration Files</span></a>.</p>
+</section>
+<section id="command-line-interface">
+<h2>Command Line Interface<a class="headerlink" href="#command-line-interface" title="Link to this heading">#</a></h2>
+<p>SAMSON is executed using <code class="docutils literal notranslate"><span class="pre">SamsonCli</span></code>.</p>
+<section id="display-help">
+<h3>Display Help<a class="headerlink" href="#display-help" title="Link to this heading">#</a></h3>
+<p>The available command line arguments can be displayed using:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">SamsonCli --help</span>
+</pre></div>
+</div>
+<p>Typical output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Available arguments:
+
+--config-yaml &lt;value&gt;
+--actions &lt;value&gt;
+--help
+</pre></div>
+</div>
+</section>
+<section id="execute-a-study">
+<h3>Execute a Study<a class="headerlink" href="#execute-a-study" title="Link to this heading">#</a></h3>
+<p>A study requires:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">config.yaml</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">actions.txt</span></code></p></li>
+</ul>
+<p>The study can be executed using:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">SamsonCli --config-yaml config.yaml --actions actions.txt</span>
+</pre></div>
+</div>
+<p>SAMSON will:</p>
+<ol class="arabic simple">
+<li><p>Load the configuration file.</p></li>
+<li><p>Load the referenced datasets.</p></li>
+<li><p>Execute the actions.</p></li>
+<li><p>Write results to the configured output directory.</p></li>
+</ol>
+</section>
+<section id="example-folder-structure">
+<h3>Example Folder Structure<a class="headerlink" href="#example-folder-structure" title="Link to this heading">#</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>MyCase/
+│
+├── config.yaml
+├── measure_config.yaml
+├── actions.txt
+│
+├── Area/
+├── Traffic/
+├── ModelData/
+├── Causation/
+├── Measures/
+│
+├── Results/
+└── Export/
+</pre></div>
+</div>
+</section>
+</section>
+<section id="logging">
+<h2>Logging<a class="headerlink" href="#logging" title="Link to this heading">#</a></h2>
+<p>SAMSON reports progress and validation messages through its logging
+system.</p>
+<p>The log file location is configured in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>.</p>
+<p>Example:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">logger</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">fileName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">samson.log</span>
+<span class="w">  </span><span class="nt">logLevel</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">warning</span>
+</pre></div>
+</div>
+<p>The generated log file is written to the case directory.</p>
+<section id="log-levels">
+<h3>Log Levels<a class="headerlink" href="#log-levels" title="Link to this heading">#</a></h3>
+<p>SAMSON supports the following log levels:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">debug</span></code></dt><dd><p>Detailed information intended primarily for software development and
+troubleshooting.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">info</span></code></dt><dd><p>General information regarding model setup and execution progress.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">warning</span></code></dt><dd><p>Potential problems that do not prevent the calculation from
+completing.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">error</span></code></dt><dd><p>Errors that may prevent successful execution or produce invalid
+results.</p>
+</dd>
+</dl>
+<p>For normal production studies, <code class="docutils literal notranslate"><span class="pre">warning</span></code> is generally recommended.</p>
+<p>For troubleshooting purposes, <code class="docutils literal notranslate"><span class="pre">debug</span></code> or <code class="docutils literal notranslate"><span class="pre">info</span></code> may provide
+additional information.</p>
+</section>
+<section id="common-warnings">
+<h3>Common Warnings<a class="headerlink" href="#common-warnings" title="Link to this heading">#</a></h3>
+<section id="a-configured-file-cannot-be-found">
+<h4>A configured file cannot be found<a class="headerlink" href="#a-configured-file-cannot-be-found" title="Link to this heading">#</a></h4>
+<p>Example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>WARNING failed to open Area/ertvs.csv
+</pre></div>
+</div>
+<p>This warning indicates that a file specified in the configuration could
+not be found.</p>
+<p>Possible causes:</p>
+<ul class="simple">
+<li><p>The file does not exist.</p></li>
+<li><p>The filename is incorrect.</p></li>
+<li><p>The path is incorrect.</p></li>
+</ul>
+<p>Verify that the file exists and that the path specified in
+<code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> is correct.</p>
+</section>
+<section id="a-file-is-missing-in-the-configuration">
+<h4>A file is missing in the configuration<a class="headerlink" href="#a-file-is-missing-in-the-configuration" title="Link to this heading">#</a></h4>
+<p>Example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>WARNING Filename for ertvOperationData not found
+</pre></div>
+</div>
+<p>This warning indicates that a file has not been included in the config.</p>
+<p>If the missing file belongs to an optional model component that is not enabled,
+the warning can generally be ignored. Otherwise, verify that the file is present and
+correctly referenced in the configuration.</p>
+</section>
+<section id="geometry-validation">
+<h4>Geometry Validation<a class="headerlink" href="#geometry-validation" title="Link to this heading">#</a></h4>
+<p>Example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>WARNING Object P0180 is clipping with a subLink of link L6.
+
+Proper handling of this case requires object shielding.
+Please move your object away from the link traffic.
+</pre></div>
+</div>
+<p>This warning indicates that an object overlaps a traffic route.
+Such configurations may produce unrealistic exposure calculations
+because vessels effectively travel through the object geometry.
+The recommended solution is to modify the area definition such that
+objects and traffic elements do not overlap.</p>
+</section>
+</section>
+<section id="unsupported-link-angles">
+<h3>Unsupported link angles<a class="headerlink" href="#unsupported-link-angles" title="Link to this heading">#</a></h3>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">WARNING</span> <span class="n">No</span> <span class="n">link</span><span class="o">-</span><span class="n">link</span> <span class="n">crossing</span> <span class="n">model</span> <span class="n">found</span> <span class="k">for</span> <span class="n">angle</span> <span class="mf">0.098418561</span> <span class="n">between</span> <span class="n">L01</span> <span class="ow">and</span> <span class="n">L64</span>
+<span class="n">WARNING</span> <span class="n">No</span> <span class="n">link</span><span class="o">-</span><span class="n">link</span> <span class="n">crossing</span> <span class="n">model</span> <span class="n">found</span> <span class="k">for</span> <span class="n">angle</span> <span class="mf">3.0411106</span> <span class="n">between</span> <span class="n">L01</span> <span class="ow">and</span> <span class="n">L32</span>
+</pre></div>
+</div>
+<p>These messages occur when the encounter angles between two links are too small or too large.
+The link-link crossing model is only evaluated for encounter angles between <span class="math notranslate nohighlight">\(10^\circ\)</span> and <span class="math notranslate nohighlight">\(170^\circ\)</span>.</p>
+</section>
+<section id="mismatch-in-cell-discretisation">
+<h3>Mismatch in cell discretisation<a class="headerlink" href="#mismatch-in-cell-discretisation" title="Link to this heading">#</a></h3>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ERROR</span> <span class="n">Internal</span> <span class="n">error</span><span class="p">:</span> <span class="n">mismatch</span> <span class="ow">in</span> <span class="n">cell</span> <span class="n">discretisation</span> <span class="n">of</span> <span class="n">CellObject</span> <span class="n">interaction</span> <span class="k">with</span> <span class="n">cell</span> <span class="n">C28070</span><span class="o">.</span> <span class="n">Polygon</span> <span class="n">area</span> <span class="o">=</span> <span class="mf">2303.282</span> <span class="ow">and</span> <span class="n">total</span> <span class="n">subCellArea</span> <span class="o">=</span> <span class="mf">4606.5641</span>
+</pre></div>
+</div>
+<p>SAMSON internally discretizes cells into subcells. The above log message is displayed if
+discrepancies are observed.</p>
+</section>
+</section>
+<section id="troubleshooting">
+<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">#</a></h2>
+<section id="samsoncli-not-found">
+<h3>SamsonCli Not Found<a class="headerlink" href="#samsoncli-not-found" title="Link to this heading">#</a></h3>
+<p>Example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&#39;SamsonCli&#39; is not recognized as an internal or external command
+</pre></div>
+</div>
+<p>Ensure that:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">SamsonCli.exe</span></code> exists.</p></li>
+<li><p>The directory containing <code class="docutils literal notranslate"><span class="pre">SamsonCli.exe</span></code> is included in the
+<code class="docutils literal notranslate"><span class="pre">PATH</span></code> environment variable.</p></li>
+</ul>
+<p>See <a class="reference internal" href="user_guide_getting_started.html"><span class="doc">Getting Started</span></a>.</p>
+</section>
+<section id="configuration-file-not-found">
+<h3>Configuration File Not Found<a class="headerlink" href="#configuration-file-not-found" title="Link to this heading">#</a></h3>
+<p>Example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Failed to open config.yaml
+</pre></div>
+</div>
+<p>Verify:</p>
+<ul class="simple">
+<li><p>The file exists.</p></li>
+<li><p>The filename is correct.</p></li>
+<li><p>The command is executed from the expected working directory.</p></li>
+</ul>
+</section>
+<section id="nan-values-in-the-result-files">
+<h3>NaN-values in the result files<a class="headerlink" href="#nan-values-in-the-result-files" title="Link to this heading">#</a></h3>
+<p>NaN value in result files such as <code class="docutils literal notranslate"><span class="pre">link.csv</span></code> may occur for two reasons:</p>
+<ul class="simple">
+<li><p>In <code class="docutils literal notranslate"><span class="pre">actions.txt</span></code> it was not configured that the values for the column should be calculated.</p></li>
+<li><p>There are unexpected numerical results requiring investigation.</p></li>
+</ul>
+</section>
+<section id="unexpected-results">
+<h3>Unexpected Results<a class="headerlink" href="#unexpected-results" title="Link to this heading">#</a></h3>
+<p>If the generated results differ from expectations:</p>
+<ol class="arabic simple">
+<li><p>Review all warnings.</p></li>
+<li><p>Verify the input data.</p></li>
+<li><p>Verify the causation factors.</p></li>
+<li><p>Verify the enabled measures.</p></li>
+<li><p>Inspect exposure frequencies before analyzing collision frequencies.</p></li>
+</ol>
+<p>The exposure results are often the most useful starting point when
+validating a study setup.</p>
+</section>
+</section>
+<section id="further-reading">
+<h2>Further Reading<a class="headerlink" href="#further-reading" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="user_guide_getting_started.html"><span class="doc">Getting Started</span></a></p></li>
+<li><p><a class="reference internal" href="configuration_files.html"><span class="doc">Configuration Files</span></a></p></li>
+<li><p><a class="reference internal" href="result_files.html"><span class="doc">Results</span></a></p></li>
+<li><p><a class="reference internal" href="../theory/index.html"><span class="doc">Theory</span></a></p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#command-line-interface">Command Line Interface</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#display-help">Display Help</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#execute-a-study">Execute a Study</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-folder-structure">Example Folder Structure</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#logging">Logging</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#log-levels">Log Levels</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#common-warnings">Common Warnings</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#a-configured-file-cannot-be-found">A configured file cannot be found</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#a-file-is-missing-in-the-configuration">A file is missing in the configuration</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#geometry-validation">Geometry Validation</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#unsupported-link-angles">Unsupported link angles</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mismatch-in-cell-discretisation">Mismatch in cell discretisation</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting">Troubleshooting</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#samsoncli-not-found">SamsonCli Not Found</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-file-not-found">Configuration File Not Found</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nan-values-in-the-result-files">NaN-values in the result files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#unexpected-results">Unexpected Results</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#further-reading">Further Reading</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

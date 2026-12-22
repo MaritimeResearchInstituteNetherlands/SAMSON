@@ -8,15 +8,14 @@
 
 #pragma once
 
-#include "util/IIdentifiable.h"
-#include "util/IModel.h"
 #include <boost/archive/binary_iarchive.hpp>
 #include <tdb/AreaSchemes.h>
+#include <sio/datamodel/IIdentifiable.h>
 
 #include <string>
 
 namespace sem {
-	class SamsonExposureModel; //tmp hack
+	class SamsonStandardModel; //tmp hack
 }
 namespace tdb {
 /**
@@ -25,7 +24,7 @@ namespace tdb {
 	*
 	*/
 
-class ShipCategoryScheme : public IIdentifiable {
+class ShipCategoryScheme : public sio::datamodel::IIdentifiable {
 public:
 	using UidType = std::string;
 
@@ -77,12 +76,12 @@ private:
 	double m_defaultSpeed;
 	std::string m_description;
 
-	friend sem::SamsonExposureModel; // tmp hack
+	friend sem::SamsonStandardModel; // tmp hack
 };
 
 
 
-class ShipCellScheme : public IIdentifiable
+class ShipCellScheme : public sio::datamodel::IIdentifiable
 {
 public:
 	ShipCellScheme() {}
@@ -124,7 +123,7 @@ private:
 	* @class ShipLink
 	* @brief Defines a ship (category) assigned to a link with a count of ships.
 	*/
-class ShipLinkScheme : public IIdentifiable
+class ShipLinkScheme : public sio::datamodel::IIdentifiable
 {
 public:
 	ShipLinkScheme() {}

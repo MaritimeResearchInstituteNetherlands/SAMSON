@@ -326,7 +326,7 @@ Polygon PolygonClipper::constructPolygon(Part* startPart, const int startTag)
 		}
 		size_t endIndex = (currentPart->start + currentPart->length - 1) % currentStates->size();
 		nextTag = (*currentStates)[endIndex].tag;
-		currentPart = findPart(otherStates, otherParts, nextTag);// todo perhaps use pointer as input
+		currentPart = findPart(otherStates, otherParts, nextTag);
 		std::swap(currentStates, otherStates);
 		std::swap(currentParts, otherParts);
 		std::swap(currentPolygon, otherPolygon);

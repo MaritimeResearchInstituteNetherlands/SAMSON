@@ -27,6 +27,13 @@ if "%SAMSON_ROOT_DIR%"=="" (
     exit /b 1
 )
 
+if %SAMSON_VERSION_TYPE% == "" (
+    echo ERROR: SAMSON_VERSION_TYPE not set!
+    echo Example:
+    echo set SAMSON_VERSION_TYPE=-rc-20
+    exit /b 1
+)
+
 echo.
 echo ===== Initialise build environment =====
 
@@ -111,7 +118,8 @@ endlocal
     -S . ^
     -B build ^
     --preset CI_CD ^
-    %generatorArgs%
+    %generatorArgs% ^
+    -DSAMSON_VERSION_TYPE=%SAMSON_VERSION_TYPE%
 
 if errorlevel 1 exit /b 1
 

@@ -1,0 +1,696 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Accounting for Ship Dimensions in Ship-Object Exposure &#8212; SAMSON Documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b76e3c8a" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=79ddbcb4" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=ac9b3136"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'source/guidance/ship_object_dimensions';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://srcdoc.marin.nl/SAMSON/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2026.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Glossary" href="../glossary.html" />
+    <link rel="prev" title="Calibration of Causation Factors" href="causation_factors.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.0" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="SAMSON Documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="SAMSON Documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../theory/index.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../verification/index.html">
+    Verification
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Guidance
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../about/index.html">
+    About SAMSON
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../theory/index.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../verification/index.html">
+    Verification
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Guidance
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../about/index.html">
+    About SAMSON
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="developing_a_new_study.html">Developing a New Study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="links_vs_cells.html">Choosing Between Links and Cells</a></li>
+<li class="toctree-l1"><a class="reference internal" href="best_practices.html">Best Practices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="causation_factors.html">Calibration of Causation Factors</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Accounting for Ship Dimensions in Ship-Object Exposure</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Guidance</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Accounting for Ship Dimensions in Ship-Object Exposure</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="accounting-for-ship-dimensions-in-ship-object-exposure">
+<span id="guidance-ship-object-dimensions"></span><h1>Accounting for Ship Dimensions in Ship-Object Exposure<a class="headerlink" href="#accounting-for-ship-dimensions-in-ship-object-exposure" title="Link to this heading">#</a></h1>
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
+<p>The ship-object exposure models described in <a class="reference internal" href="../theory/exposure_models/shipobject.html#exposure-cell-object"><span class="std std-ref">Cell-Object Interactions</span></a>
+and <a class="reference internal" href="../theory/exposure_models/shipobject.html#exposure-link-object"><span class="std std-ref">Link-Object Interactions</span></a> treat vessels as points. For applications
+involving large objects, such as windfarms, this assumption is accurate.
+However, for smaller objects such as offshore platforms or wind turbines,
+the dimensions of the vessel increase the exposure, as the rear or front
+of the ship can collide with the object even when the center of the ship
+does not.</p>
+</section>
+<section id="general-methodology">
+<h2>General methodology<a class="headerlink" href="#general-methodology" title="Link to this heading">#</a></h2>
+<p>In the SAMSON ship-object exposure model, exposure is computed for each segment
+of an object. For our approximation, we simplify this method by associating one value
+<span class="math notranslate nohighlight">\(d_O(\alpha)\)</span>, the relative object width given a direction <span class="math notranslate nohighlight">\(\alpha\)</span>, for each
+combination of link and object. This procedure is illustrated in <a class="reference internal" href="#fig-shipobjectraycasting"><span class="std std-numref">Fig. 59</span></a>.</p>
+<figure class="align-center" id="id1">
+<span id="fig-shipobjectraycasting"></span><img alt="link_object_rays" src="../../_images/link_object_rays.svg" /><figcaption>
+<p><span class="caption-number">Fig. 59 </span><span class="caption-text">In the left pane it is shown how the length of link segments is calculated for a direction <span class="math notranslate nohighlight">\(\alpha\)</span>.
+In the right pane the simplified approximation for estimating the length of link segments is shown.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>As is evident from the figure, the approximation does not take into account that it can happen that
+a part of the segment lies outside of the link.
+On top of that, it may be observed that the distances <span class="math notranslate nohighlight">\(D_{0s}\)</span> and <span class="math notranslate nohighlight">\(D_{1s}\)</span> are less accurate
+in the approximation.
+The results derived below are only as accurate as the approximation shown in <a class="reference internal" href="#fig-shipobjectraycasting"><span class="std std-numref">Fig. 59</span></a>.
+Specifically we can observe that:</p>
+<ul class="simple">
+<li><p>The projected segment lengths become relatively large when the smallest angle between direction
+vector <span class="math notranslate nohighlight">\(\alpha\)</span> and the direction of the link become small. Therefore, the approximation does not hold
+for objects lying right in the front/back of the link.</p></li>
+<li><p>The error in the distances between link and object <span class="math notranslate nohighlight">\(D_{0s}\)</span> and <span class="math notranslate nohighlight">\(D_{1s}\)</span> are small as long as
+the distance between link and object is comparable to the distance between link and the centroid of the object.</p></li>
+</ul>
+</section>
+<section id="applying-effective-object-width">
+<h2>Applying effective object width<a class="headerlink" href="#applying-effective-object-width" title="Link to this heading">#</a></h2>
+<p>The relative object width <span class="math notranslate nohighlight">\(d_O(\alpha)\)</span> makes it possible to include ship dimensions in the
+exposure/collision frequency calculations. Suppose that <span class="math notranslate nohighlight">\(L_s\)</span> is the length of the ship in the
+direction perpendicular to <span class="math notranslate nohighlight">\(\alpha\)</span>, then the effective object width is</p>
+<div class="math notranslate nohighlight">
+\[d_{\mathrm{eff}}(\alpha) = d_O(\alpha) + L_s\]</div>
+<p>If a ship is modelled as a rectangle with length <span class="math notranslate nohighlight">\(L\)</span> and width <span class="math notranslate nohighlight">\(B\)</span>, and if the ship has relative
+orientation <span class="math notranslate nohighlight">\(\phi\)</span> relative to the direction <span class="math notranslate nohighlight">\(\alpha\)</span>, we have that</p>
+<div class="math notranslate nohighlight">
+\[L_s(\phi) = L | \sin\phi | + B | \cos \phi |.\]</div>
+<p>For simplicity, we write <span class="math notranslate nohighlight">\(L_s\)</span> and omit the dependency on <span class="math notranslate nohighlight">\(\phi\)</span> in what follows.</p>
+<p>In <a class="reference internal" href="#fig-shipobjectdimensions"><span class="std std-numref">Fig. 60</span></a> it is illustrated how the effective object width can
+be used to include ship dimensions in the result. In order to do this, a distinction must be made between links and cells.
+For links, the effective object width depends on the direction <span class="math notranslate nohighlight">\(\alpha\)</span>. For the cell model, the effective object width
+is a function of the relative location between cell and object.</p>
+<figure class="align-center" id="id2">
+<span id="fig-shipobjectdimensions"></span><img alt="ship_object_dimensions" src="../../_images/ship_object_dimensions.svg" /><figcaption>
+<p><span class="caption-number">Fig. 60 </span><span class="caption-text">Illustration of the procedure for estimating ship-object exposure including ship dimensions.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<section id="link-object">
+<h3>Link object<a class="headerlink" href="#link-object" title="Link to this heading">#</a></h3>
+<p>For link-object, assuming that <span class="math notranslate nohighlight">\(S_{\mathrm{eff}}\)</span> and <span class="math notranslate nohighlight">\(S_0\)</span> are fully contained on the link,
+we have that as a result of isomorphic triangles, the effective segment length is</p>
+<div class="math notranslate nohighlight">
+\[S_{\mathrm{eff}} = S_O\,\frac{d_O(\alpha)+L_s}{d_O(\alpha)}.\]</div>
+<p>The total exposure frequency including ship dimension becomes (reusing notation from <a class="reference internal" href="../theory/exposure_models/shipobject.html#exposure-link-object"><span class="std std-ref">Link-Object Interactions</span></a>):</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}N_e &amp;= Q \sum_k\sum_i p_i P_d(\alpha_k) S_k \approx Q \sum_k\sum_i p_i P_d(\alpha_k) S_k\,\frac{d_O(\alpha)+L_s}{d_O(\alpha)}\\
+    &amp;= \left( Q \sum_k\sum_i p_i P_d(\alpha_k) S_k \right) + \left( Q \sum_k\sum_i p_i P_d(\alpha_k) \frac{S_k}{d_0(\alpha)} \right) \cdot L_s = a+b\cdot L_s.\end{split}\]</div>
+<p>Here, the <span class="math notranslate nohighlight">\(\approx\)</span> sign is introduced because the assumption that <span class="math notranslate nohighlight">\(S_{\mathrm{eff}}\)</span>
+and <span class="math notranslate nohighlight">\(S_0\)</span> are fully contained on the link is not always true.
+This demonstrates an approximately linear relation between ship object link exposure and ship dimension.</p>
+</section>
+<section id="cell-object">
+<h3>Cell object<a class="headerlink" href="#cell-object" title="Link to this heading">#</a></h3>
+<p>For cell-object, we split our cell into subcells <span class="math notranslate nohighlight">\(C_i\)</span>.
+The distance to the object <span class="math notranslate nohighlight">\(R_i\)</span> depends on the subcell, as well
+as the effective object width <span class="math notranslate nohighlight">\(d_O(C_i)\)</span>. We have that</p>
+<div class="math notranslate nohighlight">
+\[\Delta\theta_{O,i} = 2\arctan\left(\frac{d_O(C_i)}{2R_i}\right)\, , \quad
+\Delta\theta_{\mathrm{eff},i} = 2\arctan\left(\frac{d_O(C_i)+L_s}{2R_i}\right)\]</div>
+<p>When</p>
+<div class="math notranslate nohighlight">
+\[R_i \gg d_O(C_i) + L_s,\]</div>
+<p>the small angle approximation for the <span class="math notranslate nohighlight">\(\arctan\)</span> applies, yielding:</p>
+<div class="math notranslate nohighlight">
+\[\Delta\theta_{O,i} \approx \frac{d_O(C_i)}{R_i}\, , \quad
+\Delta\theta_{\mathrm{eff},i} \approx \frac{d_O(C_i)+L_s}{R_i}.\]</div>
+<p>This gives the following relation:</p>
+<div class="math notranslate nohighlight">
+\[\Delta\theta_{\mathrm{eff,i}} \approx \Delta \theta_{O,i} \frac{d_O(C_i) + L_s}{d_O(C_i)}\]</div>
+<p>Now recall the formula for cell-object exposure from <a class="reference internal" href="../theory/exposure_models/shipobject.html#exposure-cell-object"><span class="std std-ref">Cell-Object Interactions</span></a>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}N_O &amp;=  \rho u A  \sum_i p_i \int_{\theta_{O,i0}}^{\theta_{O,i1}} P_d(\theta) \, d\theta \\
+N_{\mathrm{eff}} &amp;=  \rho u A  \sum_i p_i \int_{\theta_{\mathrm{eff},i0}}^{\theta_{\mathrm{eff},i1}} P_d(\theta) \, d\theta\end{split}\]</div>
+<p>Assuming that the directional probability density <span class="math notranslate nohighlight">\(P_d\)</span> varies approximately linearly
+over the enlarged angular interval <span class="math notranslate nohighlight">\([\theta_{\mathrm{eff},i0},\theta_{\mathrm{eff},i1}]\)</span>,
+it can be represented by a first-order Taylor approximation around the midpoint of the original interval.</p>
+<div class="math notranslate nohighlight">
+\[\hat{\theta_i} =\frac{\theta_{O,i0}+\theta_{O,i1}}{2}.\]</div>
+<p>Suppose that</p>
+<div class="math notranslate nohighlight">
+\[P_d^i(\theta) \approx c_{0,i} + c_{1,i} \theta\]</div>
+<p>Additionally, assume that enlarging the object preserves the midpoint of the angular collision interval:</p>
+<div class="math notranslate nohighlight" id="equation-eq-theta-symmetric">
+<span class="eqno">(16)<a class="headerlink" href="#equation-eq-theta-symmetric" title="Link to this equation">#</a></span>\[\hat{\theta_i} =\frac{\theta_{O,i0}+\theta_{O,i1}}{2} = \frac{\theta_{\mathrm{eff},i0}+\theta_{\mathrm{eff},i1}}{2}.\]</div>
+<p>Then it follows that</p>
+<div class="math notranslate nohighlight">
+\[\frac{\int_{\theta_{\mathrm{eff},i0}}^{\theta_{\mathrm{eff},i1}} P_d^i(\theta)  \, d\theta}
+{\int_{\theta_{O,i0}}^{\theta_{O,i1}} P_d^i(\theta)  \, d\theta}
+\approx \frac{\int_{\theta_{\mathrm{eff},i0}}^{\theta_{\mathrm{eff},i1}} c_{0,i}+c_{1,i}\theta \, d\theta}
+{\int_{\theta_{O,i0}}^{\theta_{O,i1}} c_{0,i}+c_{1,i}\theta \, d\theta}
+=  \frac{\frac{1}{2}\left(\theta_{\mathrm{eff},i1}-\theta_{\mathrm{eff},i0}\right) \left(c_{1,i}\left(\theta_{\mathrm{eff},i1}+\theta_{\mathrm{eff},i0}\right)+2c_{0,i}\right)}
+{\frac{1}{2}\left(\theta_{O,i1}-\theta_{O,i0}\right)  \left(c_{1,i}\left(\theta_{O,i1}+\theta_{O,i0}\right)+2c_{0,i}\right)}
+= \frac{\Delta\theta_{\mathrm{eff},i}}{\Delta\theta_{O,i}},\]</div>
+<p>where we exploited <a class="reference internal" href="#equation-eq-theta-symmetric">(16)</a>.
+This yields</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}N_{\mathrm{eff}} &amp;=  \rho u A \sum_i p_i \int_{\theta_{\mathrm{eff},i0}}^{\theta_{\mathrm{eff},i1}} P_d(\theta) \, d\theta
+\approx \rho u A \sum_i p_i \frac{\Delta\theta_{\mathrm{eff},i}}{\Delta\theta_{O,i}} \int_{\theta_{Oi0}}^{\theta_{O,i1}} P_d(\theta) \, d\theta \\
+&amp; \approx \left(\rho u A \sum_i p_i\int_{\theta_{O,i0}}^{\theta_{O,i1}} P_d(\theta) \, d\theta \right)
+    + \left(\rho u A \sum_i p_i \frac{1}{d_O(C_i)}\int_{\theta_{O,i0}}^{\theta_{O,i1}} P_d(\theta) \, d\theta \right) L_s
+    = c +d\cdot L_s,\end{split}\]</div>
+<p>establishing an approximate linear relation between ship object cell exposure and ship dimension.</p>
+</section>
+</section>
+<section id="deriving-effective-object-width">
+<h2>Deriving effective object width<a class="headerlink" href="#deriving-effective-object-width" title="Link to this heading">#</a></h2>
+<p>Above, it is shown how the relative object width can be used to estimate ship-object exposure including ship dimensions.
+In the special case of a circular object, we have that the relative object width is equal to the diameter of the circle.
+Therefore, we have that for a circle with diameter <span class="math notranslate nohighlight">\(D\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[N_{\mathrm{eff}} \approx \left(1+\frac{L_s}{D}\right)\cdot N_O.\]</div>
+<p>However, for general objects it is not straightforward to calculate the relative object width.
+In these cases, the linear relationship between exposure and ship dimension can be exploited.
+Given an object <span class="math notranslate nohighlight">\(O\)</span>, construct another object <span class="math notranslate nohighlight">\(O'\)</span> by creating a buffer of size <span class="math notranslate nohighlight">\(x\)</span> around it.
+For any subcell <span class="math notranslate nohighlight">\(C_i\)</span> and any link <span class="math notranslate nohighlight">\(L\)</span> and direction <span class="math notranslate nohighlight">\(\alpha\)</span>, the following relationship
+between the relative object widths holds:</p>
+<div class="math notranslate nohighlight">
+\[d_{O'} = d_O + 2x.\]</div>
+<p>This implies that <span class="math notranslate nohighlight">\(N_{O'}\)</span> is the effective exposure for object <span class="math notranslate nohighlight">\(O\)</span> with ship dimension <span class="math notranslate nohighlight">\(2x\)</span>.
+Applying the fact that there is a linear relationship between exposure and ship dimension, we have that</p>
+<div class="math notranslate nohighlight">
+\[N_{\mathrm{eff}} \approx N_O + \frac{N_{O'} - N_O}{2x} L_s.\]</div>
+<p>Consequently, the influence of arbitrary ship dimensions can be
+estimated from only two exposure calculations:</p>
+<ul class="simple">
+<li><p>exposure of the original object;</p></li>
+<li><p>exposure of a buffered version of the object.</p></li>
+</ul>
+<p>The same line of reasoning can be applied for collision frequencies.</p>
+</section>
+<section id="applicability">
+<h2>Applicability<a class="headerlink" href="#applicability" title="Link to this heading">#</a></h2>
+<p>In the above derivations, several approximations have been made.</p>
+<ul class="simple">
+<li><p>The <span class="math notranslate nohighlight">\(\arctan\)</span> approximation only holds for small values. Under the assumption that an object is at least 500m away from the cell, the object has a relative diameter of 100m and the ship dimension is 200m. Then, the error made in the approximation is <span class="math notranslate nohighlight">\(2.9\%\)</span>. When the distance between ship and object is 1000m, the error is approximately  <span class="math notranslate nohighlight">\(0.75\%\)</span>.</p></li>
+<li><p>The error made in the approximation of the distances is small because the distance between link/cell and object when the center of the ship does not hit the object will be very similar to the case where the center of the ship does hit the object.</p></li>
+<li><p>The  approximation <span class="math notranslate nohighlight">\(P_d(\theta) \approx c_0+c_1 \theta\)</span> is exact when the directional density is
+locally linear over the heading interval.
+The approximation error therefore depends on the curvature of
+<span class="math notranslate nohighlight">\(P_d\)</span>, i.e. the magnitude of its second derivative.
+In practice, collision intervals associated with individual
+subcells are small. Furthermore, object exposure is obtained
+by aggregating contributions from many subcells with different
+viewing directions. Consequently, local approximation errors
+tend to cancel when the total exposure is evaluated.</p></li>
+</ul>
+</section>
+<section id="empirical-validation">
+<h2>Empirical validation<a class="headerlink" href="#empirical-validation" title="Link to this heading">#</a></h2>
+<p>The previous derivations suggest that exposure should vary
+approximately linearly with ship length.</p>
+<p>To evaluate this assumption, exposure frequencies were
+computed for a range of buffer distances and ship lengths.</p>
+<p>For each traffic-object combination, the correlation between exposure and ship length was computed.</p>
+<p>The resulting correlations were highly linear for both the
+cell-object and link-object models.</p>
+<ul class="simple">
+<li><p>Cell-object interactions:</p>
+<ul>
+<li><p>mean correlation: 0.999</p></li>
+<li><p>median correlation: 0.999</p></li>
+</ul>
+</li>
+<li><p>Link-object interactions:</p>
+<ul>
+<li><p>mean correlation: 0.997</p></li>
+<li><p>median correlation: 0.999</p></li>
+</ul>
+</li>
+</ul>
+<p>These results indicate that the linear approximation provides
+a good representation of the effect of ship dimensions
+for the tested scenarios.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Although these results are promising, for each use case it should be verified that the assumptions hold and the approximation can be made.</p>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#general-methodology">General methodology</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#applying-effective-object-width">Applying effective object width</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#link-object">Link object</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cell-object">Cell object</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deriving-effective-object-width">Deriving effective object width</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#applicability">Applicability</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#empirical-validation">Empirical validation</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
